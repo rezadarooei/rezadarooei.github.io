@@ -1143,6 +1143,20 @@ section.section-alt {
   backdrop-filter: blur(6px);
 }
 
+.project-date-badge {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.26rem 0.65rem;
+  border-radius: var(--radius-full);
+  background: rgba(245, 158, 11, 0.92);
+  color: #0f172a;
+  backdrop-filter: blur(6px);
+}
+
 .project-body {
   padding: 1.35rem;
   flex: 1;
@@ -1647,6 +1661,22 @@ textarea.form-control {
 
 .article-body li {
   margin-bottom: 0.4rem;
+}
+
+.article-body code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--bg-subtle);
+  padding: 0.14rem 0.42rem;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+}
+
+.article-body img {
+  border-radius: var(--radius-md);
+  margin: 1.1rem 0;
+  max-height: 420px;
+  object-fit: cover;
 }
 
 .article-callout {

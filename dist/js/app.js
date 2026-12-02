@@ -6,6 +6,86 @@
   "use strict";
 
   const DATA = window.PORTFOLIO_DATA || {};
+  let loadedBlogPosts = Array.isArray(DATA.blogPosts) ? [...DATA.blogPosts] : [];
+
+  // --------------------------------------------------------------------------
+  // Lightweight Markdown -> Safe HTML renderer (for Blog & Studio)
+  // --------------------------------------------------------------------------
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderInlineMarkdown(text) {
+    let html = escapeHtml(text);
+    // Images ![alt](url)
+    html = html.replace(
+      /!\[([^\]]*)\]\((https?:\/\/[^\s)]+|img\/[^\s)]+)\)/g,
+      '<img src="$2" alt="$1" loading="lazy">'
+    );
+    // Links [text](url)
+    html = html.replace(
+      /\[([^\]]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+)\)/g,
+      '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
+    );
+    // Inline code
+    html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
+    // Bold & Italic
+    html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    html = html.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+    return html;
+  }
+
+  function renderMarkdown(md) {
+    if (!md) return "";
+    const lines = md.replace(/\r\n/g, "\n").split("\n");
+    const out = [];
+    let inList = false;
+
+    function closeList() {
+      if (inList) {
+        out.push("</ul>");
+        inList = false;
+      }
+    }
+
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line) {
+        closeList();
+        continue;
+      }
+      if (line.startsWith("### ")) {
+        closeList();
+        out.push(`<h4>${renderInlineMarkdown(line.slice(4))}</h4>`);
+      } else if (line.startsWith("## ")) {
+        closeList();
+        out.push(`<h4>${renderInlineMarkdown(line.slice(3))}</h4>`);
+      } else if (line.startsWith("# ")) {
+        closeList();
+        out.push(`<h4>${renderInlineMarkdown(line.slice(2))}</h4>`);
+      } else if (line.startsWith("> ")) {
+        closeList();
+        out.push(`<div class="article-callout">${renderInlineMarkdown(line.slice(2))}</div>`);
+      } else if (line.startsWith("- ") || line.startsWith("* ")) {
+        if (!inList) {
+          out.push("<ul>");
+          inList = true;
+        }
+        out.push(`<li>${renderInlineMarkdown(line.slice(2))}</li>`);
+      } else {
+        closeList();
+        out.push(`<p>${renderInlineMarkdown(line)}</p>`);
+      }
+    }
+    closeList();
+    return out.join("\n");
+  }
+
+  window.renderPortfolioMarkdown = renderMarkdown;
 
   // --------------------------------------------------------------------------
   // 1. Theme Toggle (Light / Dark with localStorage persistence)
@@ -104,7 +184,6 @@
       progressBar.style.width = pct + "%";
     }
 
-    // Active section highlight
     let currentId = "home";
     for (const sec of observedSections) {
       const top = sec.offsetTop - 130;
@@ -223,7 +302,6 @@
         if (n.x < 0 || n.x > width) n.vx *= -1;
         if (n.y < 0 || n.y > height) n.vy *= -1;
 
-        // Subtle mouse attraction
         const mdx = mouse.x - n.x;
         const mdy = mouse.y - n.y;
         const mdist = Math.hypot(mdx, mdy);
@@ -237,9 +315,10 @@
           const dist = Math.hypot(n.x - m.x, n.y - m.y);
           if (dist < 145) {
             const alpha = (1 - dist / 145) * 0.28;
-            ctx.strokeStyle = n.gold || m.gold
-              ? `rgba(245, 158, 11, ${alpha})`
-              : `rgba(96, 165, 250, ${alpha})`;
+            ctx.strokeStyle =
+              n.gold || m.gold
+                ? `rgba(245, 158, 11, ${alpha})`
+                : `rgba(96, 165, 250, ${alpha})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
@@ -349,7 +428,7 @@
   renderSkills("data-science");
 
   // --------------------------------------------------------------------------
-  // 9. Projects Filter + Interactive Detail Modal
+  // 9. Projects Filter + Interactive Detail Modal (with Dates & YouTube)
   // --------------------------------------------------------------------------
   const projectsGrid = document.getElementById("projects-grid");
   const projectFilterBtns = document.querySelectorAll("[data-project-filter]");
@@ -364,23 +443,27 @@
     projectsGrid.innerHTML = items
       .map((p) => {
         const media = p.image
-          ? `<img src="${p.image}" alt="${p.title}" loading="lazy">`
+          ? `<img src="${p.image}" alt="${escapeHtml(p.title)}" loading="lazy">`
           : `<div class="project-thumb-placeholder">
                <i class="fas ${p.icon || "fa-cube"}"></i>
                <strong>${p.categoryLabel}</strong>
              </div>`;
+        const dateBadge = p.date
+          ? `<span class="project-date-badge">${escapeHtml(p.date)}</span>`
+          : "";
         return `
-          <article class="project-card" data-project-id="${p.id}" tabindex="0" role="button" aria-label="Open details for ${p.title}">
+          <article class="project-card" data-project-id="${p.id}" tabindex="0" role="button" aria-label="Open details for ${escapeHtml(p.title)}">
             <div class="project-thumb">
               ${media}
               <span class="project-cat-badge">${p.categoryLabel}</span>
+              ${dateBadge}
             </div>
             <div class="project-body">
               <h3>${p.title}</h3>
               <p>${p.shortDesc}</p>
               <div class="project-footer">
-                <span>Inspect Project</span>
-                <i class="fas fa-arrow-right"></i>
+                <span>${p.youtubeId ? "Watch Demo" : "Inspect Project"}</span>
+                <i class="fas ${p.youtubeId ? "fa-play-circle" : "fa-arrow-right"}"></i>
               </div>
             </div>
           </article>
@@ -473,20 +556,45 @@
   renderPublications();
 
   // --------------------------------------------------------------------------
-  // 11. Interactive Blog Section & Reader Modal
+  // 11. Dynamic Blog Loader (posts/posts.json) + Filters + Reader Modal
   // --------------------------------------------------------------------------
   const blogGrid = document.getElementById("blog-grid");
   const blogSearch = document.getElementById("blog-search");
-  const blogFilterBtns = document.querySelectorAll("[data-blog-filter]");
+  const blogFiltersWrap = document.getElementById("blog-filters");
   let currentBlogFilter = "all";
 
+  function rebuildBlogFilters() {
+    if (!blogFiltersWrap) return;
+    const cats = Array.from(
+      new Set(loadedBlogPosts.map((p) => p.category).filter(Boolean))
+    );
+    const buttons = [
+      `<button type="button" class="filter-btn ${currentBlogFilter === "all" ? "active" : ""}" data-blog-filter="all">All Articles (${loadedBlogPosts.length})</button>`,
+      ...cats.map(
+        (c) =>
+          `<button type="button" class="filter-btn ${currentBlogFilter === c ? "active" : ""}" data-blog-filter="${escapeHtml(c)}">${escapeHtml(c)}</button>`
+      )
+    ];
+    blogFiltersWrap.innerHTML = buttons.join("");
+    blogFiltersWrap.querySelectorAll("[data-blog-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentBlogFilter = btn.dataset.blogFilter;
+        blogFiltersWrap
+          .querySelectorAll("[data-blog-filter]")
+          .forEach((b) => b.classList.toggle("active", b === btn));
+        renderBlog();
+      });
+    });
+  }
+
   function renderBlog() {
-    if (!blogGrid || !DATA.blogPosts) return;
+    if (!blogGrid) return;
     const q = (blogSearch ? blogSearch.value : "").trim().toLowerCase();
-    const filtered = DATA.blogPosts.filter((post) => {
+    const filtered = loadedBlogPosts.filter((post) => {
       const matchCat =
         currentBlogFilter === "all" || post.category === currentBlogFilter;
-      const haystack = `${post.title} ${post.excerpt} ${post.tags.join(" ")}`.toLowerCase();
+      const tags = Array.isArray(post.tags) ? post.tags.join(" ") : "";
+      const haystack = `${post.title} ${post.excerpt} ${tags}`.toLowerCase();
       return matchCat && (!q || haystack.includes(q));
     });
 
@@ -498,16 +606,16 @@
     blogGrid.innerHTML = filtered
       .map(
         (post) => `
-        <article class="blog-card" data-post-id="${post.id}" tabindex="0" role="button" aria-label="Read article: ${post.title}">
+        <article class="blog-card" data-post-id="${escapeHtml(post.id)}" tabindex="0" role="button" aria-label="Read article: ${escapeHtml(post.title)}">
           <div class="blog-meta">
-            <span class="blog-cat">${post.category}</span>
-            <span><i class="far fa-calendar-alt"></i> ${post.date}</span>
-            <span><i class="far fa-clock"></i> ${post.readTime}</span>
+            <span class="blog-cat">${escapeHtml(post.category || "Article")}</span>
+            <span><i class="far fa-calendar-alt"></i> ${escapeHtml(post.date || "")}</span>
+            <span><i class="far fa-clock"></i> ${escapeHtml(post.readTime || "4 min read")}</span>
           </div>
-          <h3>${post.title}</h3>
-          <p class="blog-excerpt">${post.excerpt}</p>
+          <h3>${escapeHtml(post.title)}</h3>
+          <p class="blog-excerpt">${escapeHtml(post.excerpt || "")}</p>
           <div class="timeline-tags" style="margin-bottom: 1rem;">
-            ${post.tags.map((t) => `<span class="mini-tag">#${t}</span>`).join("")}
+            ${(post.tags || []).map((t) => `<span class="mini-tag">#${escapeHtml(t)}</span>`).join("")}
           </div>
           <span class="blog-read-more">Read Article <i class="fas fa-arrow-right"></i></span>
         </article>
@@ -516,18 +624,31 @@
       .join("");
   }
 
-  blogFilterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      currentBlogFilter = btn.dataset.blogFilter;
-      blogFilterBtns.forEach((b) => b.classList.toggle("active", b === btn));
-      renderBlog();
-    });
-  });
+  async function initBlog() {
+    try {
+      const res = await fetch("posts/posts.json?t=" + Date.now(), { cache: "no-store" });
+      if (res.ok) {
+        const json = await res.json();
+        if (Array.isArray(json) && json.length) {
+          loadedBlogPosts = json;
+        }
+      }
+    } catch (_) {
+      // Fallback to DATA.blogPosts (e.g. local file:// preview)
+    }
+    rebuildBlogFilters();
+    renderBlog();
+
+    if (window.location.hash.startsWith("#blog-")) {
+      const slug = window.location.hash.replace("#blog-", "");
+      setTimeout(() => openPostById(slug), 250);
+    }
+  }
 
   if (blogSearch) {
     blogSearch.addEventListener("input", renderBlog);
   }
-  renderBlog();
+  initBlog();
 
   // --------------------------------------------------------------------------
   // 12. Shared Modal Controller (Projects & Blog Articles)
@@ -549,7 +670,6 @@
     if (!modalBackdrop) return;
     modalBackdrop.classList.remove("open");
     document.body.style.overflow = "";
-    // Stop any playing embedded video
     modalBody.innerHTML = "";
   }
 
@@ -568,42 +688,47 @@
     if (!p) return;
     const mediaHtml = p.youtubeId
       ? `<div class="video-embed">
-           <iframe src="https://www.youtube.com/embed/${p.youtubeId}" title="${p.title}" allowfullscreen></iframe>
+           <iframe src="https://www.youtube.com/embed/${p.youtubeId}" title="${escapeHtml(p.title)}" allowfullscreen></iframe>
          </div>`
       : p.image
-      ? `<img src="${p.image}" alt="${p.title}" style="width:100%;border-radius:12px;margin-bottom:1.25rem;max-height:360px;object-fit:cover;">`
+      ? `<img src="${p.image}" alt="${escapeHtml(p.title)}" style="width:100%;border-radius:12px;margin-bottom:1.25rem;max-height:360px;object-fit:cover;">`
       : "";
 
     openModal(
       p.title,
       `
       ${mediaHtml}
-      <div class="timeline-tags" style="margin-bottom:1rem;">
-        ${p.tags.map((t) => `<span class="mini-tag">${t}</span>`).join("")}
+      <div class="blog-meta" style="margin-bottom:0.85rem;">
+        <span class="blog-cat">${escapeHtml(p.categoryLabel)}</span>
+        ${p.date ? `<span><i class="far fa-calendar-alt"></i> ${escapeHtml(p.date)}</span>` : ""}
       </div>
-      <p style="color:var(--text-secondary);font-size:0.98rem;margin-bottom:1.5rem;">${p.fullDesc}</p>
+      <div class="timeline-tags" style="margin-bottom:1rem;">
+        ${(p.tags || []).map((t) => `<span class="mini-tag">${escapeHtml(t)}</span>`).join("")}
+      </div>
+      <p style="color:var(--text-secondary);font-size:0.98rem;margin-bottom:1.5rem;">${escapeHtml(p.fullDesc)}</p>
       <a href="${p.link}" target="_blank" rel="noopener noreferrer" class="btn btn-solid">
-        <i class="fas fa-external-link-alt"></i> ${p.linkLabel}
+        <i class="fas fa-external-link-alt"></i> ${escapeHtml(p.linkLabel)}
       </a>
       `
     );
   }
 
   function openPostById(id) {
-    const post = (DATA.blogPosts || []).find((x) => x.id === id);
+    const post = loadedBlogPosts.find((x) => x.id === id);
     if (!post) return;
+    const contentHtml = post.markdown ? renderMarkdown(post.markdown) : (post.body || "");
     openModal(
       post.title,
       `
       <div class="blog-meta" style="margin-bottom:1.2rem;">
-        <span class="blog-cat">${post.category}</span>
-        <span><i class="far fa-calendar-alt"></i> ${post.date}</span>
-        <span><i class="far fa-clock"></i> ${post.readTime}</span>
+        <span class="blog-cat">${escapeHtml(post.category || "Article")}</span>
+        <span><i class="far fa-calendar-alt"></i> ${escapeHtml(post.date || "")}</span>
+        <span><i class="far fa-clock"></i> ${escapeHtml(post.readTime || "4 min read")}</span>
       </div>
-      <div class="article-body">${post.body}</div>
+      <div class="article-body">${contentHtml}</div>
       <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;">
         <div class="timeline-tags" style="margin:0;">
-          ${post.tags.map((t) => `<span class="mini-tag">#${t}</span>`).join("")}
+          ${(post.tags || []).map((t) => `<span class="mini-tag">#${escapeHtml(t)}</span>`).join("")}
         </div>
         <button type="button" class="pub-btn" id="share-post-btn">
           <i class="fas fa-share-alt"></i> Copy Link
@@ -651,12 +776,6 @@
         }
       }
     });
-  }
-
-  // Deep-link support for shared blog URLs (#blog-<id>)
-  if (window.location.hash.startsWith("#blog-")) {
-    const slug = window.location.hash.replace("#blog-", "");
-    setTimeout(() => openPostById(slug), 350);
   }
 
   // --------------------------------------------------------------------------

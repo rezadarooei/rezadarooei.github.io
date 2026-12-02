@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Portfolio Content Data — Easy to edit & extend!
-   To add a new blog post, project, or publication, append an entry below.
+   Portfolio Content Data — Reza Darooei
+   Projects sorted newest -> oldest using verified YouTube dates.
+   Blog posts are loaded dynamically from posts/posts.json (with fallback here).
    ========================================================================== */
 
 window.PORTFOLIO_DATA = {
@@ -16,7 +17,7 @@ window.PORTFOLIO_DATA = {
       { name: "Sparse Representations & Wavelet/X-Let Transforms", level: "Expert", pct: 94 }
     ],
     "immersive": [
-      { name: "Unreal Engine (C++ & Blueprints)", level: "Expert", pct: 96 },
+      { name: "Unreal Engine 5 (C++ & Blueprints)", level: "Expert", pct: 96 },
       { name: "Unity (C# & Medical VR)", level: "Advanced", pct: 88 },
       { name: "Virtual & Augmented Reality Systems", level: "Expert", pct: 95 },
       { name: "Interactive Clinical Simulation Design", level: "Expert", pct: 92 },
@@ -43,113 +44,205 @@ window.PORTFOLIO_DATA = {
 
   projects: [
     {
-      id: "unibe-pediatric-vr",
-      title: "VR Pediatric Communication Training",
-      category: "vr",
-      categoryLabel: "VR & Medical",
-      image: "",
-      icon: "fa-vr-cardboard",
-      shortDesc: "VR-based blended-learning solution at the University of Bern training young physicians to communicate with distressed pediatric patients.",
-      fullDesc: "Developed at the Software Engineering Group (SEG), University of Bern, supported by the Swiss Government Excellence Scholarship, Hasler Foundation (50,000 CHF), and Belearn (105,000 CHF) grants. Features controlled immersive clinical scenarios for trust-building, empathy, and communication practice under high-stress pediatric care.",
-      tags: ["University of Bern", "VR", "Medical Education", "Digital Humans", "AI"],
-      link: "https://seg.inf.unibe.ch/",
-      linkLabel: "SEG Lab Page",
-      youtubeId: ""
+      id: "unreal-59-animation",
+      title: "Unreal 5.9 Animation Generation",
+      date: "Nov 2026",
+      category: "game",
+      categoryLabel: "Game Dev & Animation",
+      image: "https://img.youtube.com/vi/sEJnEpIZFuU/hqdefault.jpg",
+      shortDesc: "Next-generation character animation generation pipeline built in Unreal Engine 5.9 for realistic digital humans.",
+      fullDesc: "Showcasing real-time animation generation workflows in Unreal Engine 5.9—exploring automated motion synthesis and expressive character movement for interactive simulations and virtual humans.",
+      tags: ["Unreal Engine 5.9", "Animation Generation", "Digital Humans", "Real-Time 3D"],
+      link: "https://www.youtube.com/watch?v=sEJnEpIZFuU",
+      linkLabel: "Watch on YouTube",
+      youtubeId: "sEJnEpIZFuU"
     },
     {
-      id: "vr-mri",
-      title: "VR Pediatric MRI Familiarization (Echosim)",
+      id: "pediatrust-vr",
+      title: "PediaTrust — Teaching Soft-Skills to Physicians",
+      date: "Aug 2026",
       category: "vr",
       categoryLabel: "VR & Medical",
-      image: "img/items/item3.png",
-      shortDesc: "Serious VR game designed to reduce pediatric anxiety and improve patient cooperation prior to MRI procedures.",
-      fullDesc: "Built as Cofounder & CEO of Ortho Game and Echosim. Simulates the sights, sounds, and workflow of an MRI scanner in a playful virtual environment so children and anxious patients become comfortable before entering the real scanner—reducing motion artifacts and sedation needs.",
-      tags: ["VR", "Serious Games", "Healthcare Startup", "Pediatric MRI"],
-      link: "https://www.youtube.com/watch?v=JxnxCSaiiFI&t=36s",
-      linkLabel: "Watch Demo on YouTube",
-      youtubeId: "JxnxCSaiiFI"
+      image: "https://img.youtube.com/vi/UTrb-q-6p0w/hqdefault.jpg",
+      shortDesc: "VR-based blended-learning platform at the University of Bern training young physicians to communicate with distressed pediatric patients.",
+      fullDesc: "PediaTrust is an immersive VR and AI blended-learning solution developed at the Software Engineering Group (SEG), University of Bern, supported by the Swiss Government Excellence Scholarship, Hasler Foundation (50,000 CHF), and Belearn (105,000 CHF) grants. It immerses clinicians in controlled pediatric scenarios to practice empathy, trust-building, and communication under pressure.",
+      tags: ["PediaTrust", "University of Bern", "Medical VR", "Soft-Skills Training", "AI"],
+      link: "https://www.youtube.com/watch?v=UTrb-q-6p0w",
+      linkLabel: "Watch PediaTrust Demo",
+      youtubeId: "UTrb-q-6p0w"
+    },
+    {
+      id: "unreal-58-animation",
+      title: "Unreal 5.8 New Animation Update",
+      date: "Jul 2026",
+      category: "game",
+      categoryLabel: "Game Dev & Animation",
+      image: "https://img.youtube.com/vi/W8OCi_LicGA/hqdefault.jpg",
+      shortDesc: "Exploring Unreal Engine 5.8 character animation tools and real-time facial/body motion refinements.",
+      fullDesc: "Demonstration of updated animation capabilities in Unreal Engine 5.8, focusing on smoother transitions and responsive character control applicable to interactive virtual patients and serious games.",
+      tags: ["Unreal Engine 5.8", "Character Animation", "Interactive 3D"],
+      link: "https://www.youtube.com/watch?v=W8OCi_LicGA",
+      linkLabel: "Watch on YouTube",
+      youtubeId: "W8OCi_LicGA"
+    },
+    {
+      id: "llm-demo-website",
+      title: "LLM Interactive Demo Website",
+      date: "Jan 2026",
+      category: "ai",
+      categoryLabel: "AI & Data Science",
+      image: "https://img.youtube.com/vi/t_Tz49j0MIU/hqdefault.jpg",
+      shortDesc: "End-to-end Large Language Model web integration connecting Gemini/Hugging Face agents to a live portfolio site.",
+      fullDesc: "Walkthrough of building and deploying a custom LLM-powered career assistant with function calling, real-time notifications, and seamless web embedding.",
+      tags: ["LLM", "Gemini API", "Hugging Face", "Gradio", "Web AI"],
+      link: "https://www.youtube.com/watch?v=t_Tz49j0MIU",
+      linkLabel: "Watch on YouTube",
+      youtubeId: "t_Tz49j0MIU"
+    },
+    {
+      id: "realtime-animation",
+      title: "Realtime Digital Human Animation",
+      date: "2023",
+      category: "game",
+      categoryLabel: "Game Dev & Animation",
+      image: "https://img.youtube.com/vi/IvxprbDJjRE/hqdefault.jpg",
+      shortDesc: "Real-time facial and skeletal animation pipeline for lifelike interactive characters.",
+      fullDesc: "Demonstrates real-time animation streaming and rigging workflows designed for responsive digital humans in healthcare VR and serious-game experiences.",
+      tags: ["Realtime Animation", "Digital Humans", "Unreal Engine"],
+      link: "https://www.youtube.com/watch?v=IvxprbDJjRE",
+      linkLabel: "Watch on YouTube",
+      youtubeId: "IvxprbDJjRE"
+    },
+    {
+      id: "frozen-shoulder-mvp",
+      title: "Frozen Shoulder Rehabilitation MVP",
+      date: "2022",
+      category: "vr",
+      categoryLabel: "VR & Medical",
+      image: "https://img.youtube.com/vi/7LZ1tS36jUw/hqdefault.jpg",
+      shortDesc: "Interactive serious-game MVP for guided frozen-shoulder physical therapy and range-of-motion exercises.",
+      fullDesc: "Developed as part of Ortho Game's digital rehabilitation suite. Turns repetitive physiotherapy movements into engaging, guided interactive tasks that track patient consistency and motivation.",
+      tags: ["Ortho Game", "Rehabilitation", "Serious Games", "MedTech"],
+      link: "https://www.youtube.com/watch?v=7LZ1tS36jUw",
+      linkLabel: "Watch MVP Video",
+      youtubeId: "7LZ1tS36jUw"
+    },
+    {
+      id: "ai-in-medicine-talk",
+      title: "AI in Medicine — Practical Examples",
+      date: "2022",
+      category: "ai",
+      categoryLabel: "AI & Data Science",
+      image: "https://img.youtube.com/vi/64khSmQCIoQ/hqdefault.jpg",
+      shortDesc: "Educational overview of real-world biomedical AI applications across medical imaging and clinical workflows (Persian).",
+      fullDesc: "A practical walkthrough of how deep learning and machine learning transform medical diagnostics, imaging segmentation, and clinical decision support.",
+      tags: ["AI in Medicine", "Education", "Medical Imaging"],
+      link: "https://www.youtube.com/watch?v=64khSmQCIoQ",
+      linkLabel: "Watch Talk",
+      youtubeId: "64khSmQCIoQ"
+    },
+    {
+      id: "vr-conference-room",
+      title: "Virtual Reality Conference Room",
+      date: "2021",
+      category: "vr",
+      categoryLabel: "VR & Medical",
+      image: "https://img.youtube.com/vi/7nFKZ6YUV2w/hqdefault.jpg",
+      shortDesc: "Interactive multi-user VR environment built for remote presentations and immersive collaboration.",
+      fullDesc: "Custom 3D virtual meeting space built to explore spatial presence, avatar interaction, and immersive remote collaboration.",
+      tags: ["Virtual Reality", "Spatial Computing", "3D Environment"],
+      link: "https://www.youtube.com/watch?v=7nFKZ6YUV2w",
+      linkLabel: "Watch Demo",
+      youtubeId: "7nFKZ6YUV2w"
     },
     {
       id: "vr-acrophobia",
-      title: "BarBam — VR Acrophobia Therapy",
+      title: "BarBam — VR Acrophobia Treatment Game",
+      date: "2020",
       category: "vr",
       categoryLabel: "VR & Medical",
       image: "img/items/item2.png",
       shortDesc: "Peer-reviewed virtual reality exposure therapy game for treating fear of heights (published at ISGS 2019).",
-      fullDesc: "An interactive VR serious game developed in collaboration with medical researchers at Isfahan University of Medical Sciences. Uses progressive height exposure scenarios to support clinical acrophobia therapy while maintaining patient safety and engagement.",
+      fullDesc: "An interactive VR serious game developed with medical researchers at Isfahan University of Medical Sciences. Uses progressive height exposure scenarios to support clinical acrophobia therapy safely.",
       tags: ["VR Exposure Therapy", "Unreal Engine", "Published Research"],
-      link: "https://www.youtube.com/watch?v=ILBwPJpQr-I",
-      linkLabel: "Watch Demo on YouTube",
-      youtubeId: "ILBwPJpQr-I"
+      link: "https://www.youtube.com/watch?v=v7TVm08EP94",
+      linkLabel: "Watch BarBam Demo",
+      youtubeId: "v7TVm08EP94"
     },
     {
       id: "python-unreal-ml",
-      title: "Machine Learning with Python inside Unreal Engine",
+      title: "Python for Unreal Engine & ML Integration",
+      date: "2019",
       category: "ai",
       categoryLabel: "AI & Data Science",
       image: "img/items/item9.jpg",
-      shortDesc: "Integrating Python ML pipelines directly with Unreal Engine for intelligent, real-time 3D simulations.",
+      shortDesc: "Integrating Python ML pipelines directly with Unreal Engine for intelligent, real-time 3D simulations (2K+ views).",
       fullDesc: "Demonstrates bridging real-time Unreal Engine environments with Python machine learning libraries so simulations can run live inference, adaptive behaviors, and automated telemetry analysis.",
-      tags: ["Python", "Unreal Engine", "Machine Learning", "Real-time AI"],
-      link: "https://youtu.be/k8k5lzwC-SA",
-      linkLabel: "Watch Demo on YouTube",
+      tags: ["Python", "Unreal Engine", "Machine Learning", "Real-Time AI"],
+      link: "https://www.youtube.com/watch?v=k8k5lzwC-SA",
+      linkLabel: "Watch on YouTube",
       youtubeId: "k8k5lzwC-SA"
+    },
+    {
+      id: "vr-mri",
+      title: "MRI 3D Visualization Using Virtual Reality",
+      date: "2019",
+      category: "vr",
+      categoryLabel: "VR & Medical",
+      image: "img/items/item3.png",
+      shortDesc: "Immersive VR MRI visualization and pediatric familiarization designed to reduce scan anxiety.",
+      fullDesc: "Simulates the MRI scanner environment and 3D medical imaging data in VR—forming foundational technology later expanded through Echosim to reduce pediatric anxiety and improve scan cooperation.",
+      tags: ["VR", "MRI Visualization", "Serious Games", "Healthcare"],
+      link: "https://www.youtube.com/watch?v=JxnxCSaiiFI",
+      linkLabel: "Watch Demo",
+      youtubeId: "JxnxCSaiiFI"
     },
     {
       id: "cnn-template",
       title: "Deep Learning CNN Template & OCT Pipelines",
+      date: "2019",
       category: "ai",
       categoryLabel: "AI & Data Science",
       image: "img/items/item7.png",
       shortDesc: "Reusable Convolutional Neural Network framework built for biomedical imaging and rapid deep learning experimentation.",
-      fullDesc: "Modular deep learning architecture template inspired by my doctoral research on automated segmentation of retinal cysts in Optical Coherence Tomography (OCT) scans using X-Let / Dual-Tree Complex Wavelet transforms and Transformer-based U-Nets.",
+      fullDesc: "Modular deep learning architecture template related to doctoral research on automated segmentation of retinal cysts in Optical Coherence Tomography (OCT) scans using X-Let / Dual-Tree Complex Wavelet transforms.",
       tags: ["Deep Learning", "CNN", "Python", "Biomedical Imaging"],
       link: "https://github.com/rezadarooei/Convlutenal-Nural-Network-template-",
-      linkLabel: "View Repository on GitHub",
+      linkLabel: "View on GitHub",
       youtubeId: ""
     },
     {
-      id: "matlab-unity",
-      title: "MATLAB + Unity Medical Rehabilitation Bridge",
-      category: "vr",
-      categoryLabel: "VR & Medical",
-      image: "img/items/item4.png",
-      shortDesc: "Real-time signal processing link between MATLAB biomedical analytics and Unity therapeutic environments.",
-      fullDesc: "Connects MATLAB's scientific signal-processing stack directly to Unity 3D scenes for interactive physical rehabilitation (including frozen-shoulder therapy) and biofeedback visualization.",
-      tags: ["Unity", "MATLAB", "Signal Processing", "Rehabilitation"],
-      link: "https://www.youtube.com/watch?v=_8dAeVzSVTI",
-      linkLabel: "Watch Demo on YouTube",
-      youtubeId: "_8dAeVzSVTI"
-    },
-    {
-      id: "how-mri-works",
-      title: "How MRI Works — 3D Medical Animation",
-      category: "game",
-      categoryLabel: "Game Dev & Animation",
-      image: "img/items/item6.png",
-      shortDesc: "Educational 3D visualization explaining MRI physics and imaging workflows for students and patients.",
-      fullDesc: "A clear, visual breakdown of Magnetic Resonance Imaging principles created to bridge biomedical engineering concepts and patient education.",
-      tags: ["Medical Animation", "3D Visualization", "Education"],
-      link: "https://www.youtube.com/watch?v=PRvsvDLt9Ps",
-      linkLabel: "Watch Video on YouTube",
-      youtubeId: "PRvsvDLt9Ps"
-    },
-    {
       id: "battle-in-rome",
-      title: "Battle In Rome",
+      title: "Rome Battle (Unreal Engine Third-Person Game)",
+      date: "2018",
       category: "game",
       categoryLabel: "Game Dev & Animation",
       image: "img/items/item1.png",
-      shortDesc: "3D action game environment showcasing custom combat mechanics, lighting, and character animation.",
-      fullDesc: "A full 3D game development showcase featuring custom level design, AI enemies, real-time combat mechanics, and atmospheric rendering.",
-      tags: ["Game Development", "3D Environment", "C++ / Blueprints"],
-      link: "https://www.youtube.com/watch?v=ah9BIEnHnlM&t=103s",
+      shortDesc: "3D action game showcase built in Unreal Engine featuring custom combat mechanics, lighting, and AI enemies.",
+      fullDesc: "A third-person Unreal Engine game project featuring custom level design, AI combat behavior, character animations, and atmospheric rendering.",
+      tags: ["Unreal Engine", "Game Development", "C++ / Blueprints"],
+      link: "https://www.youtube.com/watch?v=ah9BIEnHnlM",
       linkLabel: "Watch Gameplay",
       youtubeId: "ah9BIEnHnlM"
     },
     {
+      id: "how-mri-works",
+      title: "How MRI Works — 3D Medical Animation",
+      date: "2018",
+      category: "vr",
+      categoryLabel: "VR & Medical",
+      image: "img/items/item6.png",
+      shortDesc: "Concise 3D medical visualization explaining MRI physics and imaging workflows for students and patients.",
+      fullDesc: "A clear visual breakdown of Magnetic Resonance Imaging principles created to make biomedical engineering concepts accessible to students and patients.",
+      tags: ["Medical Animation", "MRI", "3D Visualization"],
+      link: "https://www.youtube.com/watch?v=PRvsvDLt9Ps",
+      linkLabel: "Watch Video",
+      youtubeId: "PRvsvDLt9Ps"
+    },
+    {
       id: "online-coop-game",
-      title: "Online Multiplayer Co-op Game",
+      title: "Online Multiplayer Co-op Game (GitHub)",
+      date: "2018",
       category: "game",
       categoryLabel: "Game Dev & Animation",
       image: "img/items/item8.jpg",
@@ -157,21 +250,22 @@ window.PORTFOLIO_DATA = {
       fullDesc: "Open-source multiplayer co-op project built in Unreal Engine with C++, covering network replication, shared game states, and cooperative combat mechanics.",
       tags: ["Unreal Engine", "C++", "Networking", "Multiplayer"],
       link: "https://github.com/rezadarooei/COOPGame",
-      linkLabel: "View Repository on GitHub",
+      linkLabel: "View on GitHub",
       youtubeId: ""
     },
     {
-      id: "iclone-animation",
-      title: "Digital Human & iClone Character Animation",
-      category: "game",
-      categoryLabel: "Game Dev & Animation",
-      image: "img/items/item5.png",
-      shortDesc: "Expressive character rigging, facial animation, and digital human storytelling built with iClone & Daz3D.",
-      fullDesc: "Character pipeline demonstrating realistic facial expressions and motion capture workflows—foundational techniques later applied to virtual patients in medical VR training.",
-      tags: ["iClone", "Daz3D", "Digital Humans", "Animation"],
-      link: "https://www.youtube.com/watch?v=dEXHCjyoCR8",
-      linkLabel: "Watch Animation",
-      youtubeId: "dEXHCjyoCR8"
+      id: "matlab-unity",
+      title: "Unity + MATLAB 3D Medical Imaging Bridge",
+      date: "2017",
+      category: "vr",
+      categoryLabel: "VR & Medical",
+      image: "img/items/item4.png",
+      shortDesc: "Real-time link between MATLAB biomedical signal/image processing and Unity 3D visualization (2.5K+ views).",
+      fullDesc: "Connects MATLAB's scientific signal and medical-image processing stack directly to Unity 3D scenes for interactive visualization and therapeutic biofeedback.",
+      tags: ["Unity", "MATLAB", "3D Medical Imaging", "Signal Processing"],
+      link: "https://www.youtube.com/watch?v=_8dAeVzSVTI",
+      linkLabel: "Watch Demo",
+      youtubeId: "_8dAeVzSVTI"
     }
   ],
 
@@ -278,100 +372,17 @@ window.PORTFOLIO_DATA = {
     }
   ],
 
-  /* ========================================================================
-     BLOG POSTS — Add new posts right here! They automatically appear in the
-     Blog section with filtering, search, and a full reading modal.
-     ======================================================================== */
+  /* Fallback posts if opened locally via file:// where fetch('posts/posts.json') is blocked */
   blogPosts: [
     {
       id: "vr-pediatric-communication",
-      title: "Designing VR Scenarios for Pediatric Communication Training",
+      title: "PediaTrust: Designing VR Scenarios for Pediatric Communication Training",
       category: "Healthcare VR",
-      date: "Oct 2026",
-      readTime: "5 min read",
-      tags: ["VR", "Medical Education", "Digital Humans", "University of Bern"],
-      excerpt: "How controlled virtual reality environments and expressive digital humans help young physicians build trust with distressed children before stepping into real emergency rooms.",
-      body: `
-        <p>Communicating with a frightened child in a high-stress clinical setting is one of the hardest skills for young physicians to master. Traditional lectures cannot replicate emotional urgency, and practicing with real pediatric patients carries ethical and logistical limits.</p>
-        <h4>Why Blended VR Learning Works</h4>
-        <p>In our research at the Software Engineering Group (SEG) at the University of Bern, we combine <strong>virtual reality simulations</strong> with structured clinical debriefing. Rather than replacing human mentors, VR creates a safe, repeatable rehearsal space where trainees can experience realistic behavioral cues and refine their communication strategies.</p>
-        <div class="article-callout">
-          <strong>Key Insight:</strong> Realism in medical VR is less about photorealistic shaders and more about <em>behavioral responsiveness</em>—eye contact, vocal pacing, posture, and believable emotional transitions.
-        </div>
-        <h4>Technical Architecture Principles</h4>
-        <ul>
-          <li><strong>Expressive Digital Humans:</strong> Pipelines combining Daz3D, iClone, and Unreal Engine allow subtle micro-expressions that communicate anxiety, hesitation, or relief.</li>
-          <li><strong>Controlled Branching Scenarios:</strong> Clinicians and educators need deterministic checkpoints so trainees can compare outcomes across multiple attempts.</li>
-          <li><strong>AI-Assisted Dialogue & Feedback:</strong> Integrating modern LLMs enables natural conversational turns while still enforcing strict clinical safety guardrails.</li>
-        </ul>
-        <p>When immersive tech is co-designed directly with pediatricians and educational researchers, it stops feeling like a novelty demo and becomes a measurable clinical training instrument.</p>
-      `
-    },
-    {
-      id: "xlet-oct-segmentation",
-      title: "Why Combining X-Let Wavelet Transforms with Deep Learning Boosts OCT Cyst Segmentation",
-      category: "Medical AI",
       date: "Aug 2026",
-      readTime: "6 min read",
-      tags: ["Deep Learning", "OCT Imaging", "Wavelets", "Transformer U-Net"],
-      excerpt: "Lessons from my PhD research: feeding domain-informed multiresolution transforms into CNN and Transformer U-Net architectures to overcome speckle noise in retinal OCT scans.",
-      body: `
-        <p>Optical Coherence Tomography (OCT) is the gold standard for diagnosing retinal pathologies such as Diabetic Macular Edema and Age-Related Macular Degeneration. Yet automated cyst segmentation remains notoriously tricky due to <strong>speckle noise</strong>, low-contrast fluid boundaries, and wide variation in cyst scale.</p>
-        <h4>The Limit of Purely End-to-End Pixel Inputs</h4>
-        <p>Standard convolutional and transformer architectures can learn multi-scale filters from scratch—<em>if</em> you have massive labeled datasets. In medical imaging, expert pixel-level annotations are expensive and scarce. Without structural priors, networks frequently overfit to noise or blur thin cyst boundaries.</p>
-        <h4>Enter X-Let & Dual-Tree Complex Wavelet Transforms</h4>
-        <p>Across our studies in <em>Photonics</em> (2022), <em>Diagnostics</em> (2023), and <em>JMSS</em> (2023), we found that decomposing OCT B-scans with directional multiresolution transforms—such as the <strong>Dual-Tree Complex Wavelet Transform (DTCWT)</strong> and X-Let families—gives deep networks an immediate edge:</p>
-        <ul>
-          <li><strong>Directional Sensitivity:</strong> Captures horizontal retinal layer transitions cleanly while isolating curved fluid pockets.</li>
-          <li><strong>Shift Invariance & Noise Suppression:</strong> Separates high-frequency speckle noise from true anatomical edges before the first encoder layer.</li>
-          <li><strong>Loss-Modified Transformer U-Nets:</strong> Pairing boundary-aware loss functions with hybrid attention improves Dice scores especially on small, hard-to-spot intraretinal cysts.</li>
-        </ul>
-        <div class="article-callout">
-          <strong>Takeaway for Medical AI Engineers:</strong> Classical signal processing and modern deep learning are not rivals—hybridizing them consistently wins in data-constrained clinical domains.
-        </div>
-      `
-    },
-    {
-      id: "fda-regulatory-ai-devices",
-      title: "Navigating Regulatory Affairs for AI-Based Medical Devices: A Builder's Guide",
-      category: "Regulatory & Startups",
-      date: "May 2026",
       readTime: "5 min read",
-      tags: ["FDA Compliance", "Medical AI", "Digital Health", "Startups"],
-      excerpt: "Bridging the gap between research notebooks and market-approved clinical software—what I learned working as both a regulatory affairs specialist and a health-tech cofounder.",
-      body: `
-        <p>Many promising biomedical AI prototypes never reach a single hospital bedside—not because the model accuracy was too low, but because regulatory compliance was treated as an afterthought.</p>
-        <h4>3 Things Every Digital-Health Founder Should Design Early</h4>
-        <ul>
-          <li><strong>Intended Use Defines Everything:</strong> Small wording shifts between "wellness/educational tool" and "clinical diagnostic decision support" completely change your risk classification and clinical evidence requirements.</li>
-          <li><strong>Traceable Data & Model Lineage:</strong> Document dataset demographics, exclusion criteria, preprocessing steps, and validation splits from Day 1. Retroactively reconstructing provenance is painful and slow.</li>
-          <li><strong>Human Factors & Failure Modes:</strong> Regulators evaluate how clinicians actually interact with your UI when the AI is uncertain—not just your test-set AUC.</li>
-        </ul>
-        <div class="article-callout">
-          <strong>Practical Rule:</strong> Build a lightweight Design History File (DHF) alongside your Git repository. Treating compliance as clean engineering saves months during market-entry review.
-        </div>
-        <p>Having sat on both sides of the table—reviewing AI medical device dossiers at the Ministry of Health / FDA and building commercial VR health products at Ortho Game & Echosim—I've seen how early regulatory literacy turns compliance from a bottleneck into a competitive moat.</p>
-      `
-    },
-    {
-      id: "serious-games-mri-anxiety",
-      title: "Reducing Pediatric MRI Anxiety with Serious Games: Inside Echosim",
-      category: "Healthcare VR",
-      date: "Feb 2026",
-      readTime: "4 min read",
-      tags: ["Serious Games", "MRI", "Unity", "Health Tech"],
-      excerpt: "Why loud acoustic pulses and claustrophobic scanner bores lead to failed pediatric scans—and how playful VR familiarization helps children stay calm without sedation.",
-      body: `
-        <p>For a young child, an MRI room looks and sounds intimidating: a narrow tunnel, strict instructions to lie completely still, and loud rhythmic knocking noises. Anxiety often leads to movement artifacts, aborted scans, or costly general anesthesia.</p>
-        <h4>Turning Preparation into Play</h4>
-        <p>Through <strong>Ortho Game and Echosim</strong>, we designed VR-based MRI familiarization experiences that let children explore a virtual scanner room at their own pace before their appointment:</p>
-        <ul>
-          <li><strong>Gradual Sensory Desensitization:</strong> Introducing authentic MRI acoustic profiles in a gamified narrative reduces fear of the unknown.</li>
-          <li><strong>Stillness Mini-Games:</strong> Head-tracking feedback turns "staying still" into a rewarding game challenge rather than a stressful command.</li>
-          <li><strong>Lower Clinical Friction:</strong> Better patient cooperation reduces rescan rates and eases stress on parents and radiology technicians alike.</li>
-        </ul>
-        <p>Whether in pediatric MRI preparation, acrophobia exposure therapy (<em>BarBam</em>), or frozen-shoulder rehabilitation, the best serious games hide evidence-based clinical mechanics inside genuinely engaging interactive design.</p>
-      `
+      tags: ["PediaTrust", "VR", "Medical Education", "University of Bern"],
+      excerpt: "How controlled virtual reality environments and expressive digital humans help young physicians build trust with distressed children before stepping into real emergency rooms.",
+      markdown: "Communicating with a frightened child in a high-stress clinical setting is one of the hardest skills for young physicians to master.\n\n## Why Blended VR Learning Works\nIn our **PediaTrust** research at the University of Bern, we combine **virtual reality simulations** with structured clinical debriefing.\n\nWatch our [PediaTrust demo video on YouTube](https://www.youtube.com/watch?v=UTrb-q-6p0w)."
     }
   ]
 };

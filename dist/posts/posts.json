@@ -1,0 +1,42 @@
+[
+  {
+    "id": "vr-pediatric-communication",
+    "title": "PediaTrust: Designing VR Scenarios for Pediatric Communication Training",
+    "category": "Healthcare VR",
+    "date": "Aug 2026",
+    "readTime": "5 min read",
+    "tags": ["PediaTrust", "VR", "Medical Education", "University of Bern"],
+    "excerpt": "How controlled virtual reality environments and expressive digital humans help young physicians build trust with distressed children before stepping into real emergency rooms.",
+    "markdown": "Communicating with a frightened child in a high-stress clinical setting is one of the hardest skills for young physicians to master. Traditional lectures cannot replicate emotional urgency, and practicing with real pediatric patients carries ethical and logistical limits.\n\n## Why Blended VR Learning Works\nIn our **PediaTrust** research at the Software Engineering Group (SEG) at the University of Bern, we combine **virtual reality simulations** with structured clinical debriefing. Rather than replacing human mentors, VR creates a safe, repeatable rehearsal space where trainees can experience realistic behavioral cues and refine their communication strategies.\n\n> **Key Insight:** Realism in medical VR is less about photorealistic shaders and more about *behavioral responsiveness*—eye contact, vocal pacing, posture, and believable emotional transitions.\n\n## Technical Architecture Principles\n- **Expressive Digital Humans:** Pipelines combining Unreal Engine 5, Daz3D, and iClone allow subtle micro-expressions that communicate anxiety, hesitation, or relief.\n- **Controlled Branching Scenarios:** Clinicians and educators need deterministic checkpoints so trainees can compare outcomes across multiple attempts.\n- **AI-Assisted Dialogue & Feedback:** Integrating modern LLMs enables natural conversational turns while still enforcing strict clinical safety guardrails.\n\nWatch our [PediaTrust demo video on YouTube](https://www.youtube.com/watch?v=UTrb-q-6p0w) to see the system in action."
+  },
+  {
+    "id": "xlet-oct-segmentation",
+    "title": "Why Combining X-Let Wavelet Transforms with Deep Learning Boosts OCT Cyst Segmentation",
+    "category": "Medical AI",
+    "date": "Jun 2026",
+    "readTime": "6 min read",
+    "tags": ["Deep Learning", "OCT Imaging", "Wavelets", "Transformer U-Net"],
+    "excerpt": "Lessons from my PhD research: feeding domain-informed multiresolution transforms into CNN and Transformer U-Net architectures to overcome speckle noise in retinal OCT scans.",
+    "markdown": "Optical Coherence Tomography (OCT) is the gold standard for diagnosing retinal pathologies such as Diabetic Macular Edema and Age-Related Macular Degeneration. Yet automated cyst segmentation remains notoriously tricky due to **speckle noise**, low-contrast fluid boundaries, and wide variation in cyst scale.\n\n## The Limit of Purely End-to-End Pixel Inputs\nStandard convolutional and transformer architectures can learn multi-scale filters from scratch—*if* you have massive labeled datasets. In medical imaging, expert pixel-level annotations are expensive and scarce. Without structural priors, networks frequently overfit to noise or blur thin cyst boundaries.\n\n## Enter X-Let & Dual-Tree Complex Wavelet Transforms\nAcross our studies in *Photonics* (2022), *Diagnostics* (2023), and *JMSS* (2023), decomposing OCT B-scans with directional multiresolution transforms—such as the **Dual-Tree Complex Wavelet Transform (DTCWT)** and X-Let families—gives deep networks an immediate edge:\n- **Directional Sensitivity:** Captures horizontal retinal layer transitions cleanly while isolating curved fluid pockets.\n- **Shift Invariance & Noise Suppression:** Separates high-frequency speckle noise from true anatomical edges before the first encoder layer.\n- **Loss-Modified Transformer U-Nets:** Pairing boundary-aware loss functions with hybrid attention improves Dice scores especially on small intraretinal cysts.\n\n> **Takeaway for Medical AI Engineers:** Classical signal processing and modern deep learning are not rivals—hybridizing them consistently wins in data-constrained clinical domains."
+  },
+  {
+    "id": "fda-regulatory-ai-devices",
+    "title": "Navigating Regulatory Affairs for AI-Based Medical Devices: A Builder's Guide",
+    "category": "Regulatory & Startups",
+    "date": "Apr 2026",
+    "readTime": "5 min read",
+    "tags": ["FDA Compliance", "Medical AI", "Digital Health", "Startups"],
+    "excerpt": "Bridging the gap between research notebooks and market-approved clinical software—what I learned working as both a regulatory affairs specialist and a health-tech cofounder.",
+    "markdown": "Many promising biomedical AI prototypes never reach a single hospital bedside—not because the model accuracy was too low, but because regulatory compliance was treated as an afterthought.\n\n## 3 Things Every Digital-Health Founder Should Design Early\n- **Intended Use Defines Everything:** Small wording shifts between wellness/educational tools and clinical diagnostic decision support completely change your risk classification and clinical evidence requirements.\n- **Traceable Data & Model Lineage:** Document dataset demographics, exclusion criteria, preprocessing steps, and validation splits from Day 1. Retroactively reconstructing provenance is slow and painful.\n- **Human Factors & Failure Modes:** Regulators evaluate how clinicians actually interact with your UI when the AI is uncertain—not just your test-set AUC.\n\n> **Practical Rule:** Build a lightweight Design History File (DHF) alongside your Git repository. Treating compliance as clean engineering saves months during market-entry review.\n\nHaving sat on both sides of the table—reviewing AI medical device dossiers at the Ministry of Health / FDA and building commercial VR health products at Ortho Game & Echosim—I've seen how early regulatory literacy turns compliance from a bottleneck into a competitive moat."
+  },
+  {
+    "id": "serious-games-mri-anxiety",
+    "title": "Reducing Pediatric MRI Anxiety with Serious Games: Inside Echosim",
+    "category": "Healthcare VR",
+    "date": "Feb 2026",
+    "readTime": "4 min read",
+    "tags": ["Serious Games", "MRI", "Unity", "Health Tech"],
+    "excerpt": "Why loud acoustic pulses and claustrophobic scanner bores lead to failed pediatric scans—and how playful VR familiarization helps children stay calm without sedation.",
+    "markdown": "For a young child, an MRI room looks and sounds intimidating: a narrow tunnel, strict instructions to lie completely still, and loud rhythmic knocking noises. Anxiety often leads to movement artifacts, aborted scans, or costly general anesthesia.\n\n## Turning Preparation into Play\nThrough **Ortho Game and Echosim**, we designed VR-based MRI familiarization experiences that let children explore a virtual scanner room at their own pace before their appointment:\n- **Gradual Sensory Desensitization:** Introducing authentic MRI acoustic profiles in a gamified narrative reduces fear of the unknown.\n- **Stillness Mini-Games:** Head-tracking feedback turns staying still into a rewarding game challenge rather than a stressful command.\n- **Lower Clinical Friction:** Better patient cooperation reduces rescan rates and eases stress on parents and radiology technicians alike.\n\nWhether in pediatric MRI preparation, acrophobia exposure therapy (*BarBam*), or frozen-shoulder rehabilitation, the best serious games hide evidence-based clinical mechanics inside genuinely engaging interactive design."
+  }
+]

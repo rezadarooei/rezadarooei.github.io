@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog Studio — Reza Darooei</title>
+  <link rel="icon" href="img/favicons.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body { padding-top: 2rem; padding-bottom: 4rem; }
+    .studio-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .studio-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .drop-zone {
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      text-align: center;
+      background: var(--bg-subtle);
+      cursor: pointer;
+      transition: all var(--transition);
+      margin-bottom: 1.25rem;
+    }
+    .drop-zone:hover, .drop-zone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .post-list-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.75rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      margin-bottom: 0.6rem;
+      cursor: pointer;
+      transition: border-color var(--transition);
+    }
+    .post-list-item:hover, .post-list-item.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .post-list-title {
+      font-weight: 700;
+      font-size: 0.88rem;
+      line-height: 1.3;
+    }
+    .post-list-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+    .editor-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.5rem;
+    }
+    .toolbar button {
+      padding: 0.3rem 0.62rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+    .toolbar button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .preview-pane {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      padding: 1rem 1.15rem;
+      min-height: 290px;
+      max-height: 430px;
+      overflow-y: auto;
+    }
+    .publish-box {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 1rem;
+    }
+    .gh-settings {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+    }
+    .status-banner {
+      display: none;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .status-banner.ok {
+      display: block;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid var(--emerald);
+    }
+    .status-banner.err {
+      display: block;
+      background: rgba(239, 68, 68, 0.12);
+      color: #ef4444;
+      border: 1px solid #ef4444;
+    }
+    @media (max-width: 960px) {
+      .studio-grid, .editor-split { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="studio-top">
+      <div>
+        <a href="index.html#blog" style="font-size:0.88rem;font-weight:600;"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+        <h1 style="font-family:var(--font-display);font-size:1.75rem;margin-top:0.25rem;">
+          <i class="fas fa-pen-nib" style="color:var(--accent)"></i> Reza's Blog Upload Studio
+        </h1>
+        <p style="font-size:0.9rem;color:var(--text-secondary);">
+          Upload a Markdown (<code>.md</code>) file or write directly, preview live, and publish straight to GitHub Pages.
+        </p>
+      </div>
+      <div style="display:flex;gap:0.6rem;align-items:center;">
+        <button type="button" class="btn btn-outline" id="new-post-btn"><i class="fas fa-plus"></i> New Post</button>
+        <button type="button" class="icon-btn" id="studio-theme-btn" style="border-color:var(--border);color:var(--text);background:var(--bg-elevated);" aria-label="Toggle theme">
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="studio-grid">
+      <!-- Sidebar: Existing Posts -->
+      <aside class="studio-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.9rem;">
+          <h2 style="font-family:var(--font-display);font-size:1.05rem;">Published Posts (<span id="post-count">0</span>)</h2>
+          <button type="button" class="pub-btn" id="reload-posts-btn" title="Reload from posts.json"><i class="fas fa-sync-alt"></i></button>
+        </div>
+        <div id="studio-post-list"></div>
+      </aside>
+
+      <!-- Main Editor -->
+      <section class="studio-card">
+        <!-- Drag & Drop Markdown Upload -->
+        <div class="drop-zone" id="drop-zone">
+          <input type="file" id="md-file-input" accept=".md,.markdown,.txt" hidden />
+          <i class="fas fa-cloud-upload-alt" style="font-size:1.7rem;color:var(--accent);margin-bottom:0.4rem;"></i>
+          <div style="font-weight:700;font-size:0.95rem;">Drop a <code>.md</code> or <code>.txt</code> file here, or click to upload</div>
+          <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.2rem;">Automatically extracts title, excerpt, and estimated reading time</div>
+        </div>
+
+        <form id="post-form">
+          <input type="hidden" id="p-id" />
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="p-title">Article Title</label>
+              <input id="p-title" type="text" class="form-control" placeholder="e.g. Building Expressive Virtual Patients in Unreal Engine 5.9" required />
+            </div>
+            <div class="form-group">
+              <label for="p-category">Category</label>
+              <input id="p-category" list="cat-suggestions" type="text" class="form-control" value="Healthcare VR" required />
+              <datalist id="cat-suggestions">
+                <option value="Healthcare VR"></option>
+                <option value="Medical AI"></option>
+                <option value="Regulatory & Startups"></option>
+                <option value="Unreal & Game Dev"></option>
+                <option value="LLM Engineering"></option>
+              </datalist>
+            </div>
+            <div class="form-group">
+              <label for="p-date">Date</label>
+              <input id="p-date" type="text" class="form-control" required />
+            </div>
+            <div class="form-group full">
+              <label for="p-tags">Tags (comma separated)</label>
+              <input id="p-tags" type="text" class="form-control" placeholder="VR, Unreal Engine, Medical AI, University of Bern" />
+            </div>
+            <div class="form-group full">
+              <label for="p-excerpt">Short Excerpt (shown on the blog card)</label>
+              <input id="p-excerpt" type="text" class="form-control" placeholder="1–2 sentence summary of your post..." required />
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top:0.4rem;">
+            <label for="p-markdown">Content (Markdown) &amp; Live Preview</label>
+            <div class="toolbar">
+              <button type="button" data-insert="## Heading\n">H2</button>
+              <button type="button" data-insert="**bold text**">Bold</button>
+              <button type="button" data-insert="*italic*">Italic</button>
+              <button type="button" data-insert="- Bullet item\n">Bullets</button>
+              <button type="button" data-insert="> **Key Insight:** ">Callout</button>
+              <button type="button" data-insert="[Link text](https://example.com)">Link</button>
+              <button type="button" data-insert="![Image caption](https://...)">Image</button>
+            </div>
+            <div class="editor-split">
+              <textarea id="p-markdown" class="form-control" style="min-height:290px;font-family:var(--font-mono);font-size:0.86rem;" placeholder="Write your article in Markdown...&#10;&#10;## Section Title&#10;Write paragraphs, **bold**, *italic*, - bullet points, or > callouts." required></textarea>
+              <div class="preview-pane article-body" id="md-preview">
+                <p style="color:var(--text-muted);">Live preview will appear here...</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.1rem;">
+            <button type="submit" class="btn btn-solid"><i class="fas fa-save"></i> Save Post to List</button>
+            <button type="button" class="btn btn-outline" id="delete-post-btn" style="display:none;color:#ef4444;border-color:#ef4444;">
+              <i class="fas fa-trash"></i> Delete Selected Post
+            </button>
+          </div>
+        </form>
+
+        <!-- Publish Controls -->
+        <div class="publish-box">
+          <div id="status-banner" class="status-banner"></div>
+
+          <div class="gh-settings">
+            <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.45rem;">
+              <i class="fab fa-github"></i> Option A: Publish Directly to Your Website (1-Click GitHub Upload)
+            </div>
+            <p style="font-size:0.83rem;color:var(--text-secondary);margin-bottom:0.85rem;">
+              Paste a GitHub Fine-Grained Personal Access Token once (with <strong>Contents: Read &amp; Write</strong> permission on <code>rezadarooei/rezadarooei.github.io</code>). It stays <strong>only inside your own browser</strong>—never uploaded to the repo.
+              <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create token on GitHub →</a>
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">
+              <input id="gh-token" type="password" class="form-control" style="flex:1 1 240px;" placeholder="github_pat_..." autocomplete="off" />
+              <button type="button" class="btn btn-primary" id="publish-gh-btn">
+                <i class="fas fa-rocket"></i> Publish Live to GitHub
+              </button>
+              <button type="button" class="pub-btn" id="clear-token-btn" title="Remove saved token from this browser">
+                Forget Token
+              </button>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.8rem;">
+            <span style="font-size:0.85rem;color:var(--text-secondary);">
+              <strong>Option B (No Token):</strong> Download <code>posts.json</code> and upload it to <code>dist/posts/posts.json</code> on GitHub.
+            </span>
+            <button type="button" class="btn btn-outline" id="download-json-btn">
+              <i class="fas fa-download"></i> Download posts.json
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/blog-data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const REPO = "rezadarooei/rezadarooei.github.io";
+      const FILE_PATH = "dist/posts/posts.json";
+      const BRANCH = "main";
+
+      let posts = [];
+      let selectedId = null;
+
+      const listEl = document.getElementById("studio-post-list");
+      const countEl = document.getElementById("post-count");
+      const form = document.getElementById("post-form");
+      const idInput = document.getElementById("p-id");
+      const titleInput = document.getElementById("p-title");
+      const catInput = document.getElementById("p-category");
+      const dateInput = document.getElementById("p-date");
+      const tagsInput = document.getElementById("p-tags");
+      const excerptInput = document.getElementById("p-excerpt");
+      const mdInput = document.getElementById("p-markdown");
+      const previewEl = document.getElementById("md-preview");
+      const deleteBtn = document.getElementById("delete-post-btn");
+      const tokenInput = document.getElementById("gh-token");
+      const statusEl = document.getElementById("status-banner");
+      const dropZone = document.getElementById("drop-zone");
+      const fileInput = document.getElementById("md-file-input");
+
+      // Theme sync
+      const themeBtn = document.getElementById("studio-theme-btn");
+      function syncThemeIcon() {
+        const dark = document.documentElement.getAttribute("data-theme") === "dark";
+        themeBtn.innerHTML = dark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+      }
+      syncThemeIcon();
+      themeBtn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("rd-theme", next);
+        syncThemeIcon();
+      });
+
+      // Default month/year
+      function currentMonthYear() {
+        return new Date().toLocaleDateString("en-US", { month: "short", year: "numeric" });
+      }
+
+      function slugify(str) {
+        return str.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || ("post-" + Date.now());
+      }
+
+      function estimateReadTime(text) {
+        const words = (text || "").trim().split(/\s+/).filter(Boolean).length;
+        return Math.max(1, Math.ceil(words / 200)) + " min read";
+      }
+
+      function setStatus(type, msg) {
+        statusEl.className = "status-banner " + type;
+        statusEl.innerHTML = msg;
+      }
+
+      function updatePreview() {
+        const md = mdInput.value.trim();
+        previewEl.innerHTML = md
+          ? window.renderPortfolioMarkdown(md)
+          : '<p style="color:var(--text-muted);">Live preview will appear here...</p>';
+      }
+
+      function resetForm() {
+        selectedId = null;
+        idInput.value = "";
+        titleInput.value = "";
+        catInput.value = "Healthcare VR";
+        dateInput.value = currentMonthYear();
+        tagsInput.value = "";
+        excerptInput.value = "";
+        mdInput.value = "";
+        deleteBtn.style.display = "none";
+        updatePreview();
+        renderList();
+      }
+
+      function loadIntoForm(post) {
+        selectedId = post.id;
+        idInput.value = post.id;
+        titleInput.value = post.title || "";
+        catInput.value = post.category || "Healthcare VR";
+        dateInput.value = post.date || currentMonthYear();
+        tagsInput.value = (post.tags || []).join(", ");
+        excerptInput.value = post.excerpt || "";
+        mdInput.value = post.markdown || "";
+        deleteBtn.style.display = "inline-flex";
+        updatePreview();
+        renderList();
+      }
+
+      function renderList() {
+        countEl.textContent = posts.length;
+        listEl.innerHTML = posts
+          .map(
+            (p) => `
+            <div class="post-list-item ${p.id === selectedId ? "active" : ""}" data-id="${p.id}">
+              <div>
+                <div class="post-list-title">${p.title}</div>
+                <div class="post-list-meta">${p.category} · ${p.date}</div>
+              </div>
+              <i class="fas fa-edit" style="color:var(--text-muted);font-size:0.8rem;margin-top:0.2rem;"></i>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      listEl.addEventListener("click", (e) => {
+        const item = e.target.closest("[data-id]");
+        if (!item) return;
+        const found = posts.find((p) => p.id === item.dataset.id);
+        if (found) loadIntoForm(found);
+      });
+
+      async function fetchPosts() {
+        try {
+          const res = await fetch("posts/posts.json?t=" + Date.now(), { cache: "no-store" });
+          if (res.ok) {
+            posts = await res.json();
+          } else {
+            posts = [...(window.PORTFOLIO_DATA.blogPosts || [])];
+          }
+        } catch (_) {
+          posts = [...(window.PORTFOLIO_DATA.blogPosts || [])];
+        }
+        renderList();
+      }
+
+      // Formatting toolbar
+      document.querySelectorAll("[data-insert]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const snippet = btn.dataset.insert.replace(/\\n/g, "\n");
+          const start = mdInput.selectionStart;
+          const end = mdInput.selectionEnd;
+          mdInput.value = mdInput.value.slice(0, start) + snippet + mdInput.value.slice(end);
+          mdInput.focus();
+          updatePreview();
+        });
+      });
+
+      mdInput.addEventListener("input", updatePreview);
+
+      // Drag & drop .md file uploader
+      function handleFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const text = String(reader.result || "").replace(/\r\n/g, "\n");
+          const lines = text.split("\n");
+          let extractedTitle = file.name.replace(/\.(md|markdown|txt)$/i, "").replace(/[-_]+/g, " ");
+          let bodyLines = lines;
+
+          if (lines[0] && lines[0].trim().startsWith("# ")) {
+            extractedTitle = lines[0].trim().slice(2).trim();
+            bodyLines = lines.slice(1);
+          }
+
+          const body = bodyLines.join("\n").trim();
+          const firstPara = body.split("\n").find((l) => l.trim() && !l.trim().startsWith("#") && !l.trim().startsWith(">")) || "";
+
+          resetForm();
+          titleInput.value = extractedTitle;
+          excerptInput.value = firstPara.replace(/[*_`[\]()]/g, "").slice(0, 190);
+          mdInput.value = body;
+          updatePreview();
+          setStatus("ok", `Loaded "${file.name}". Review the fields below, click "Save Post to List", then publish!`);
+        };
+        reader.readAsText(file);
+      }
+
+      dropZone.addEventListener("click", () => fileInput.click());
+      fileInput.addEventListener("change", () => handleFile(fileInput.files[0]));
+      dropZone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropZone.classList.add("dragover");
+      });
+      dropZone.addEventListener("dragleave", () => dropZone.classList.remove("dragover"));
+      dropZone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropZone.classList.remove("dragover");
+        handleFile(e.dataTransfer.files[0]);
+      });
+
+      // Save post into local list
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = titleInput.value.trim();
+        const id = idInput.value.trim() || slugify(title);
+        const postObj = {
+          id,
+          title,
+          category: catInput.value.trim() || "Article",
+          date: dateInput.value.trim() || currentMonthYear(),
+          readTime: estimateReadTime(mdInput.value),
+          tags: tagsInput.value.split(",").map((s) => s.trim()).filter(Boolean),
+          excerpt: excerptInput.value.trim(),
+          markdown: mdInput.value.trim()
+        };
+
+        const idx = posts.findIndex((p) => p.id === id);
+        if (idx >= 0) {
+          posts[idx] = postObj;
+        } else {
+          posts.unshift(postObj);
+        }
+        selectedId = id;
+        idInput.value = id;
+        deleteBtn.style.display = "inline-flex";
+        renderList();
+        setStatus("ok", `Saved "${title}" to your list! Click <strong>Publish Live to GitHub</strong> (or Download posts.json) to make it live.`);
+      });
+
+      deleteBtn.addEventListener("click", () => {
+        if (!selectedId) return;
+        if (!confirm("Delete this post from the list?")) return;
+        posts = posts.filter((p) => p.id !== selectedId);
+        resetForm();
+        setStatus("ok", "Post removed from list. Click Publish Live to GitHub to update your live site.");
+      });
+
+      document.getElementById("new-post-btn").addEventListener("click", resetForm);
+      document.getElementById("reload-posts-btn").addEventListener("click", fetchPosts);
+
+      // Saved local token (browser-only)
+      const savedToken = localStorage.getItem("rd-gh-pat");
+      if (savedToken) tokenInput.value = savedToken;
+
+      document.getElementById("clear-token-btn").addEventListener("click", () => {
+        localStorage.removeItem("rd-gh-pat");
+        tokenInput.value = "";
+        setStatus("ok", "Token removed from this browser.");
+      });
+
+      // Download posts.json
+      document.getElementById("download-json-btn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(posts, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "posts.json";
+        a.click();
+        URL.revokeObjectURL(a.href);
+        setStatus("ok", "Downloaded posts.json! Upload it to dist/posts/posts.json on GitHub.");
+      });
+
+      // UTF-8 safe base64 encoder for GitHub Contents API
+      function toBase64Utf8(str) {
+        const bytes = new TextEncoder().encode(str);
+        let binary = "";
+        bytes.forEach((b) => (binary += String.fromCharCode(b)));
+        return btoa(binary);
+      }
+
+      // Direct 1-click publish via GitHub REST API
+      document.getElementById("publish-gh-btn").addEventListener("click", async () => {
+        const token = tokenInput.value.trim();
+        if (!token) {
+          setStatus("err", "Please paste your GitHub Personal Access Token first, or use Option B (Download posts.json).");
+          return;
+        }
+        localStorage.setItem("rd-gh-pat", token);
+        const btn = document.getElementById("publish-gh-btn");
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Publishing...';
+
+        try {
+          const apiUrl = `https://api.github.com/repos/${REPO}/contents/${FILE_PATH}`;
+          const headers = {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json"
+          };
+
+          // Get existing file SHA if present
+          let sha = undefined;
+          const getRes = await fetch(`${apiUrl}?ref=${BRANCH}`, { headers });
+          if (getRes.ok) {
+            const meta = await getRes.json();
+            sha = meta.sha;
+          }
+
+          const content = toBase64Utf8(JSON.stringify(posts, null, 2) + "\n");
+          const putRes = await fetch(apiUrl, {
+            method: "PUT",
+            headers,
+            body: JSON.stringify({
+              message: `Update blog posts (${posts.length} articles)`,
+              content,
+              branch: BRANCH,
+              ...(sha ? { sha } : {})
+            })
+          });
+
+          if (!putRes.ok) {
+            const err = await putRes.json().catch(() => ({}));
+            throw new Error(err.message || `HTTP ${putRes.status}`);
+          }
+
+          setStatus(
+            "ok",
+            `Published to GitHub! GitHub Actions is deploying your update now—it will be live on <a href="index.html#blog">your website</a> in ~1 minute.`
+          );
+        } catch (err) {
+          setStatus("err", `GitHub publish failed: ${err.message}. Check your token permissions (Contents: Read & Write).`);
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fas fa-rocket"></i> Publish Live to GitHub';
+        }
+      });
+
+      dateInput.value = currentMonthYear();
+      fetchPosts();
+    })();
+  </script>
+</body>
+</html>
