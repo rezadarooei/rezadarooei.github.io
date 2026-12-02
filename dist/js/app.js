@@ -438,7 +438,9 @@
     const items =
       filter === "all"
         ? DATA.projects
-        : DATA.projects.filter((p) => p.category === filter);
+        : DATA.projects.filter((p) =>
+            Array.isArray(p.categories) ? p.categories.includes(filter) : p.category === filter
+          );
 
     projectsGrid.innerHTML = items
       .map((p) => {
@@ -706,9 +708,18 @@
         ${(p.tags || []).map((t) => `<span class="mini-tag">${escapeHtml(t)}</span>`).join("")}
       </div>
       <p style="color:var(--text-secondary);font-size:0.98rem;margin-bottom:1.5rem;">${escapeHtml(p.fullDesc)}</p>
-      <a href="${p.link}" target="_blank" rel="noopener noreferrer" class="btn btn-solid">
-        <i class="fas fa-external-link-alt"></i> ${escapeHtml(p.linkLabel)}
-      </a>
+      <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+        <a href="${p.link}" target="_blank" rel="noopener noreferrer" class="btn btn-solid">
+          <i class="fas fa-external-link-alt"></i> ${escapeHtml(p.linkLabel)}
+        </a>
+        ${
+          p.secondaryLink
+            ? `<a href="${p.secondaryLink}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                 <i class="fab fa-youtube" style="color:#ef4444;"></i> ${escapeHtml(p.secondaryLinkLabel || "Watch Video")}
+               </a>`
+            : ""
+        }
+      </div>
       `
     );
   }
