@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reza Darooei â€” Interactive Career &amp; Research Slides</title>
+  <title>Reza Darooei â€” VR, Digital Humans &amp; Biomedical AI Research Deck</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="icon" href="img/favicons.ico" />
   <style>
@@ -39,9 +39,9 @@
       --chart-3: #fbbf24;
       --chart-4: #a78bfa;
     }
-    .slide-panel { display: none; animation: slideFade 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
-    .slide-panel.active { display: block; }
-    @keyframes slideFade {
+    .slide { display: none; animation: fadeSlide 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .slide.active { display: block; }
+    @keyframes fadeSlide {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
@@ -49,68 +49,64 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen flex flex-col selection:bg-[var(--primary)] selection:text-[var(--primary-foreground)]">
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen flex flex-col">
 
-  <!-- Top Presentation Chrome -->
+  <!-- Top Presentation Bar -->
   <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]/90 backdrop-blur">
-    <div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
         <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-xs">RD</span>
         <div class="truncate">
-          <div class="font-semibold text-sm leading-tight truncate">Reza Darooei</div>
-          <div id="header-slide-title" class="text-xs text-[var(--muted-foreground)] truncate">Biomedical AI, Medical VR &amp; Clinical Impact</div>
+          <div class="font-bold text-sm leading-tight truncate">Reza Darooei Â· VR &amp; Biomedical AI Research Deck</div>
+          <div id="hdr-sub" class="text-xs text-[var(--muted-foreground)] truncate">Research Identity &amp; Impact</div>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <a href="index.html" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition hidden sm:inline-flex items-center">Portfolio</a><button id="btn-theme" type="button" title="Toggle Light/Dark Theme" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer">Theme</button><span id="slide-counter" class="font-mono text-xs px-2.5 py-1 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] tabular-nums">1 / 8</span>
-        <button id="btn-notes" type="button" title="Toggle Speaker Notes (N)" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-          <span class="hidden sm:inline">Notes</span>
+      <div class="flex items-center gap-1.5">
+        <a href="index.html" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition hidden sm:inline-flex items-center">Portfolio</a><button id="btn-theme" type="button" title="Toggle Light/Dark Theme" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer">Theme</button><button id="btn-fs" type="button" title="Fullscreen (F)" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer hidden sm:inline-flex">Fullscreen</button><button id="btn-timer" type="button" title="Start / Pause Meeting Timer" class="font-mono text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer tabular-nums">
+          00:00
         </button>
-        <button id="btn-overview" type="button" title="Slide Overview Grid (G)" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-          <span class="hidden sm:inline">Grid</span>
-        </button>
+        <span id="hdr-count" class="font-mono text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] tabular-nums">1 / 10</span>
+        <button id="btn-notes" type="button" title="Presenter Notes (N)" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer">Notes</button>
+        <button id="btn-grid" type="button" title="Slide Overview Grid (G)" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer">Grid</button>
       </div>
     </div>
-    <!-- Progress Track -->
     <div class="h-1 w-full bg-[var(--border)]">
-      <div id="deck-progress" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 12.5%;"></div>
+      <div id="hdr-prog" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 10%;"></div>
     </div>
   </header>
 
-  <!-- Main Stage -->
-  <main class="flex-1 w-full max-w-6xl mx-auto px-4 py-5 sm:py-7 flex flex-col justify-center">
+  <!-- Slide Stage -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 py-5 sm:py-6 flex flex-col justify-center">
 
-    <!-- ==================== SLIDE 1: HERO & INTERACTIVE NEURAL MESH ==================== -->
-    <section class="slide-panel active" data-title="Overview & Impact">
+    <!-- ==================== SLIDE 1: ACADEMIC VR COVER ==================== -->
+    <section class="slide active" data-title="Research Identity & Impact">
       <div class="relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-10">
-        <canvas id="hero-canvas" class="absolute inset-0 w-full h-full opacity-55 pointer-events-none"></canvas>
+        <canvas id="c-hero" class="absolute inset-0 w-full h-full opacity-55 pointer-events-none"></canvas>
         <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-7 space-y-4">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-[var(--content)] border border-[var(--border)]">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[var(--content)] border border-[var(--border)]">
               <span class="h-2 w-2 rounded-full bg-[var(--success)]"></span>
-              Postdoctoral Researcher Â· University of Bern (SEG), Switzerland
+              Postdoctoral Researcher Â· Software Engineering Group (SEG), University of Bern
             </div>
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
               Reza Darooei
             </h1>
-            <p class="text-base sm:text-lg font-medium text-[var(--primary)]">
-              Bridging Biomedical AI, Immersive VR &amp; Clinical Care
+            <p class="text-base sm:text-xl font-semibold text-[var(--primary)]">
+              Virtual Reality, Expressive Digital Humans &amp; Biomedical AI for Healthcare
             </p>
             <p class="text-sm text-[var(--muted-foreground)] leading-relaxed max-w-2xl">
-              Computer Scientist &amp; Biomedical Engineer combining doctoral research in medical image &amp; respiratory-signal analysis with Unreal/Unity VR simulation, digital-health entrepreneurship, and FDA regulatory compliance for AI medical devices.
+              Designing clinically grounded VR simulations, AI-driven virtual patients, and deep-learning medical imaging pipelinesâ€”bridging rigorous academic research, real-time Unreal Engine 5 / Unity systems, and FDA regulatory translation.
             </p>
             <div class="flex flex-wrap gap-2 pt-2">
-              <button type="button" data-jump="2" class="text-xs font-semibold px-3.5 py-2 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
-                Explore PediaTrust VR â†’
+              <button type="button" data-go="2" class="text-xs font-semibold px-4 py-2 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+                PediaTrust Flagship VR â†’
               </button>
-              <button type="button" data-jump="3" class="text-xs font-semibold px-3.5 py-2 rounded-full border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer">
-                Try OCT Segmentation Lab
+              <button type="button" data-go="3" class="text-xs font-semibold px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer">
+                Interactive 3D VR Lab
               </button>
-              <button type="button" data-jump="4" class="text-xs font-semibold px-3.5 py-2 rounded-full border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer">
-                Respiratory Signal Sim
+              <button type="button" data-go="9" class="text-xs font-semibold px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer">
+                Collaboration Agenda
               </button>
             </div>
           </div>
@@ -118,432 +114,333 @@
           <div class="lg:col-span-5 grid grid-cols-2 gap-3">
             <div class="rounded-xl border border-[var(--border)] bg-[var(--content)]/90 backdrop-blur p-4">
               <div class="font-mono text-2xl sm:text-3xl font-bold text-[var(--primary)]">155k+</div>
-              <div class="text-xs font-semibold mt-1">CHF Competitive Grants</div>
-              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">BeLEARN Â· Hasler Â· ESKAS</div>
+              <div class="text-xs font-bold mt-1">CHF Research Grants</div>
+              <div class="text-xs text-[var(--muted-foreground)]">BeLEARN Â· Hasler Â· ESKAS</div>
             </div>
             <div class="rounded-xl border border-[var(--border)] bg-[var(--content)]/90 backdrop-blur p-4">
               <div class="font-mono text-2xl sm:text-3xl font-bold text-[var(--chart-2)]">10+</div>
-              <div class="text-xs font-semibold mt-1">Peer-Reviewed Papers</div>
-              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Lancet Resp Â· Diagnostics Â· PLOS</div>
+              <div class="text-xs font-bold mt-1">Peer-Reviewed Papers</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Lancet Resp Â· Diagnostics Â· ISGS</div>
             </div>
             <div class="rounded-xl border border-[var(--border)] bg-[var(--content)]/90 backdrop-blur p-4">
               <div class="font-mono text-2xl sm:text-3xl font-bold text-[var(--chart-3)]">9</div>
-              <div class="text-xs font-semibold mt-1">Journals Peer Reviewed</div>
-              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">npj Digital Med Â· Sci Reports</div>
+              <div class="text-xs font-bold mt-1">Journals Reviewed</div>
+              <div class="text-xs text-[var(--muted-foreground)]">npj Digital Med Â· Sci Reports</div>
             </div>
             <div class="rounded-xl border border-[var(--border)] bg-[var(--content)]/90 backdrop-blur p-4">
-              <div class="font-mono text-2xl sm:text-3xl font-bold text-[var(--chart-4)]">10+ Yrs</div>
-              <div class="text-xs font-semibold mt-1">AI, VR &amp; MedTech</div>
-              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Research Â· Startup Â· FDA</div>
+              <div class="font-mono text-2xl sm:text-3xl font-bold text-[var(--chart-4)]">UE 5.9</div>
+              <div class="text-xs font-bold mt-1">VR &amp; Digital Humans</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Unreal Â· Unity Â· LLMs Â· FDA</div>
             </div>
           </div>
         </div>
+
         <div class="relative z-10 mt-6 pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
-          <span>Move your cursor over the neural mesh or use <kbd class="px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] font-mono">â†</kbd> <kbd class="px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] font-mono">â†’</kbd> keys to navigate.</span>
-          <span class="font-mono">Bern, Switzerland Â· 2026</span>
+          <span>Interactive academic briefing Â· Keys: <kbd class="px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] font-mono">â†</kbd> <kbd class="px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] font-mono">â†’</kbd> <kbd class="px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] font-mono">G</kbd> Grid <kbd class="px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] font-mono">N</kbd> Notes</span>
+          <span class="font-mono">University of Bern Â· Switzerland</span>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 2: INTERACTIVE CAREER TIMELINE ==================== -->
-    <section class="slide-panel" data-title="Career & Academic Journey">
+    <!-- ==================== SLIDE 2: VR x AI RESEARCH VISION ==================== -->
+    <section class="slide" data-title="Research Vision: VR Ã— AI Ã— Clinic">
       <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-8 space-y-5">
-        <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Slide 02 Â· Research Thesis</span>
+          <h2 class="text-2xl sm:text-3xl font-bold mt-1">Why My Research Sits at VR Ã— AI Ã— Clinical Impact</h2>
+          <p class="text-sm text-[var(--muted-foreground)] mt-1">
+            Click any research intersection below to inspect open scientific questions, methodology, and proven outcomes.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3" id="vis-tabs">
+          <button type="button" data-vis="edu" class="vis-btn text-left p-4 rounded-xl border-2 border-[var(--primary)] bg-[var(--content)] cursor-pointer transition">
+            <div class="font-mono text-xs text-[var(--primary)] font-bold">PILLAR 01</div>
+            <div class="font-bold text-base mt-1">VR Ã— Medical Education</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">Trust-building &amp; soft-skills with AI virtual patients</div>
+          </button>
+          <button type="button" data-vis="therapy" class="vis-btn text-left p-4 rounded-xl border border-[var(--border)] bg-[var(--content)] cursor-pointer transition">
+            <div class="font-mono text-xs text-[var(--chart-2)] font-bold">PILLAR 02</div>
+            <div class="font-bold text-base mt-1">VR Ã— Patient Therapy &amp; Rehab</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">Anxiety reduction, graded exposure &amp; motor rehab</div>
+          </button>
+          <button type="button" data-vis="ai" class="vis-btn text-left p-4 rounded-xl border border-[var(--border)] bg-[var(--content)] cursor-pointer transition">
+            <div class="font-mono text-xs text-[var(--chart-3)] font-bold">PILLAR 03</div>
+            <div class="font-bold text-base mt-1">Biomedical AI Ã— Translation</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">Explainable medical ML, signals &amp; FDA compliance</div>
+          </button>
+        </div>
+
+        <div id="vis-detail" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: FLAGSHIP VR â€” PEDIATRUST ==================== -->
+    <section class="slide" data-title="Flagship VR: PediaTrust (UniBE & BeLEARN)">
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <span class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Slide 02 Â· Interactive Timeline</span>
-            <h2 class="text-2xl sm:text-3xl font-bold mt-1">From Electrical Engineering to Biomedical AI &amp; Medical VR</h2>
+            <span class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Slide 03 Â· Flagship VR Research Â· University of Bern</span>
+            <h2 class="text-2xl sm:text-3xl font-bold mt-1">PediaTrust: AI-Powered Immersive Pediatric Training</h2>
           </div>
           <div class="flex gap-1.5">
-            <button type="button" data-tl-filter="all" class="tl-filter text-xs px-3 py-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">All (8)</button>
-            <button type="button" data-tl-filter="work" class="tl-filter text-xs px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--content)] font-semibold cursor-pointer">Roles (5)</button>
-            <button type="button" data-tl-filter="edu" class="tl-filter text-xs px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--content)] font-semibold cursor-pointer">Degrees (3)</button>
+            <button type="button" data-pttab="arch" class="pttab-btn text-xs font-semibold px-3 py-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">System Architecture</button>
+            <button type="button" data-pttab="sim" class="pttab-btn text-xs font-semibold px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--content)] cursor-pointer">Live Trust Simulator</button>
           </div>
         </div>
 
-        <!-- Horizontal Milestone Selector -->
-        <div id="timeline-strip" class="flex gap-2 overflow-x-auto pb-2 no-scrollbar"></div>
-
-        <!-- Active Milestone Spotlight -->
-        <div id="timeline-detail" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-5 items-start"></div>
-      </div>
-    </section>
-
-    <!-- ==================== SLIDE 3: PEDIATRUST INTERACTIVE SIMULATOR ==================== -->
-    <section class="slide-panel" data-title="PediaTrust â€” VR Medical Education">
-      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-8 space-y-5">
-        <div class="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <span class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Slide 03 Â· University of Bern (SEG) &amp; BeLEARN</span>
-            <h2 class="text-2xl sm:text-3xl font-bold mt-1">PediaTrust: AI-Powered VR for Pediatric Soft-Skills</h2>
-            <p class="text-sm text-[var(--muted-foreground)] mt-1 max-w-2xl">
-              Blended-learning VR system training young physicians to build trust with distressed children in critical care settings. Try the mini clinical communication simulator below:
-            </p>
-          </div>
-          <span class="font-mono text-xs font-bold px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--primary)]">
-            BeLEARN 105k CHF + Hasler 50k CHF
-          </span>
+        <!-- Tab A: Interactive Architecture Pipeline -->
+        <div id="pt-view-arch" class="space-y-4">
+          <p class="text-sm text-[var(--muted-foreground)]">
+            Click any module in the <strong>PediaTrust</strong> VR+AI pipeline (funded by <strong>BeLEARN 105k CHF</strong> &amp; <strong>Hasler 50k CHF</strong>) to inspect engineering &amp; pedagogical design choices:
+          </p>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2" id="pt-arch-nodes"></div>
+          <div id="pt-arch-detail" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-center"></div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <!-- Interactive Controls -->
-          <div class="lg:col-span-7 space-y-4 rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 sm:p-5">
+        <!-- Tab B: Interactive Communication Simulator -->
+        <div id="pt-view-sim" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 sm:p-5 space-y-4">
             <div>
-              <div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)] mb-2">1. Choose Pediatric Scenario</div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" id="pt-scenarios">
-                <button type="button" data-sc="er" class="pt-sc-btn text-left p-3 rounded-lg border-2 border-[var(--primary)] bg-[var(--card)] cursor-pointer">
-                  <div class="text-xs font-bold">ER Intake</div>
-                  <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Frightened 6-yr-old</div>
-                </button>
-                <button type="button" data-sc="mri" class="pt-sc-btn text-left p-3 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer">
-                  <div class="text-xs font-bold">Pre-Procedure</div>
-                  <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Fear of loud exam</div>
-                </button>
-                <button type="button" data-sc="parent" class="pt-sc-btn text-left p-3 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer">
-                  <div class="text-xs font-bold">Anxious Family</div>
-                  <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Overwhelmed parent</div>
-                </button>
+              <div class="text-xs font-semibold uppercase text-[var(--muted-foreground)] mb-2">1. Select Distressed Pediatric Scenario</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <button type="button" data-sc="er" class="pt-sc p-2.5 text-left rounded-lg border-2 border-[var(--primary)] bg-[var(--card)] cursor-pointer"><div class="text-xs font-bold">ER Intake</div><div class="text-xs text-[var(--muted-foreground)]">Frightened 6-yr-old</div></button>
+                <button type="button" data-sc="mri" class="pt-sc p-2.5 text-left rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer"><div class="text-xs font-bold">Pre-Exam Fear</div><div class="text-xs text-[var(--muted-foreground)]">Afraid of devices</div></button>
+                <button type="button" data-sc="parent" class="pt-sc p-2.5 text-left rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer"><div class="text-xs font-bold">Anxious Parent</div><div class="text-xs text-[var(--muted-foreground)]">Triadic communication</div></button>
               </div>
             </div>
-
             <div>
-              <div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)] mb-2">2. Test Clinician Approach</div>
-              <div class="flex flex-wrap gap-2" id="pt-approaches">
-                <button type="button" data-ap="empathy" class="pt-ap-btn text-xs font-semibold px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
-                  Eye-Level &amp; Calm Pacing
-                </button>
-                <button type="button" data-ap="playful" class="pt-ap-btn text-xs font-semibold px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer">
-                  Playful Explanation
-                </button>
-                <button type="button" data-ap="rushed" class="pt-ap-btn text-xs font-semibold px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer">
-                  Rushed Clinical Jargon
-                </button>
+              <div class="text-xs font-semibold uppercase text-[var(--muted-foreground)] mb-2">2. Clinician Communication Strategy</div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-ap="empathy" class="pt-ap text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Eye-Level &amp; Calm Pacing</button>
+                <button type="button" data-ap="playful" class="pt-ap text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer">Playful Trust-Building</button>
+                <button type="button" data-ap="rushed" class="pt-ap text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer">Rushed Clinical Jargon</button>
               </div>
             </div>
-
-            <div id="pt-dialogue" class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-4 text-sm space-y-2"></div>
+            <div id="pt-sim-dialog" class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-4 text-sm space-y-1.5"></div>
           </div>
-
-          <!-- Live Trust & Emotional Response Panel -->
-          <div class="lg:col-span-5 rounded-xl border border-[var(--border)] bg-[var(--content)] p-5 flex flex-col justify-between gap-4">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Virtual Patient Telemetry</span>
-                <span id="pt-mood-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)]">Calm &amp; Receptive</span>
-              </div>
-
-              <div class="space-y-3">
-                <div>
-                  <div class="flex justify-between text-xs mb-1">
-                    <span>Child Trust Level</span>
-                    <span id="pt-trust-val" class="font-mono font-bold">88%</span>
-                  </div>
-                  <div class="h-2.5 rounded-full bg-[var(--border)] overflow-hidden">
-                    <div id="pt-trust-bar" class="h-full rounded-full bg-[var(--success)] transition-all duration-500" style="width: 88%;"></div>
-                  </div>
-                </div>
-                <div>
-                  <div class="flex justify-between text-xs mb-1">
-                    <span>Anxiety / Distress</span>
-                    <span id="pt-stress-val" class="font-mono font-bold">22%</span>
-                  </div>
-                  <div class="h-2.5 rounded-full bg-[var(--border)] overflow-hidden">
-                    <div id="pt-stress-bar" class="h-full rounded-full bg-[var(--warning)] transition-all duration-500" style="width: 22%;"></div>
-                  </div>
-                </div>
-                <div>
-                  <div class="flex justify-between text-xs mb-1">
-                    <span>Clinical Cooperation</span>
-                    <span id="pt-coop-val" class="font-mono font-bold">91%</span>
-                  </div>
-                  <div class="h-2.5 rounded-full bg-[var(--border)] overflow-hidden">
-                    <div id="pt-coop-bar" class="h-full rounded-full bg-[var(--primary)] transition-all duration-500" style="width: 91%;"></div>
-                  </div>
-                </div>
-              </div>
+          <div class="lg:col-span-5 rounded-xl border border-[var(--border)] bg-[var(--content)] p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase text-[var(--muted-foreground)]">Virtual Patient State</span>
+              <span id="pt-mood" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)]">Calm &amp; Receptive</span>
             </div>
-
-            <div class="pt-3 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)] space-y-1">
-              <div><strong>Tech Stack:</strong> Unreal Engine 5.8/5.9 Â· Expressive Digital Humans Â· AI Dialogue Â· Controlled Branching</div>
-              <div><strong>Also at UniBE:</strong> ML pipeline predicting software merge-conflict resolution &amp; BSc/MSc thesis supervision.</div>
+            <div class="space-y-3 text-xs">
+              <div><div class="flex justify-between mb-1"><span>Child Trust Index</span><span id="pt-v1" class="font-mono font-bold">88%</span></div><div class="h-2.5 rounded-full bg-[var(--border)]"><div id="pt-b1" class="h-full rounded-full bg-[var(--success)] transition-all duration-500" style="width:88%"></div></div></div>
+              <div><div class="flex justify-between mb-1"><span>Distress / Arousal</span><span id="pt-v2" class="font-mono font-bold">22%</span></div><div class="h-2.5 rounded-full bg-[var(--border)]"><div id="pt-b2" class="h-full rounded-full bg-[var(--warning)] transition-all duration-500" style="width:22%"></div></div></div>
+              <div><div class="flex justify-between mb-1"><span>Exam Cooperation</span><span id="pt-v3" class="font-mono font-bold">91%</span></div><div class="h-2.5 rounded-full bg-[var(--border)]"><div id="pt-b3" class="h-full rounded-full bg-[var(--primary)] transition-all duration-500" style="width:91%"></div></div></div>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]">
+              <strong>Ref:</strong> belearn.swiss Â· PediaTrust demo video (Aug 2026) Â· Unreal Engine 5 + AI virtual patient.
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 4: OCT SEGMENTATION & X-LET LAB ==================== -->
-    <section class="slide-panel" data-title="OCT Deep Learning & X-Let Lab">
-      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-8 space-y-5">
+    <!-- ==================== SLIDE 4: INTERACTIVE 3D VR ENVIRONMENT LAB ==================== -->
+    <section class="slide" data-title="Interactive 3D VR Simulation Lab">
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-8 space-y-4">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <span class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Slide 04 Â· PhD Research Â· Medical Image Analysis</span>
-            <h2 class="text-2xl sm:text-3xl font-bold mt-1">OCT Retinal Cyst Segmentation with X-Let Transforms</h2>
+            <span class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Slide 04 Â· Real-Time 3D Spatial Viewport</span>
+            <h2 class="text-2xl sm:text-3xl font-bold mt-1">Three Clinical VR Paradigms (Interactive 3D Lab)</h2>
             <p class="text-sm text-[var(--muted-foreground)] mt-1">
-              Hybridizing directional multiresolution transforms (Dual-Tree Complex Wavelet / X-Let) with Transformer U-Nets overcomes speckle noise in scarce clinical datasets.
+              <strong>Drag inside the 3D viewport to orbit the camera</strong>, switch between my three core healthcare VR paradigms, and adjust clinical parameters live.
             </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-vrscene="pediatrust" class="vr-btn text-xs font-semibold px-3 py-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">PediaTrust Clinic</button>
+            <button type="button" data-vrscene="mri" class="vr-btn text-xs font-semibold px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--content)] cursor-pointer">Echosim MRI Bore</button>
+            <button type="button" data-vrscene="barbam" class="vr-btn text-xs font-semibold px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--content)] cursor-pointer">BarBam Acrophobia</button>
           </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          <!-- Interactive OCT Canvas -->
+          <div class="lg:col-span-8 rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-2.5">
+            <canvas id="c-vr3d" class="w-full h-64 sm:h-72 rounded-lg border border-[var(--border)] cursor-grab active:cursor-grabbing block"></canvas>
+            <div class="flex flex-wrap items-center justify-between gap-3 text-xs px-1">
+              <label class="flex items-center gap-2 font-medium flex-1 min-w-[200px]">
+                <span id="vr-param-label" class="whitespace-nowrap">Clinician Proximity / Eye-Level:</span>
+                <input id="vr-param" type="range" min="0" max="100" value="72" class="flex-1 accent-[var(--primary)] cursor-pointer" />
+                <span id="vr-param-val" class="font-mono font-bold w-12 text-right">72%</span>
+              </label>
+              <button id="vr-reset-cam" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">Reset View</button>
+            </div>
+          </div>
+
+          <div id="vr-scene-info" class="lg:col-span-4 rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 sm:p-5 space-y-3 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: COMPLETE VR & AI PROJECTS TIMELINE ==================== -->
+    <section class="slide" data-title="VR, Unreal 5.9 & AI Projects">
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-8 space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Slide 05 Â· Selected Builds (2017â€“2026)</span>
+            <h2 class="text-2xl sm:text-3xl font-bold mt-1">VR, Unreal Engine 5.9 &amp; Medical AI Portfolio</h2>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-pf="all" class="pf-btn text-xs font-semibold px-3 py-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">All (10)</button>
+            <button type="button" data-pf="vr" class="pf-btn text-xs font-semibold px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--content)] cursor-pointer">VR &amp; Digital Humans</button>
+            <button type="button" data-pf="ai" class="pf-btn text-xs font-semibold px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--content)] cursor-pointer">AI &amp; Imaging</button>
+          </div>
+        </div>
+
+        <div id="proj-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: BIOMEDICAL AI LAB (OCT & RESPIRATORY) ==================== -->
+    <section class="slide" data-title="Biomedical AI: OCT & Respiratory Signals">
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-8 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Slide 06 Â· PhD &amp; MSc Mathematical Depth</span>
+            <h2 class="text-2xl sm:text-3xl font-bold mt-1">Medical Image Analysis &amp; Physiological Signals</h2>
+          </div>
+          <div class="flex gap-1.5">
+            <button type="button" data-ailab="oct" class="ailab-btn text-xs font-semibold px-3 py-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">OCT X-Let Segmentation</button>
+            <button type="button" data-ailab="resp" class="ailab-btn text-xs font-semibold px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--content)] cursor-pointer">Respiratory &amp; VILI Signals</button>
+          </div>
+        </div>
+
+        <!-- Lab A: OCT -->
+        <div id="lab-oct" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           <div class="lg:col-span-7 rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
               <div class="flex gap-1.5">
-                <button type="button" data-oct="raw" class="oct-btn px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-semibold cursor-pointer">Raw OCT</button>
-                <button type="button" data-oct="xlet" class="oct-btn px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-semibold cursor-pointer">X-Let Subbands</button>
-                <button type="button" data-oct="seg" class="oct-btn px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">Transformer U-Net Mask</button>
+                <button type="button" data-oct="raw" class="oct-m px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] font-semibold cursor-pointer">Raw OCT</button>
+                <button type="button" data-oct="xlet" class="oct-m px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] font-semibold cursor-pointer">X-Let Wavelets</button>
+                <button type="button" data-oct="seg" class="oct-m px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">Transformer U-Net</button>
               </div>
               <label class="flex items-center gap-2 text-[var(--muted-foreground)]">
-                Split
-                <input id="oct-split" type="range" min="0" max="100" value="62" class="w-24 accent-[var(--primary)] cursor-pointer" />
+                Split <input id="oct-range" type="range" min="0" max="100" value="58" class="w-24 accent-[var(--primary)] cursor-pointer" />
               </label>
             </div>
-            <canvas id="oct-canvas" class="w-full h-56 sm:h-64 rounded-lg border border-[var(--border)] block"></canvas>
-            <div class="flex justify-between text-xs text-[var(--muted-foreground)] font-mono">
+            <canvas id="c-oct" class="w-full h-56 rounded-lg border border-[var(--border)] block"></canvas>
+            <div class="flex justify-between text-xs font-mono text-[var(--muted-foreground)]">
               <span>â† Raw Speckle B-Scan</span>
-              <span id="oct-caption">X-Let + Loss-Modified Transformer U-Net Overlay â†’</span>
+              <span>Hybrid X-Let + Deep Learning â†’</span>
             </div>
           </div>
+          <div class="lg:col-span-5 rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-2.5 text-xs">
+            <div class="font-bold text-sm">Doctoral Thesis &amp; Journal Papers</div>
+            <p class="text-[var(--muted-foreground)]">Decomposing OCT B-scans via Dual-Tree Complex Wavelet &amp; X-Let transforms suppresses speckle noise and strengthens Transformer U-Net fluid segmentation under scarce clinical labels.</p>
+            <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><strong>Diagnostics (2023):</strong> Optimal DL Architecture Using X-Let Transforms.</div>
+            <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><strong>JMSS (2023):</strong> Loss-Modified Transformer-Based U-Net for Retinal Fluids.</div>
+            <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><strong>Photonics (2022):</strong> Dual-Tree Complex Wavelet Input Transform for OCT Cysts.</div>
+          </div>
+        </div>
 
-          <!-- Research Highlights & Architecture Comparison -->
-          <div class="lg:col-span-5 space-y-3">
-            <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-3">
-              <div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Why Hybrid Signal + Deep Learning Wins</div>
-              <div class="space-y-2.5 text-xs">
-                <div>
-                  <div class="flex justify-between mb-1"><span>Standard U-Net (Raw Pixels)</span><span class="font-mono">Baseline</span></div>
-                  <div class="h-2 rounded-full bg-[var(--border)]"><div class="h-full rounded-full bg-[var(--muted-foreground)]" style="width: 74%;"></div></div>
-                </div>
-                <div>
-                  <div class="flex justify-between mb-1"><span>DTCWT + Deep Learning (Photonics 2022)</span><span class="font-mono text-[var(--chart-2)]">+Noise Robust</span></div>
-                  <div class="h-2 rounded-full bg-[var(--border)]"><div class="h-full rounded-full bg-[var(--chart-2)]" style="width: 86%;"></div></div>
-                </div>
-                <div>
-                  <div class="flex justify-between mb-1"><span>X-Let + Loss-Modified Transformer U-Net</span><span class="font-mono text-[var(--primary)]">Optimal</span></div>
-                  <div class="h-2 rounded-full bg-[var(--border)]"><div class="h-full rounded-full bg-[var(--primary)]" style="width: 94%;"></div></div>
-                </div>
-              </div>
+        <!-- Lab B: Respiratory -->
+        <div id="lab-resp" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-7 rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-3">
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-rm="healthy" class="rm-btn text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Healthy Pattern</button>
+              <button type="button" data-rm="asthma" class="rm-btn text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer">Asthma (Nonlinear)</button>
+              <button type="button" data-rm="vili" class="rm-btn text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer">Airflow Shear Stress (VILI)</button>
             </div>
-
-            <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-2 text-xs">
-              <div class="font-semibold text-sm">Key OCT Publications</div>
-              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
-                <strong>Diagnostics (2023):</strong> Optimal Deep Learning Architecture for Automated Cyst Segmentation Using X-Let Transforms.
-              </div>
-              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
-                <strong>JMSS (2023):</strong> Loss-Modified Transformer-Based U-Net for Accurate Fluid Segmentation in Retinal OCT.
-              </div>
-              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
-                <strong>Photonics (2022):</strong> Dual-Tree Complex Wavelet Input Transform for OCT Cyst Segmentation.
-              </div>
-            </div>
+            <canvas id="c-resp" class="w-full h-56 rounded-lg border border-[var(--border)] block"></canvas>
+            <div id="resp-stats" class="grid grid-cols-3 gap-2 text-center text-xs"></div>
+          </div>
+          <div class="lg:col-span-5 rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-2.5 text-xs">
+            <div class="font-bold text-sm">Respiratory &amp; Clinical ML Papers</div>
+            <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><strong>Tanaffos (2026):</strong> Airflow Shear Stress contributing to Ventilator-Induced Lung Injury.</div>
+            <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><strong>The Lancet Respiratory Medicine (2016):</strong> Role of shear stress in ventilator-induced lung injury.</div>
+            <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><strong>PLOS ONE (2016) &amp; ICBME (2015):</strong> Nonlinear breathing dynamics &amp; sparse-basis asthma classification.</div>
+            <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><strong>IJDVL (2020) &amp; Tanaffos (2017):</strong> Dermatology decision trees &amp; pleural fluid biomarkers.</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 5: RESPIRATORY SIGNALS & CLINICAL ML ==================== -->
-    <section class="slide-panel" data-title="Respiratory Signals & Clinical ML">
+    <!-- ==================== SLIDE 7: TRANSLATION, STARTUPS & FDA ==================== -->
+    <section class="slide" data-title="Translation: Startups & FDA Regulatory">
       <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-8 space-y-5">
         <div>
-          <span class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Slide 05 Â· Biomedical Signal Processing</span>
-          <h2 class="text-2xl sm:text-3xl font-bold mt-1">Respiratory Dynamics, Asthma &amp; Ventilator Lung Injury</h2>
+          <span class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Slide 07 Â· Lab-to-Clinic Readiness</span>
+          <h2 class="text-2xl sm:text-3xl font-bold mt-1">De-Risking Translational VR &amp; AI Research</h2>
           <p class="text-sm text-[var(--muted-foreground)] mt-1">
-            Interactive waveform explorer illustrating nonlinear breathing-pattern classification and airflow shear stress analysis published in <em>The Lancet Respiratory Medicine</em>, <em>PLOS ONE</em>, and <em>Tanaffos (2026)</em>.
+            Combining academic R&amp;D with startup execution (<strong>Ortho Game &amp; Echosim</strong>), venture consulting (<strong>6Success, GLG</strong>), and <strong>FDA Regulatory Affairs</strong> complianceâ€”ideal for translational grants (Innosuisse, SNF, BeLEARN, Horizon Europe).
           </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div class="lg:col-span-8 rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-3">
-            <div class="flex flex-wrap gap-2">
-              <button type="button" data-resp="healthy" class="resp-btn text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Healthy Rhythm</button>
-              <button type="button" data-resp="asthma" class="resp-btn text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer">Asthmatic (Nonlinear Dynamics)</button>
-              <button type="button" data-resp="vili" class="resp-btn text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer">High Airflow Shear Stress (VILI)</button>
-            </div>
-            <canvas id="resp-canvas" class="w-full h-52 sm:h-60 rounded-lg border border-[var(--border)] block"></canvas>
-            <div id="resp-readout" class="grid grid-cols-3 gap-2 text-center text-xs"></div>
-          </div>
-
-          <div class="lg:col-span-4 space-y-3 text-xs">
-            <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-2">
-              <div class="font-bold text-sm">Published Clinical Impact</div>
-              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
-                <span class="font-mono text-[var(--primary)] font-bold">2026 Â· Tanaffos</span><br />
-                Airflow Shear Stress contributing to Ventilator-Induced Lung Injury (VILI).
-              </div>
-              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
-                <span class="font-mono text-[var(--primary)] font-bold">2016 Â· The Lancet Resp. Med.</span><br />
-                Role of shear stress in ventilator-induced lung injury.
-              </div>
-              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
-                <span class="font-mono text-[var(--primary)] font-bold">2016 Â· PLOS ONE &amp; ICBME</span><br />
-                Asthma diagnosis via nonlinear breathing patterns &amp; sparse representation classifiers.
-              </div>
-              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
-                <span class="font-mono text-[var(--primary)] font-bold">Dermatology &amp; Pleural Fluid</span><br />
-                Decision trees (IJDVL 2020) &amp; mathematical biomarker discrimination (Tanaffos 2017).
-              </div>
-            </div>
-          </div>
-        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3" id="trl-steps"></div>
+        <div id="trl-detail" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-center"></div>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 6: SERIOUS GAMES, STARTUPS & FDA REGULATORY ==================== -->
-    <section class="slide-panel" data-title="VR Serious Games, Startups & FDA">
-      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-8 space-y-5">
-        <div class="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <span class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Slide 06 Â· Translation from Lab to Clinic</span>
-            <h2 class="text-2xl sm:text-3xl font-bold mt-1">Serious Games, Digital Health Ventures &amp; FDA Compliance</h2>
-          </div>
-          <span class="text-xs px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--border)] font-medium">Cofounder &amp; CEO Â· Regulatory Specialist</span>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <button type="button" data-venture="echosim" class="venture-card text-left rounded-xl border-2 border-[var(--primary)] bg-[var(--content)] p-4 cursor-pointer transition">
-            <div class="flex justify-between items-center mb-2">
-              <span class="text-xs font-mono font-bold text-[var(--primary)]">2023â€“2024</span>
-              <span class="text-xs px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">Startup CEO</span>
-            </div>
-            <div class="font-bold text-sm">Ortho Game &amp; Echosim</div>
-            <p class="text-xs text-[var(--muted-foreground)] mt-1">Pediatric MRI familiarization VR &amp; frozen-shoulder rehab serious games.</p>
-          </button>
-
-          <button type="button" data-venture="fda" class="venture-card text-left rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 cursor-pointer transition">
-            <div class="flex justify-between items-center mb-2">
-              <span class="text-xs font-mono font-bold text-[var(--chart-2)]">2024</span>
-              <span class="text-xs px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">Regulatory</span>
-            </div>
-            <div class="font-bold text-sm">FDA AI Device Compliance</div>
-            <p class="text-xs text-[var(--muted-foreground)] mt-1">Ministry of Health regulatory oversight for medical devices, diagnostics &amp; AI.</p>
-          </button>
-
-          <button type="button" data-venture="unreal" class="venture-card text-left rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 cursor-pointer transition">
-            <div class="flex justify-between items-center mb-2">
-              <span class="text-xs font-mono font-bold text-[var(--chart-3)]">2017â€“2026</span>
-              <span class="text-xs px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">Immersive R&amp;D</span>
-            </div>
-            <div class="font-bold text-sm">Unreal 5.9, BarBam &amp; Consulting</div>
-            <p class="text-xs text-[var(--muted-foreground)] mt-1">Next-gen animation generation, acrophobia VR therapy, and GLG/6Success advisory.</p>
-          </button>
-        </div>
-
-        <!-- Venture Detail Drawer -->
-        <div id="venture-detail" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-center"></div>
-      </div>
-    </section>
-
-    <!-- ==================== SLIDE 7: GRANTS, HONORS & 9-JOURNAL PEER REVIEW ==================== -->
-    <section class="slide-panel" data-title="Grants, Honors & Peer Review">
+    <!-- ==================== SLIDE 8: GRANTS, HONORS & 9 JOURNALS ==================== -->
+    <section class="slide" data-title="Grants, Honors & 9 Reviewed Journals">
       <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-8 space-y-5">
         <div>
-          <span class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Slide 07 Â· Academic Recognition</span>
-          <h2 class="text-2xl sm:text-3xl font-bold mt-1">Competitive Grants, Honors &amp; Peer Review Service</h2>
+          <span class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Slide 08 Â· Track Record &amp; Academic Service</span>
+          <h2 class="text-2xl sm:text-3xl font-bold mt-1">Honors, Competitive Grants &amp; Peer Review</h2>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <!-- Funding Breakdown SVG + Honors -->
           <div class="lg:col-span-6 rounded-xl border border-[var(--border)] bg-[var(--content)] p-5 space-y-4">
-            <div class="font-bold text-sm">Competitive Swiss Funding (155,000+ CHF + ESKAS)</div>
-            <div class="space-y-3 text-xs">
-              <div>
-                <div class="flex justify-between font-semibold mb-1">
-                  <span>BeLEARN Grant (PediaTrust VR)</span>
-                  <span class="font-mono text-[var(--primary)]">105,000 CHF</span>
-                </div>
-                <div class="h-3 rounded-full bg-[var(--border)] overflow-hidden">
-                  <div class="h-full rounded-full bg-[var(--primary)]" style="width: 68%;"></div>
-                </div>
+            <div class="font-bold text-sm">Honors, Grants &amp; Competitions</div>
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] flex justify-between items-center gap-2">
+                <div><div class="font-bold">BeLEARN Research Grant</div><div class="text-[var(--muted-foreground)]">PediaTrust VR Pediatric Communication</div></div>
+                <span class="font-mono font-bold text-[var(--primary)] shrink-0">105,000 CHF</span>
               </div>
-              <div>
-                <div class="flex justify-between font-semibold mb-1">
-                  <span>Hasler Foundation Grant</span>
-                  <span class="font-mono text-[var(--chart-2)]">50,000 CHF</span>
-                </div>
-                <div class="h-3 rounded-full bg-[var(--border)] overflow-hidden">
-                  <div class="h-full rounded-full bg-[var(--chart-2)]" style="width: 32%;"></div>
-                </div>
+              <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] flex justify-between items-center gap-2">
+                <div><div class="font-bold">Hasler Foundation Grant</div><div class="text-[var(--muted-foreground)]">Intelligent &amp; Immersive Software Systems</div></div>
+                <span class="font-mono font-bold text-[var(--chart-2)] shrink-0">50,000 CHF</span>
               </div>
-              <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] flex justify-between items-center">
-                <span class="font-semibold">Swiss Government Excellence Scholarship (ESKAS)</span>
-                <span class="font-mono text-[var(--chart-3)] font-bold">2024â€“2025</span>
+              <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] flex justify-between items-center gap-2">
+                <div><div class="font-bold">Swiss Gov. Excellence Scholarship</div><div class="text-[var(--muted-foreground)]">ESKAS Postdoctoral Fellowship Â· UniBE</div></div>
+                <span class="font-mono font-bold text-[var(--chart-3)] shrink-0">2024â€“2025</span>
               </div>
             </div>
-
-            <div class="pt-3 border-t border-[var(--border)] space-y-2 text-xs">
-              <div class="font-bold text-sm">Competition Honors</div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
-                  <div class="font-bold">Kando Competition</div>
-                  <div class="text-[var(--muted-foreground)]">1st Place Â· Best Idea</div>
-                </div>
-                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
-                  <div class="font-bold">3-Minute Thesis</div>
-                  <div class="text-[var(--muted-foreground)]">Best Idea Â· IUMS</div>
-                </div>
-                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
-                  <div class="font-bold">English Challenge</div>
-                  <div class="text-[var(--muted-foreground)]">National Top Honor</div>
-                </div>
-              </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs pt-2 border-t border-[var(--border)]">
+              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><div class="font-bold">Kando Competition</div><div class="text-[var(--muted-foreground)]">1st Place Â· Best Idea</div></div>
+              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><div class="font-bold">3-Minute Thesis</div><div class="text-[var(--muted-foreground)]">Best Idea Â· IUMS</div></div>
+              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><div class="font-bold">English Challenge</div><div class="text-[var(--muted-foreground)]">National Top Honor</div></div>
             </div>
           </div>
 
-          <!-- 9 Reviewed Journals Interactive Filter -->
-          <div class="lg:col-span-6 rounded-xl border border-[var(--border)] bg-[var(--content)] p-5 space-y-4">
+          <div class="lg:col-span-6 rounded-xl border border-[var(--border)] bg-[var(--content)] p-5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="font-bold text-sm">Peer Reviewer â€” 9 International Journals</div>
               <div class="flex gap-1 text-xs">
-                <button type="button" data-jcat="all" class="jcat-btn px-2.5 py-1 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">All (9)</button>
-                <button type="button" data-jcat="nature" class="jcat-btn px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)] cursor-pointer">Nature/Springer</button>
-                <button type="button" data-jcat="ai" class="jcat-btn px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)] cursor-pointer">AI &amp; Imaging</button>
+                <button type="button" data-jf="all" class="jf-btn px-2.5 py-1 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">All (9)</button>
+                <button type="button" data-jf="top" class="jf-btn px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)] cursor-pointer">Nature / Springer</button>
               </div>
             </div>
-            <div id="journals-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+            <div id="j-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 8: SKILLS RADAR & COLLABORATION ==================== -->
-    <section class="slide-panel" data-title="Capabilities & Contact">
+    <!-- ==================== SLIDE 9: SKILLS RADAR & SUPERVISION ==================== -->
+    <section class="slide" data-title="Technical Stack & Supervision">
       <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-8 space-y-5">
         <div>
-          <span class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Slide 08 Â· Multidisciplinary Profile</span>
-          <h2 class="text-2xl sm:text-3xl font-bold mt-1">Interactive Capability Map &amp; Collaboration</h2>
+          <span class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Slide 09 Â· Engineering &amp; Mentoring Depth</span>
+          <h2 class="text-2xl sm:text-3xl font-bold mt-1">Interactive Technical Capability Matrix</h2>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-          <!-- Interactive SVG Skill Radar -->
-          <div class="lg:col-span-6 rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 flex flex-col items-center">
-            <svg id="radar-svg" viewBox="0 0 360 300" class="w-full max-w-sm"></svg>
-            <div class="text-xs text-[var(--muted-foreground)] mt-1">Click any domain button on the right to inspect tools &amp; stack</div>
+          <div class="lg:col-span-5 rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 flex flex-col items-center">
+            <svg id="svg-radar" viewBox="0 0 360 300" class="w-full max-w-xs"></svg>
           </div>
-
-          <div class="lg:col-span-6 space-y-4">
-            <div class="flex flex-wrap gap-1.5" id="cap-tabs"></div>
-            <div id="cap-detail" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 text-sm space-y-2"></div>
-
-            <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-2 text-xs">
-              <div class="font-bold text-sm">Let's Connect &amp; Collaborate</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
-                  <div class="text-[var(--muted-foreground)]">Email</div>
-                  <div class="font-mono font-semibold">reza.darooei@unibe.ch</div>
-                </div>
-                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
-                  <div class="text-[var(--muted-foreground)]">Phone (Switzerland)</div>
-                  <div class="font-mono font-semibold">+41 78 200 1102</div>
-                </div>
-                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
-                  <div class="text-[var(--muted-foreground)]">Portfolio &amp; AI Chat</div>
-                  <div class="font-mono font-semibold">rezadarooei.github.io</div>
-                </div>
-                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
-                  <div class="text-[var(--muted-foreground)]">Languages</div>
-                  <div class="font-semibold">Persian Â· Turkish Â· English Â· German (A1)</div>
-                </div>
+          <div class="lg:col-span-7 space-y-3">
+            <div id="skill-tabs" class="flex flex-wrap gap-1.5"></div>
+            <div id="skill-box" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-5 space-y-3"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--content)]">
+                <div class="font-bold mb-1">Academic Mentoring</div>
+                <div class="text-[var(--muted-foreground)]">Supervising BSc &amp; MSc students in VR, Software Engineering, and ML at University of Bern.</div>
+              </div>
+              <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--content)]">
+                <div class="font-bold mb-1">Languages</div>
+                <div class="text-[var(--muted-foreground)]">Persian (Native) Â· Turkish (Native) Â· English (Professional) Â· German (A1) Â· Arabic (A1)</div>
               </div>
             </div>
           </div>
@@ -551,683 +448,836 @@
       </div>
     </section>
 
-    <!-- Optional Speaker Notes Drawer -->
-    <div id="speaker-notes" class="hidden mt-4 rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 text-xs text-[var(--muted-foreground)]">
-      <div class="font-semibold text-[var(--foreground)] mb-1">Presenter Talking Points</div>
-      <p id="speaker-notes-text"></p>
+    <!-- ==================== SLIDE 10: PROFESSOR MEETING COLLABORATION BUILDER ==================== -->
+    <section class="slide" data-title="Collaboration Agenda & Contact">
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-8 space-y-5">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Slide 10 Â· Discussion &amp; Next Steps</span>
+          <h2 class="text-2xl sm:text-3xl font-bold mt-1">Potential Research Collaborations &amp; Joint Grants</h2>
+          <p class="text-sm text-[var(--muted-foreground)] mt-1">
+            Select a collaboration track below to discuss concrete 6â€“12 month research synergies during our meeting:
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="collab-tabs"></div>
+        <div id="collab-detail" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-5 grid grid-cols-1 md:grid-cols-12 gap-5"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs pt-2">
+          <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--content)]">
+            <div class="text-[var(--muted-foreground)]">Academic Email</div>
+            <div class="font-mono font-bold mt-0.5">reza.darooei@unibe.ch</div>
+          </div>
+          <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--content)]">
+            <div class="text-[var(--muted-foreground)]">Phone (Switzerland)</div>
+            <div class="font-mono font-bold mt-0.5">+41 78 200 1102</div>
+          </div>
+          <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--content)]">
+            <div class="text-[var(--muted-foreground)]">Portfolio &amp; AI Resume</div>
+            <div class="font-mono font-bold mt-0.5">rezadarooei.github.io</div>
+          </div>
+          <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--content)]">
+            <div class="text-[var(--muted-foreground)]">References</div>
+            <div class="font-semibold mt-0.5">UniBE Â· Novo Nordisk Â· Demant Â· Durham</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Presenter Notes Drawer -->
+    <div id="notes-box" class="hidden mt-4 rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 text-xs text-[var(--muted-foreground)]">
+      <div class="font-bold text-[var(--foreground)] mb-1">Meeting Talking Points</div>
+      <p id="notes-txt"></p>
     </div>
   </main>
 
-  <!-- Bottom Navigation Controls -->
+  <!-- Bottom Controls -->
   <footer class="sticky bottom-0 z-20 border-t border-[var(--border)] bg-[var(--card)]/90 backdrop-blur">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <button id="btn-prev" type="button" class="text-xs font-semibold px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] disabled:opacity-40 transition cursor-pointer">
-        â† Previous
-      </button>
-      <div id="slide-dots" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
-      <button id="btn-next" type="button" class="text-xs font-semibold px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-40 transition cursor-pointer">
-        Next â†’
-      </button>
+      <button id="btn-prev" type="button" class="text-xs font-semibold px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] disabled:opacity-40 cursor-pointer">â† Prev</button>
+      <div id="dots" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+      <button id="btn-next" type="button" class="text-xs font-semibold px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-40 cursor-pointer">Next â†’</button>
     </div>
   </footer>
 
-  <!-- Slide Overview Grid Modal -->
-  <div id="overview-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm p-4 sm:p-8 overflow-y-auto">
-    <div class="max-w-4xl mx-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-4">
+  <!-- Overview Grid Modal -->
+  <div id="grid-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm p-4 sm:p-8 overflow-y-auto">
+    <div class="max-w-4xl mx-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="font-bold text-base">All Slides â€” Quick Jump</h3>
-        <button id="close-overview" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">Close (Esc)</button>
+        <h3 class="font-bold">Slide Overview (Press 1â€“9, 0 or Click)</h3>
+        <button id="close-grid" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">Close</button>
       </div>
-      <div id="overview-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3"></div>
+      <div id="grid-items" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Project Detail Modal (Supports Video Embed on Live Web + Clean Details in Artifact) -->
+  <div id="proj-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm p-4 sm:p-8 overflow-y-auto">
+    <div class="max-w-2xl mx-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div id="pm-meta" class="font-mono text-xs text-[var(--primary)] font-bold"></div>
+          <h3 id="pm-title" class="text-lg font-bold mt-0.5"></h3>
+        </div>
+        <button id="close-pm" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">Close</button>
+      </div>
+      <div id="pm-body" class="space-y-3 text-sm"></div>
     </div>
   </div>
 
   <script>
     (function () {
-      const slides = Array.from(document.querySelectorAll(".slide-panel"));
-      let idx = 0;
+      const ENABLE_YOUTUBE_EMBED = true; // Flipped to true automatically in hosted dist/slides.html
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      let cur = 0;
 
       const NOTES = [
-        "Introduce your cross-disciplinary identity: combining Biomedical AI, Medical VR (University of Bern), startup execution, and FDA regulatory literacy.",
-        "Walk through the trajectory from Electrical Engineering (MRI Compressed Sensing) through Asthma Signal Processing and OCT Deep Learning to your current Postdoc at Bern.",
-        "Demonstrate PediaTrust interactively! Show how empathetic eye-level communication vs. rushed jargon transforms virtual pediatric patient trust and cooperation.",
-        "Drag the OCT split slider live to show how X-Let / Dual-Tree Complex Wavelet subbands clean speckle noise before Transformer U-Net segmentation.",
-        "Switch between Healthy, Asthmatic, and High Shear Stress waveforms to explain your Lancet Respiratory Medicine, PLOS ONE, and 2026 Tanaffos work.",
-        "Click through Ortho Game/Echosim, FDA Regulatory Affairs, and Unreal 5.9 to show rare end-to-end capability from prototype to regulatory clearance.",
-        "Highlight 155,000+ CHF in Swiss grants (BeLEARN + Hasler) + ESKAS fellowship, plus active peer review across 9 journals including npj Digital Medicine.",
-        "Explore the 6-axis capability radar and invite audience questions, collaborations, or live follow-up via your Gemini AI assistant on rezadarooei.github.io."
+        "Open warmly: summarize your unique bridge across VR/Digital Humans (Unreal 5.9), Biomedical AI (PhD), and Clinical/FDA translation at the University of Bern.",
+        "Ask which of the 3 pillars aligns most closely with the professor's lab so you can spend extra time on the most relevant slides.",
+        "Walk through PediaTrust's modular architecture first, then switch to the Live Trust Simulator to show how clinical communication metrics map to virtual patient behavior.",
+        "Orbit the 3D VR canvas live! Show how your VR work spans 3 distinct clinical mechanisms: social trust (PediaTrust), sensory desensitization + stillness (Echosim MRI), and graded exposure (BarBam).",
+        "Highlight recency (Unreal 5.9 Nov 2026, PediaTrust Aug 2026, Unreal 5.8 Jul 2026) alongside long-standing VR+MATLAB engineering depth.",
+        "Emphasize your PhD/MSc rigorâ€”professors value VR researchers who also publish strong AI, signal processing, and evaluation papers.",
+        "Highlight how FDA regulatory experience + CEO startup experience makes you a strong co-applicant for translational Swiss/EU grants (Innosuisse, SNF, Horizon).",
+        "Briefly show proven grant track record (155k+ CHF BeLEARN + Hasler + ESKAS) and active reviewing across 9 journals including npj Digital Medicine.",
+        "Show both hands-on implementation skills (Unreal C++, PyTorch, LLMs) and BSc/MSc thesis supervision experience at Bern.",
+        "Use the interactive Collaboration Agenda to pick 1â€“2 concrete next steps before wrapping up the meeting!"
       ];
 
-      const counterEl = document.getElementById("slide-counter");
-      const progressEl = document.getElementById("deck-progress");
-      const headerTitle = document.getElementById("header-slide-title");
-      const dotsEl = document.getElementById("slide-dots");
+      function tok(name, fb) {
+        return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fb;
+      }
+
+      // Meeting Timer
+      let secs = 0, timerId = null;
+      const btnTimer = document.getElementById("btn-timer");
+      btnTimer.addEventListener("click", () => {
+        if (timerId) { clearInterval(timerId); timerId = null; }
+        else {
+          timerId = setInterval(() => {
+            secs++;
+            const m = String(Math.floor(secs / 60)).padStart(2, "0");
+            const s = String(secs % 60).padStart(2, "0");
+            btnTimer.textContent = `${m}:${s}`;
+          }, 1000);
+        }
+      });
+
+      const hdrSub = document.getElementById("hdr-sub");
+      const hdrCount = document.getElementById("hdr-count");
+      const hdrProg = document.getElementById("hdr-prog");
+      const dots = document.getElementById("dots");
       const btnPrev = document.getElementById("btn-prev");
       const btnNext = document.getElementById("btn-next");
-      const notesPanel = document.getElementById("speaker-notes");
-      const notesText = document.getElementById("speaker-notes-text");
-      const overviewModal = document.getElementById("overview-modal");
-      const overviewGrid = document.getElementById("overview-grid");
-
-      function getToken(name, fallback) {
-        const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-        return val || fallback;
-      }
+      const notesBox = document.getElementById("notes-box");
+      const notesTxt = document.getElementById("notes-txt");
+      const gridModal = document.getElementById("grid-modal");
 
       function renderDots() {
-        dotsEl.innerHTML = slides.map((s, i) => `
-          <button type="button" data-dot="${i}" title="${s.dataset.title}" class="h-2.5 rounded-full transition-all cursor-pointer ${i === idx ? "w-7 bg-[var(--primary)]" : "w-2.5 bg-[var(--border)] hover:bg-[var(--muted-foreground)]"}"></button>
+        dots.innerHTML = slides.map((s, i) => `
+          <button type="button" data-d="${i}" title="${s.dataset.title}" class="h-2.5 rounded-full transition-all cursor-pointer ${i === cur ? "w-7 bg-[var(--primary)]" : "w-2.5 bg-[var(--border)] hover:bg-[var(--muted-foreground)]"}"></button>
         `).join("");
-        dotsEl.querySelectorAll("[data-dot]").forEach((b) => {
-          b.addEventListener("click", () => goTo(parseInt(b.dataset.dot, 10)));
-        });
+        dots.querySelectorAll("[data-d]").forEach((b) => b.addEventListener("click", () => go(parseInt(b.dataset.d, 10))));
       }
 
-      function renderOverview() {
-        overviewGrid.innerHTML = slides.map((s, i) => `
-          <button type="button" data-ov="${i}" class="text-left p-3.5 rounded-xl border ${i === idx ? "border-2 border-[var(--primary)]" : "border-[var(--border)]"} bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer">
-            <div class="font-mono text-xs text-[var(--primary)] font-bold">SLIDE 0${i + 1}</div>
-            <div class="font-semibold text-sm mt-1">${s.dataset.title}</div>
+      function renderGrid() {
+        document.getElementById("grid-items").innerHTML = slides.map((s, i) => `
+          <button type="button" data-gi="${i}" class="text-left p-3 rounded-xl border ${i === cur ? "border-2 border-[var(--primary)]" : "border-[var(--border)]"} bg-[var(--content)] hover:border-[var(--primary)] cursor-pointer">
+            <div class="font-mono text-xs text-[var(--primary)] font-bold">${String(i + 1).padStart(2, "0")}</div>
+            <div class="font-semibold text-xs mt-1 leading-snug">${s.dataset.title}</div>
           </button>
         `).join("");
-        overviewGrid.querySelectorAll("[data-ov]").forEach((b) => {
-          b.addEventListener("click", () => {
-            goTo(parseInt(b.dataset.ov, 10));
-            overviewModal.classList.add("hidden");
-          });
-        });
+        document.querySelectorAll("[data-gi]").forEach((b) => b.addEventListener("click", () => {
+          go(parseInt(b.dataset.gi, 10));
+          gridModal.classList.add("hidden");
+        }));
       }
 
-      function goTo(newIdx) {
-        idx = Math.max(0, Math.min(slides.length - 1, newIdx));
-        slides.forEach((s, i) => s.classList.toggle("active", i === idx));
-        counterEl.textContent = `${idx + 1} / ${slides.length}`;
-        progressEl.style.width = `${((idx + 1) / slides.length) * 100}%`;
-        headerTitle.textContent = slides[idx].dataset.title;
-        notesText.textContent = NOTES[idx];
-        btnPrev.disabled = idx === 0;
-        btnNext.disabled = idx === slides.length - 1;
+      function go(n) {
+        cur = Math.max(0, Math.min(slides.length - 1, n));
+        slides.forEach((s, i) => s.classList.toggle("active", i === cur));
+        hdrSub.textContent = slides[cur].dataset.title;
+        hdrCount.textContent = `${cur + 1} / ${slides.length}`;
+        hdrProg.style.width = `${((cur + 1) / slides.length) * 100}%`;
+        notesTxt.textContent = NOTES[cur];
+        btnPrev.disabled = cur === 0;
+        btnNext.disabled = cur === slides.length - 1;
         renderDots();
-        if (idx === 0) resizeHeroCanvas();
-        if (idx === 3) drawOCT();
-        if (idx === 4) resizeRespCanvas();
+        if (cur === 0) resizeHero();
+        if (cur === 3) resizeVR3D();
+        if (cur === 5) { drawOCT(); resizeResp(); }
       }
 
-      btnPrev.addEventListener("click", () => goTo(idx - 1));
-      btnNext.addEventListener("click", () => goTo(idx + 1));
-      document.querySelectorAll("[data-jump]").forEach((b) => {
-        b.addEventListener("click", () => goTo(parseInt(b.dataset.jump, 10)));
-      });
-      document.getElementById("btn-notes").addEventListener("click", () => notesPanel.classList.toggle("hidden"));
-      document.getElementById("btn-overview").addEventListener("click", () => {
-        renderOverview();
-        overviewModal.classList.toggle("hidden");
-      });
-      document.getElementById("close-overview").addEventListener("click", () => overviewModal.classList.add("hidden"));
-      overviewModal.addEventListener("click", (e) => { if (e.target === overviewModal) overviewModal.classList.add("hidden"); });
+      btnPrev.addEventListener("click", () => go(cur - 1));
+      btnNext.addEventListener("click", () => go(cur + 1));
+      document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => go(parseInt(b.dataset.go, 10))));
+      document.getElementById("btn-notes").addEventListener("click", () => notesBox.classList.toggle("hidden"));
+      document.getElementById("btn-grid").addEventListener("click", () => { renderGrid(); gridModal.classList.toggle("hidden"); });
+      document.getElementById("close-grid").addEventListener("click", () => gridModal.classList.add("hidden"));
+      gridModal.addEventListener("click", (e) => { if (e.target === gridModal) gridModal.classList.add("hidden"); });
 
       document.addEventListener("keydown", (e) => {
         if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
-        if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); goTo(idx + 1); }
-        else if (e.key === "ArrowLeft") { e.preventDefault(); goTo(idx - 1); }
-        else if (e.key.toLowerCase() === "g") { renderOverview(); overviewModal.classList.toggle("hidden"); }
-        else if (e.key.toLowerCase() === "n") { notesPanel.classList.toggle("hidden"); }
-        else if (e.key === "Escape") { overviewModal.classList.add("hidden"); }
-        else if (/^[1-8]$/.test(e.key)) { goTo(parseInt(e.key, 10) - 1); }
+        if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); go(cur + 1); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); }
+        else if (e.key.toLowerCase() === "g") { renderGrid(); gridModal.classList.toggle("hidden"); }
+        else if (e.key.toLowerCase() === "n") { notesBox.classList.toggle("hidden"); }
+        else if (e.key === "Escape") { gridModal.classList.add("hidden"); document.getElementById("proj-modal").classList.add("hidden"); }
+        else if (/^[1-9]$/.test(e.key)) { go(parseInt(e.key, 10) - 1); }
+        else if (e.key === "0") { go(9); }
       });
 
-      // ---------------- SLIDE 1: HERO NEURAL MESH ----------------
-      const heroCanvas = document.getElementById("hero-canvas");
-      const hCtx = heroCanvas.getContext("2d");
-      let hNodes = [];
-      const hMouse = { x: -999, y: -999 };
-
-      function resizeHeroCanvas() {
-        const w = heroCanvas.width = heroCanvas.offsetWidth || 800;
-        const h = heroCanvas.height = heroCanvas.offsetHeight || 400;
-        hNodes = Array.from({ length: 34 }, () => ({
-          x: Math.random() * w, y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5,
-          r: Math.random() * 2 + 1.5
-        }));
+      // ---------------- SLIDE 1: HERO 3D CONSTELLATION ----------------
+      const cHero = document.getElementById("c-hero");
+      const ctxH = cHero.getContext("2d");
+      let hPts = [], hMouse = { x: -999, y: -999 };
+      function resizeHero() {
+        const w = cHero.width = cHero.offsetWidth || 800;
+        const h = cHero.height = cHero.offsetHeight || 400;
+        hPts = Array.from({ length: 34 }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.45, vy: (Math.random() - 0.5) * 0.45, r: Math.random() * 2 + 1.5 }));
       }
-      heroCanvas.parentElement.addEventListener("mousemove", (e) => {
-        const rect = heroCanvas.getBoundingClientRect();
-        hMouse.x = e.clientX - rect.left; hMouse.y = e.clientY - rect.top;
+      cHero.parentElement.addEventListener("mousemove", (e) => {
+        const r = cHero.getBoundingClientRect();
+        hMouse.x = e.clientX - r.left; hMouse.y = e.clientY - r.top;
       });
-      function drawHeroMesh() {
-        const w = heroCanvas.width, h = heroCanvas.height;
-        const primary = getToken("--primary", "#2563eb");
-        const accent = getToken("--chart-3", "#f59e0b");
-        hCtx.clearRect(0, 0, w, h);
-        for (let i = 0; i < hNodes.length; i++) {
-          const n = hNodes[i];
-          n.x += n.vx; n.y += n.vy;
-          if (n.x < 0 || n.x > w) n.vx *= -1;
-          if (n.y < 0 || n.y > h) n.vy *= -1;
-          const md = Math.hypot(hMouse.x - n.x, hMouse.y - n.y);
-          if (md < 140 && md > 0) { n.x += ((hMouse.x - n.x) / md) * 0.4; n.y += ((hMouse.y - n.y) / md) * 0.4; }
-          for (let j = i + 1; j < hNodes.length; j++) {
-            const m = hNodes[j];
-            const d = Math.hypot(n.x - m.x, n.y - m.y);
-            if (d < 130) {
-              hCtx.globalAlpha = (1 - d / 130) * 0.35;
-              hCtx.strokeStyle = i % 3 === 0 ? accent : primary;
-              hCtx.beginPath(); hCtx.moveTo(n.x, n.y); hCtx.lineTo(m.x, m.y); hCtx.stroke();
+      function animHero() {
+        if (cur === 0) {
+          const w = cHero.width, h = cHero.height;
+          const p = tok("--primary", "#2563eb"), g = tok("--chart-3", "#f59e0b");
+          ctxH.clearRect(0, 0, w, h);
+          for (let i = 0; i < hPts.length; i++) {
+            const a = hPts[i];
+            a.x += a.vx; a.y += a.vy;
+            if (a.x < 0 || a.x > w) a.vx *= -1;
+            if (a.y < 0 || a.y > h) a.vy *= -1;
+            const md = Math.hypot(hMouse.x - a.x, hMouse.y - a.y);
+            if (md < 140 && md > 0) { a.x += ((hMouse.x - a.x) / md) * 0.4; a.y += ((hMouse.y - a.y) / md) * 0.4; }
+            for (let j = i + 1; j < hPts.length; j++) {
+              const b = hPts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+              if (d < 130) {
+                ctxH.globalAlpha = (1 - d / 130) * 0.35;
+                ctxH.strokeStyle = i % 3 === 0 ? g : p;
+                ctxH.beginPath(); ctxH.moveTo(a.x, a.y); ctxH.lineTo(b.x, b.y); ctxH.stroke();
+              }
             }
+            ctxH.globalAlpha = 0.75;
+            ctxH.fillStyle = i % 3 === 0 ? g : p;
+            ctxH.beginPath(); ctxH.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctxH.fill();
           }
-          hCtx.globalAlpha = 0.7;
-          hCtx.fillStyle = i % 3 === 0 ? accent : primary;
-          hCtx.beginPath(); hCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2); hCtx.fill();
+          ctxH.globalAlpha = 1;
         }
-        hCtx.globalAlpha = 1;
-        requestAnimationFrame(drawHeroMesh);
+        requestAnimationFrame(animHero);
       }
-      resizeHeroCanvas();
-      drawHeroMesh();
+      resizeHero(); animHero();
 
-      // ---------------- SLIDE 2: TIMELINE ----------------
-      const MILESTONES = [
-        { type: "work", date: "Sep 2024 â€“ Present", role: "Postdoctoral Researcher", org: "University of Bern (SEG)", location: "Bern, Switzerland", points: ["Developing PediaTrust VR blended-learning platform for pediatric physician communication.", "Funded by BeLEARN (105,000 CHF), Hasler Foundation (50,000 CHF), and ESKAS.", "Building ML pipelines for software merge-conflict resolution & supervising BSc/MSc theses."], tags: ["PediaTrust VR", "BeLEARN", "ML Pipelines", "Supervision"] },
-        { type: "work", date: "May â€“ Sep 2024", role: "Regulatory Affairs Specialist", org: "Ministry of Health / FDA", location: "Biomedical Devices & AI", points: ["Oversaw regulatory approval dossiers for medical devices, diagnostic instruments, and AI systems.", "Ensured alignment with national and international clinical compliance standards."], tags: ["FDA Compliance", "AI Governance", "Medical Devices"] },
-        { type: "work", date: "May 2023 â€“ Sep 2024", role: "Cofounder & CEO", org: "Ortho Game & Echosim", location: "Digital Health Ventures", points: ["Built serious VR games for pediatric MRI familiarization and frozen-shoulder rehabilitation.", "Led full-stack prototyping, clinical UX research, and early-stage commercialization."], tags: ["Startup Founder", "Pediatric MRI VR", "Serious Games"] },
-        { type: "work", date: "Oct 2019 â€“ Present", role: "Technology & AI Consultant", org: "6Success (Epic Lab) & GLG", location: "Advisory Â· Part-time", points: ["Advised early-stage startups and non-technical founders on AI, VR, and digital-health strategy.", "Delivered rapid technical prototypes, market research, and business-model design."], tags: ["AI Strategy", "VR Prototyping", "GLG Expert"] },
-        { type: "edu", date: "2016 â€“ 2023", role: "PhD Â· CS & Biomedical Engineering", org: "Medical University of Isfahan", location: "Doctoral Thesis", points: ["Thesis: OCT cyst segmentation using deep learning and sparse basis.", "Published X-Let & Transformer U-Net research in Diagnostics, Photonics, and JMSS."], tags: ["PhD", "OCT Imaging", "Deep Learning", "X-Let"] },
-        { type: "work", date: "Feb 2017 â€“ Apr 2019", role: "Healthcare VR Game Developer", org: "Isfahan Univ. of Medical Sciences", location: "Serious Games Lab", points: ["Built BarBam VR exposure therapy game for acrophobia (published at ISGS 2019).", "Created frozen-shoulder rehab simulations and Unity + MATLAB 3D imaging bridges."], tags: ["Unreal Engine", "Unity", "BarBam VR"] },
-        { type: "edu", date: "2013 â€“ 2015", role: "MSc Â· CS & Biomedical Engineering", org: "Tarbiat Modares University", location: "Master's Thesis", points: ["Thesis: Asthma diagnosis based on sparse basis and breathing patterns.", "Published in PLOS ONE, The Lancet Respiratory Medicine, and ICBME."], tags: ["MSc", "Respiratory AI", "Sparse Coding"] },
-        { type: "edu", date: "2009 â€“ 2013", role: "B.Tech Â· Electrical Engineering", org: "Zanjan University", location: "Undergraduate Project", points: ["Final Project: Applying Compressed Sensing in MRI images.", "Built strong mathematical foundation in signal processing and biomedical systems."], tags: ["Electrical Eng", "MRI", "Compressed Sensing"] }
-      ];
-      let tlFilter = "all";
-      let tlActive = 0;
-
-      function renderTimeline() {
-        const list = MILESTONES.filter((m) => tlFilter === "all" || m.type === tlFilter);
-        if (tlActive >= list.length) tlActive = 0;
-        const strip = document.getElementById("timeline-strip");
-        strip.innerHTML = list.map((m, i) => `
-          <button type="button" data-tli="${i}" class="shrink-0 text-left px-3.5 py-2.5 rounded-xl border transition cursor-pointer ${i === tlActive ? "border-2 border-[var(--primary)] bg-[var(--content)]" : "border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]"}">
-            <div class="font-mono text-xs ${m.type === "edu" ? "text-[var(--chart-3)]" : "text-[var(--primary)]"} font-bold">${m.date}</div>
-            <div class="text-xs font-semibold mt-0.5 whitespace-nowrap">${m.role}</div>
-          </button>
-        `).join("");
-        strip.querySelectorAll("[data-tli]").forEach((b) => {
-          b.addEventListener("click", () => { tlActive = parseInt(b.dataset.tli, 10); renderTimeline(); });
-        });
-
-        const cur = list[tlActive];
-        document.getElementById("timeline-detail").innerHTML = `
+      // ---------------- SLIDE 2: RESEARCH VISION ----------------
+      const VIS = {
+        edu: {
+          q: "How can AI-driven virtual patients measurably accelerate clinical empathy and trust-building in high-stress pediatrics?",
+          methods: ["Expressive Unreal Engine 5.8/5.9 digital humans with realistic gaze & affective cues", "Hybrid LLM dialogue constrained by deterministic clinical safety guardrails", "Blended-learning curriculum co-designed with pediatric clinicians at University of Bern"],
+          proof: "BeLEARN Grant (105k CHF) Â· Hasler Grant (50k CHF) Â· ESKAS Fellow Â· PediaTrust"
+        },
+        therapy: {
+          q: "How can graded VR exposure & gamified biofeedback reduce patient anxiety, sedation needs, and motor rehab drop-off?",
+          methods: ["Acoustic & spatial MRI desensitization with head-tracking stillness games (Echosim)", "Progressive elevation VR exposure therapy validated for acrophobia (BarBam, ISGS 2019)", "MATLAB-to-Unity biofeedback & serious games for frozen-shoulder physical therapy"],
+          proof: "Cofounder & CEO (Ortho Game & Echosim) Â· Published ISGS 2019 Â· Clinical Pilots"
+        },
+        ai: {
+          q: "How do we combine domain signal priors with deep learningâ€”and make medical AI compliant from Day 1?",
+          methods: ["X-Let & Dual-Tree Complex Wavelet front-ends powering Transformer U-Nets for OCT scans", "Nonlinear respiratory dynamics & sparse classifiers for asthma and ventilator lung injury", "Regulatory-by-design dossiers grounded in Ministry of Health / FDA review experience"],
+          proof: "10+ Papers (Lancet Resp, Diagnostics, Photonics, PLOS ONE) Â· 9 Journals Reviewed"
+        }
+      };
+      function renderVis(k) {
+        const v = VIS[k];
+        document.getElementById("vis-detail").innerHTML = `
           <div class="md:col-span-5 space-y-2">
-            <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)]">${cur.date}</span>
-            <h3 class="text-xl font-bold">${cur.role}</h3>
-            <div class="text-sm font-semibold text-[var(--primary)]">${cur.org}</div>
-            <div class="text-xs text-[var(--muted-foreground)]">${cur.location}</div>
-            <div class="flex flex-wrap gap-1.5 pt-2">
-              ${cur.tags.map((t) => `<span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">${t}</span>`).join("")}
-            </div>
+            <div class="text-xs font-mono uppercase text-[var(--primary)] font-bold">Core Research Question</div>
+            <p class="text-base font-bold leading-snug">${v.q}</p>
+            <div class="pt-2 text-xs font-semibold text-[var(--muted-foreground)]">Track Record: <span class="text-[var(--foreground)]">${v.proof}</span></div>
           </div>
           <div class="md:col-span-7 space-y-2">
-            <div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Key Contributions</div>
+            <div class="text-xs font-mono uppercase text-[var(--muted-foreground)] font-bold">Technical &amp; Experimental Methodology</div>
             <ul class="space-y-2 text-sm">
-              ${cur.points.map((p) => `<li class="flex gap-2"><span class="text-[var(--primary)] font-bold">â€¢</span><span>${p}</span></li>`).join("")}
+              ${v.methods.map((m) => `<li class="flex gap-2"><span class="text-[var(--primary)] font-bold">â–¸</span><span>${m}</span></li>`).join("")}
             </ul>
           </div>
         `;
       }
-      document.querySelectorAll(".tl-filter").forEach((b) => {
-        b.addEventListener("click", () => {
-          tlFilter = b.dataset.tlFilter;
-          tlActive = 0;
-          document.querySelectorAll(".tl-filter").forEach((x) => {
-            const on = x === b;
-            x.className = on
-              ? "tl-filter text-xs px-3 py-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer"
-              : "tl-filter text-xs px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--content)] font-semibold cursor-pointer";
-          });
-          renderTimeline();
+      document.querySelectorAll(".vis-btn").forEach((b) => b.addEventListener("click", () => {
+        document.querySelectorAll(".vis-btn").forEach((x) => {
+          x.className = x === b
+            ? "vis-btn text-left p-4 rounded-xl border-2 border-[var(--primary)] bg-[var(--content)] cursor-pointer transition"
+            : "vis-btn text-left p-4 rounded-xl border border-[var(--border)] bg-[var(--content)] cursor-pointer transition";
         });
-      });
-      renderTimeline();
+        renderVis(b.dataset.vis);
+      }));
+      renderVis("edu");
 
-      // ---------------- SLIDE 3: PEDIATRUST SIMULATOR ----------------
-      const PT_DATA = {
+      // ---------------- SLIDE 3: PEDIATRUST ARCHITECTURE & SIM ----------------
+      const ARCH = [
+        { k: "vr", step: "01", title: "UE 5.9 Clinic", desc: "High-framerate immersive pediatric examination room built in Unreal Engine 5 for natural spatial presence and eye-level positioning.", stack: "Unreal Engine 5.8/5.9 Â· OpenXR Â· Real-Time Lighting" },
+        { k: "dh", step: "02", title: "Digital Human", desc: "Expressive virtual pediatric patient & parent avatars combining Daz3D, iClone, and Unreal animation generation for subtle micro-expressions.", stack: "Daz3D Â· iClone Â· UE 5.9 Animation Generation" },
+        { k: "ai", step: "03", title: "AI Dialogue", desc: "Speech-to-text + safety-constrained LLM agent that dynamically reacts to clinician empathy, pacing, jargon, and tone.", stack: "LLMs Â· Clinical Safety Guardrails Â· Branching State" },
+        { k: "tel", step: "04", title: "Behavioral Telemetry", desc: "Captures head height (eye-level crouch), gaze focus, speaking pace, and scenario checkpoints for objective soft-skill assessment.", stack: "HMD Pose Tracking Â· Gaze Â· Session Logging" },
+        { k: "deb", step: "05", title: "Blended Debrief", desc: "Structured educator feedback dashboard pairing VR session logs with clinical mentorship for measurable skill transfer.", stack: "BeLEARN Pedagogy Â· University of Bern (SEG)" }
+      ];
+      let archIdx = 0;
+      function renderArch() {
+        document.getElementById("pt-arch-nodes").innerHTML = ARCH.map((a, i) => `
+          <button type="button" data-ai="${i}" class="text-left p-3 rounded-xl border cursor-pointer transition ${i === archIdx ? "border-2 border-[var(--primary)] bg-[var(--content)]" : "border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]"}">
+            <div class="font-mono text-xs text-[var(--primary)] font-bold">STAGE ${a.step}</div>
+            <div class="font-bold text-xs mt-1">${a.title}</div>
+          </button>
+        `).join("");
+        document.querySelectorAll("[data-ai]").forEach((b) => b.addEventListener("click", () => { archIdx = parseInt(b.dataset.ai, 10); renderArch(); }));
+        const a = ARCH[archIdx];
+        document.getElementById("pt-arch-detail").innerHTML = `
+          <div class="md:col-span-8 space-y-1.5">
+            <div class="font-mono text-xs text-[var(--primary)] font-bold">PEDIATRUST MODULE ${a.step}</div>
+            <h3 class="text-lg font-bold">${a.title}</h3>
+            <p class="text-sm text-[var(--muted-foreground)]">${a.desc}</p>
+          </div>
+          <div class="md:col-span-4 p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs space-y-1">
+            <div class="text-[var(--muted-foreground)] font-semibold">Core Technologies</div>
+            <div class="font-mono font-semibold">${a.stack}</div>
+          </div>
+        `;
+      }
+      renderArch();
+
+      document.querySelectorAll(".pttab-btn").forEach((b) => b.addEventListener("click", () => {
+        const isArch = b.dataset.pttab === "arch";
+        document.getElementById("pt-view-arch").classList.toggle("hidden", !isArch);
+        document.getElementById("pt-view-sim").classList.toggle("hidden", isArch);
+        document.querySelectorAll(".pttab-btn").forEach((x) => {
+          x.className = x === b
+            ? "pttab-btn text-xs font-semibold px-3 py-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer"
+            : "pttab-btn text-xs font-semibold px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--content)] cursor-pointer";
+        });
+      }));
+
+      const PT = {
         er: {
-          empathy: { trust: 88, stress: 22, coop: 91, mood: "Calm & Receptive", line: "\"Hi! I'm going to sit right here at your level. Nothing happens until you tell me you're ready.\"", child: "Virtual Child lowers shoulders, makes eye contact, and nods slowly." },
-          playful: { trust: 84, stress: 26, coop: 87, mood: "Curious & Engaged", line: "\"Want to test my magic stethoscope on your teddy bear first before we listen to your superhero heart?\"", child: "Virtual Child smiles faintly and holds up the toy to listen first." },
-          rushed: { trust: 24, stress: 86, coop: 18, mood: "High Distress", line: "\"Hold still please, we need immediate auscultation and vitalsâ€”this won't take long.\"", child: "Virtual Child pulls away crying; parent becomes visibly tense." }
+          empathy: [88, 22, 91, "Calm & Receptive", "\"I'll kneel right here at your eye levelâ€”nothing starts until you're ready.\"", "Child lowers guard, maintains eye contact, and nods."],
+          playful: [84, 26, 87, "Curious & Engaged", "\"Want to test my stethoscope on your teddy bear before your superhero heart?\"", "Child smiles and holds up the toy to try first."],
+          rushed: [24, 86, 18, "High Distress", "\"Hold still please, we need immediate auscultation right now.\"", "Child pulls away crying; parent tension spikes."]
         },
         mri: {
-          empathy: { trust: 82, stress: 30, coop: 85, mood: "Reassured", line: "\"The camera makes loud tapping music like a spaceship. We can listen to a preview together first.\"", child: "Virtual Child breathes steadily and asks how long the 'spaceship ride' lasts." },
-          playful: { trust: 93, stress: 16, coop: 95, mood: "Excited Astronaut", line: "\"You're the captain of the freeze-statue mission! Every minute you stay super still earns a space badge.\"", child: "Virtual Child grins and practices holding completely still." },
-          rushed: { trust: 20, stress: 91, coop: 15, mood: "Claustrophobic Panic", line: "\"Just lie flat inside the bore and do not move or we have to repeat the whole sequence.\"", child: "Virtual Child refuses to lie down; high risk of motion artifacts." }
+          empathy: [82, 30, 85, "Reassured", "\"The device makes tapping sounds like a spaceshipâ€”let's hear a preview first.\"", "Child breathes steadily and asks how the ride works."],
+          playful: [93, 16, 95, "Playful Cooperation", "\"You're captain of the freeze-statue mission! Every calm minute earns a star.\"", "Child eagerly practices holding completely still."],
+          rushed: [20, 91, 15, "Refusal / Panic", "\"Lie flat and don't move or we have to repeat the whole scan.\"", "Child panics; high motion-artifact / sedation risk."]
         },
         parent: {
-          empathy: { trust: 90, stress: 24, coop: 92, mood: "Strong Alliance", line: "\"I see how worried you are. Let's walk through each step togetherâ€”you can stay right beside them.\"", child: "Parent relaxes immediately, helping calm the child naturally." },
-          playful: { trust: 78, stress: 34, coop: 80, mood: "Warm & Cooperative", line: "\"You're our co-pilot today! Your job is holding hands while we do a quick 2-minute check.\"", child: "Parent appreciates having an active role; child mirrors parent's calm." },
-          rushed: { trust: 28, stress: 82, coop: 25, mood: "Defensive & Anxious", line: "\"Please step back and let us run the standard protocolâ€”we'll explain afterward.\"", child: "Parent's anxiety escalates, directly amplifying the child's distress." }
+          empathy: [90, 24, 92, "Strong Alliance", "\"I see you're worriedâ€”let's go step by step and you can stay right beside them.\"", "Parent relaxes, immediately co-regulating the child."],
+          playful: [78, 34, 80, "Collaborative", "\"You're our co-pilot today! Your job is holding hands during our quick check.\"", "Parent engages constructively; child mirrors calm."],
+          rushed: [28, 82, 25, "Defensive Tension", "\"Please step back and let us follow protocolâ€”we'll explain later.\"", "Parent becomes anxious, amplifying child's fear."]
         }
       };
-      let ptSc = "er", ptAp = "empathy";
-      function renderPT() {
-        const d = PT_DATA[ptSc][ptAp];
-        document.getElementById("pt-trust-val").textContent = d.trust + "%";
-        document.getElementById("pt-trust-bar").style.width = d.trust + "%";
-        document.getElementById("pt-stress-val").textContent = d.stress + "%";
-        document.getElementById("pt-stress-bar").style.width = d.stress + "%";
-        document.getElementById("pt-coop-val").textContent = d.coop + "%";
-        document.getElementById("pt-coop-bar").style.width = d.coop + "%";
-        document.getElementById("pt-mood-badge").textContent = d.mood;
-        document.getElementById("pt-dialogue").innerHTML = `
-          <div><span class="font-bold text-[var(--primary)]">Clinician:</span> ${d.line}</div>
-          <div class="text-xs text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">VR Patient Reaction:</strong> ${d.child}</div>
+      let ptS = "er", ptA = "empathy";
+      function renderPTSim() {
+        const [t, s, c, m, l1, l2] = PT[ptS][ptA];
+        document.getElementById("pt-v1").textContent = t + "%"; document.getElementById("pt-b1").style.width = t + "%";
+        document.getElementById("pt-v2").textContent = s + "%"; document.getElementById("pt-b2").style.width = s + "%";
+        document.getElementById("pt-v3").textContent = c + "%"; document.getElementById("pt-b3").style.width = c + "%";
+        document.getElementById("pt-mood").textContent = m;
+        document.getElementById("pt-sim-dialog").innerHTML = `<div><strong class="text-[var(--primary)]">Clinician:</strong> ${l1}</div><div class="text-xs text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">Virtual Patient:</strong> ${l2}</div>`;
+      }
+      document.querySelectorAll(".pt-sc").forEach((b) => b.addEventListener("click", () => {
+        ptS = b.dataset.sc;
+        document.querySelectorAll(".pt-sc").forEach((x) => x.className = x === b ? "pt-sc p-2.5 text-left rounded-lg border-2 border-[var(--primary)] bg-[var(--card)] cursor-pointer" : "pt-sc p-2.5 text-left rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer");
+        renderPTSim();
+      }));
+      document.querySelectorAll(".pt-ap").forEach((b) => b.addEventListener("click", () => {
+        ptA = b.dataset.ap;
+        document.querySelectorAll(".pt-ap").forEach((x) => x.className = x === b ? "pt-ap text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer" : "pt-ap text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer");
+        renderPTSim();
+      }));
+      renderPTSim();
+
+      // ---------------- SLIDE 4: INTERACTIVE 3D VR VIEWPORT ----------------
+      const cVR = document.getElementById("c-vr3d");
+      const ctxV = cVR.getContext("2d");
+      const vrSlider = document.getElementById("vr-param");
+      const vrLabel = document.getElementById("vr-param-label");
+      const vrVal = document.getElementById("vr-param-val");
+      let vrScene = "pediatrust";
+      let yaw = -0.55, pitch = 0.34, dragging = false, lastX = 0, lastY = 0, vrTick = 0;
+
+      const VR_META = {
+        pediatrust: {
+          title: "PediaTrust â€” Pediatric Clinic VR (2026)",
+          label: "Eye-Level Empathy Alignment:",
+          unit: "%",
+          goal: "Measures spatial posture (crouching to child's eye level) & personal-space comfort zone while interacting with an AI-driven digital human.",
+          metrics: [["Funding", "BeLEARN 105k + Hasler 50k CHF"], ["Engine", "Unreal Engine 5.8 / 5.9"], ["Focus", "Social Presence & Soft-Skills"]]
+        },
+        mri: {
+          title: "Echosim â€” Pediatric MRI Familiarization (2023â€“2024)",
+          label: "Acoustic & Bore Immersion:",
+          unit: "%",
+          goal: "Gamified 3D MRI scanner bore with head-tracking stillness tolerance ring to lower pediatric anxiety and avoid anesthesia.",
+          metrics: [["Venture", "Ortho Game & Echosim (CEO)"], ["Mechanism", "Sensory Desensitization + Stillness"], ["Clinical Win", "Fewer Motion Artifacts"]]
+        },
+        barbam: {
+          title: "BarBam â€” Acrophobia VR Exposure (ISGS 2019)",
+          label: "Graded Exposure Elevation:",
+          unit: "m",
+          goal: "Controlled progressive-height exposure platform (0m â†’ 40m) allowing therapists to titrate fear safely in virtual space.",
+          metrics: [["Publication", "ISGS 2019 (IEEE)"], ["Engine", "Unreal Engine Â· VR HMD"], ["Mechanism", "Graded Exposure Therapy"]]
+        }
+      };
+
+      function updateVRInfo() {
+        const m = VR_META[vrScene];
+        const v = parseInt(vrSlider.value, 10);
+        vrLabel.textContent = m.label;
+        vrVal.textContent = vrScene === "barbam" ? `${Math.round(v * 0.4)}m` : `${v}%`;
+        document.getElementById("vr-scene-info").innerHTML = `
+          <div class="font-bold text-sm">${m.title}</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">${m.goal}</p>
+          <div class="space-y-2 pt-1">
+            ${m.metrics.map(([k, val]) => `<div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">${k}</span><span class="font-semibold text-right">${val}</span></div>`).join("")}
+          </div>
+          <div class="text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)]">
+            Tip: Drag the 3D scene to inspect camera perspective &amp; move the slider to see real-time clinical adaptation.
+          </div>
         `;
       }
-      document.querySelectorAll(".pt-sc-btn").forEach((b) => {
-        b.addEventListener("click", () => {
-          ptSc = b.dataset.sc;
-          document.querySelectorAll(".pt-sc-btn").forEach((x) => {
-            x.className = x === b
-              ? "pt-sc-btn text-left p-3 rounded-lg border-2 border-[var(--primary)] bg-[var(--card)] cursor-pointer"
-              : "pt-sc-btn text-left p-3 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer";
-          });
-          renderPT();
-        });
-      });
-      document.querySelectorAll(".pt-ap-btn").forEach((b) => {
-        b.addEventListener("click", () => {
-          ptAp = b.dataset.ap;
-          document.querySelectorAll(".pt-ap-btn").forEach((x) => {
-            x.className = x === b
-              ? "pt-ap-btn text-xs font-semibold px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer"
-              : "pt-ap-btn text-xs font-semibold px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer";
-          });
-          renderPT();
-        });
-      });
-      renderPT();
 
-      // ---------------- SLIDE 4: OCT SEGMENTATION CANVAS ----------------
-      const octCanvas = document.getElementById("oct-canvas");
-      const octCtx = octCanvas.getContext("2d");
-      const octSlider = document.getElementById("oct-split");
-      let octMode = "seg";
+      function resizeVR3D() {
+        cVR.width = cVR.offsetWidth || 620;
+        cVR.height = cVR.offsetHeight || 280;
+      }
 
+      cVR.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; lastY = e.clientY; cVR.setPointerCapture(e.pointerId); });
+      cVR.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        yaw += (e.clientX - lastX) * 0.008;
+        pitch = Math.max(0.08, Math.min(1.15, pitch + (e.clientY - lastY) * 0.007));
+        lastX = e.clientX; lastY = e.clientY;
+      });
+      cVR.addEventListener("pointerup", () => { dragging = false; });
+      document.getElementById("vr-reset-cam").addEventListener("click", () => { yaw = -0.55; pitch = 0.34; });
+      vrSlider.addEventListener("input", updateVRInfo);
+
+      document.querySelectorAll(".vr-btn").forEach((b) => b.addEventListener("click", () => {
+        vrScene = b.dataset.vrscene;
+        document.querySelectorAll(".vr-btn").forEach((x) => x.className = x === b
+          ? "vr-btn text-xs font-semibold px-3 py-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer"
+          : "vr-btn text-xs font-semibold px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--content)] cursor-pointer");
+        updateVRInfo();
+      }));
+
+      function proj(x, y, z, w, h) {
+        const cy = Math.cos(yaw), sy = Math.sin(yaw);
+        const cp = Math.cos(pitch), sp = Math.sin(pitch);
+        const rx = x * cy - z * sy;
+        const rz = x * sy + z * cy;
+        const ry = y * cp - rz * sp;
+        const dz = y * sp + rz * cp + 7.2;
+        const fov = Math.min(w, h) * 1.15;
+        return { sx: w / 2 + (rx / dz) * fov, sy: h * 0.56 - (ry / dz) * fov, d: dz };
+      }
+
+      function drawSeg(a, b, w, h, col, lw = 1.5) {
+        const p1 = proj(a[0], a[1], a[2], w, h), p2 = proj(b[0], b[1], b[2], w, h);
+        ctxV.strokeStyle = col; ctxV.lineWidth = lw;
+        ctxV.beginPath(); ctxV.moveTo(p1.sx, p1.sy); ctxV.lineTo(p2.sx, p2.sy); ctxV.stroke();
+      }
+
+      function drawBox(cx, cy, cz, sx, sy, sz, w, h, col, lw = 1.6) {
+        const hx = sx / 2, hy = sy / 2, hz = sz / 2;
+        const v = [
+          [cx-hx,cy-hy,cz-hz],[cx+hx,cy-hy,cz-hz],[cx+hx,cy+hy,cz-hz],[cx-hx,cy+hy,cz-hz],
+          [cx-hx,cy-hy,cz+hz],[cx+hx,cy-hy,cz+hz],[cx+hx,cy+hy,cz+hz],[cx-hx,cy+hy,cz+hz]
+        ];
+        [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([i,j]) => drawSeg(v[i], v[j], w, h, col, lw));
+      }
+
+      function drawCircle3D(cx, cy, cz, r, plane, w, h, col, lw = 1.6) {
+        ctxV.strokeStyle = col; ctxV.lineWidth = lw; ctxV.beginPath();
+        for (let i = 0; i <= 28; i++) {
+          const t = (i / 28) * Math.PI * 2;
+          const x = plane === "xz" ? cx + Math.cos(t) * r : cx + Math.cos(t) * r;
+          const y = plane === "xz" ? cy : cy + Math.sin(t) * r;
+          const z = plane === "xz" ? cz + Math.sin(t) * r : cz;
+          const p = proj(x, y, z, w, h);
+          if (i === 0) ctxV.moveTo(p.sx, p.sy); else ctxV.lineTo(p.sx, p.sy);
+        }
+        ctxV.stroke();
+      }
+
+      function animVR3D() {
+        if (cur === 3) {
+          vrTick += 0.025;
+          if (!dragging) yaw += 0.0025;
+          const w = cVR.width || 620, h = cVR.height || 280;
+          const bg = tok("--background", "#0f172a");
+          const grid = tok("--border", "#334155");
+          const pri = tok("--primary", "#3b82f6");
+          const ok = tok("--success", "#10b981");
+          const warn = tok("--chart-3", "#f59e0b");
+          const param = parseInt(vrSlider.value, 10) / 100;
+
+          ctxV.fillStyle = bg;
+          ctxV.fillRect(0, 0, w, h);
+
+          // Floor grid
+          for (let g = -3; g <= 3; g++) {
+            drawSeg([g, -1.2, -3], [g, -1.2, 3], w, h, grid, 1);
+            drawSeg([-3, -1.2, g], [3, -1.2, g], w, h, grid, 1);
+          }
+
+          if (vrScene === "pediatrust") {
+            // Exam table + Virtual Child + Clinician HMD Avatar crouching with param
+            drawBox(-1.0, -0.75, 0, 1.5, 0.85, 0.9, w, h, grid, 1.4);
+            // Child silhouette on exam table
+            drawBox(-1.0, 0.1, 0, 0.45, 0.7, 0.35, w, h, warn, 1.8);
+            drawCircle3D(-1.0, 0.68, 0, 0.22, "xy", w, h, warn, 2);
+            // Empathy comfort ring
+            drawCircle3D(-1.0, -1.18, 0, 1.15 + Math.sin(vrTick) * 0.05, "xz", w, h, param > 0.55 ? ok : warn, 1.8);
+            // Clinician avatar (height adjusts to eye-level with slider)
+            const clinY = 1.25 - param * 0.55;
+            const clinX = 1.65 - param * 0.75;
+            drawBox(clinX, -0.45, 0.15, 0.5, 1.35 - param * 0.4, 0.4, w, h, pri, 1.8);
+            drawCircle3D(clinX, clinY, 0.15, 0.22, "xy", w, h, pri, 2.2);
+            // Eye-contact gaze vector
+            drawSeg([clinX - 0.2, clinY, 0.15], [-0.78, 0.68, 0], w, h, param > 0.55 ? ok : warn, 2);
+          } else if (vrScene === "mri") {
+            // 3D MRI Gantry Bore (concentric rings + patient bed)
+            for (let z = -1.2; z <= 0.8; z += 0.5) {
+              drawCircle3D(0, 0.1, z, 1.35, "xy", w, h, pri, 1.7);
+              drawCircle3D(0, 0.1, z, 0.78, "xy", w, h, warn, 1.8);
+            }
+            drawBox(0, -0.5, 0.9 - param * 1.1, 0.85, 0.2, 2.2, w, h, ok, 1.8);
+            // Stillness tolerance halo around head
+            const pulse = 0.28 + Math.sin(vrTick * (1 + param * 2.5)) * 0.06;
+            drawCircle3D(0, -0.15, 0.5 - param * 1.1, pulse, "xy", w, h, ok, 2.2);
+          } else {
+            // BarBam Graded Elevation Tower (height scales with param)
+            const elev = 0.4 + param * 2.3;
+            drawBox(0, -1.2 + elev / 2, 0, 1.3, elev, 1.3, w, h, pri, 1.7);
+            // Glass walkway platform at top
+            drawBox(1.1, -1.2 + elev, 0, 1.4, 0.08, 0.8, w, h, warn, 2.2);
+            // User HMD beacon at edge of platform
+            drawCircle3D(1.5, -0.75 + elev, 0, 0.22, "xy", w, h, ok, 2.2);
+            drawSeg([1.5, -1.2 + elev, 0], [1.5, -1.2, 0], w, h, warn, 1.5);
+          }
+        }
+        requestAnimationFrame(animVR3D);
+      }
+      updateVRInfo(); resizeVR3D(); animVR3D();
+
+      // ---------------- SLIDE 5: PORTFOLIO PROJECTS ----------------
+      const PROJECTS = [
+        { id: "pediatrust", date: "Aug 2026", cat: "vr", title: "PediaTrust â€” VR Pediatric Soft-Skills", stack: "UE 5 Â· AI Â· BeLEARN", yt: "UTrb-q-6p0w", url: "https://belearn.swiss/en/research-practice/projects/pediatrust-ai-immersive-trust-building-pediatric-education/", desc: "AI-powered VR blended-learning system at University of Bern training physicians to build trust with distressed children." },
+        { id: "ue59", date: "Nov 2026", cat: "vr", title: "Unreal 5.9 Animation Generation", stack: "Unreal Engine 5.9 Â· Motion AI", yt: "sEJnEpIZFuU", url: "https://www.youtube.com/watch?v=sEJnEpIZFuU", desc: "Real-time character animation generation workflows in Unreal Engine 5.9 for lifelike virtual humans." },
+        { id: "ue58", date: "Jul 2026", cat: "vr", title: "Unreal 5.8 Animation Pipeline", stack: "Unreal Engine 5.8 Â· Rigging", yt: "W8OCi_LicGA", url: "https://www.youtube.com/watch?v=W8OCi_LicGA", desc: "Expressive facial and skeletal motion transitions supporting responsive clinical virtual patients." },
+        { id: "llmweb", date: "Jan 2026", cat: "ai", title: "LLM Interactive Career Assistant", stack: "Gemini API Â· Gradio Â· HF Spaces", yt: "t_Tz49j0MIU", url: "https://www.youtube.com/watch?v=t_Tz49j0MIU", desc: "Tool-calling LLM agent integrated live into portfolio with automated Pushover alerts & multi-model fallback." },
+        { id: "rtanim", date: "2023", cat: "vr", title: "Realtime Digital Human Animation", stack: "Daz3D Â· iClone Â· Unreal", yt: "IvxprbDJjRE", url: "https://www.youtube.com/watch?v=IvxprbDJjRE", desc: "Real-time facial & skeletal animation streaming for interactive clinical avatars." },
+        { id: "shoulder", date: "2022", cat: "vr", title: "Frozen Shoulder Rehab MVP", stack: "Ortho Game Â· Unity Â· Rehab", yt: "7LZ1tS36jUw", url: "https://www.youtube.com/watch?v=7LZ1tS36jUw", desc: "Serious-game physiotherapy MVP guiding frozen-shoulder range-of-motion exercises." },
+        { id: "vrmri", date: "2019â€“2024", cat: "vr", title: "Pediatric MRI VR (Echosim)", stack: "VR Â· Anxiety Reduction", yt: "JxnxCSaiiFI", url: "https://www.youtube.com/watch?v=JxnxCSaiiFI", desc: "3D MRI visualization & virtual familiarization reducing pediatric anxiety before scans." },
+        { id: "barbam", date: "2019â€“2020", cat: "vr", title: "BarBam Acrophobia VR Therapy", stack: "Unreal Â· ISGS 2019 Paper", yt: "v7TVm08EP94", url: "https://www.youtube.com/watch?v=v7TVm08EP94", desc: "Peer-reviewed VR exposure therapy serious game for treating fear of heights." },
+        { id: "pyue", date: "2019", cat: "ai", title: "Python ML inside Unreal Engine", stack: "Python Â· Unreal Â· 2K+ Views", yt: "k8k5lzwC-SA", url: "https://www.youtube.com/watch?v=k8k5lzwC-SA", desc: "Bridging Python machine learning libraries directly with Unreal Engine simulations." },
+        { id: "matuni", date: "2017", cat: "ai", title: "Unity + MATLAB 3D Medical Imaging", stack: "Unity Â· MATLAB Â· 2.5K+ Views", yt: "_8dAeVzSVTI", url: "https://www.youtube.com/watch?v=_8dAeVzSVTI", desc: "Real-time link between MATLAB biomedical image processing and interactive 3D Unity scenes." }
+      ];
+
+      function renderProjs(f) {
+        const list = f === "all" ? PROJECTS : PROJECTS.filter((p) => p.cat === f);
+        document.getElementById("proj-cards").innerHTML = list.map((p) => `
+          <button type="button" data-pid="${p.id}" class="text-left p-4 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex justify-between items-center gap-2 mb-1">
+                <span class="font-mono text-xs text-[var(--primary)] font-bold">${p.date}</span>
+                <span class="text-xs px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">${p.cat === "vr" ? "VR" : "AI"}</span>
+              </div>
+              <div class="font-bold text-sm leading-snug">${p.title}</div>
+              <p class="text-xs text-[var(--muted-foreground)] mt-1">${p.desc}</p>
+            </div>
+            <div class="text-xs font-mono text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)] flex justify-between">
+              <span>${p.stack}</span><span class="text-[var(--primary)] font-bold">Inspect â†’</span>
+            </div>
+          </button>
+        `).join("");
+
+        document.querySelectorAll("[data-pid]").forEach((b) => b.addEventListener("click", () => {
+          const p = PROJECTS.find((x) => x.id === b.dataset.pid);
+          document.getElementById("pm-meta").textContent = `${p.date} Â· ${p.stack}`;
+          document.getElementById("pm-title").textContent = p.title;
+          const videoBlock = ENABLE_YOUTUBE_EMBED && p.yt
+            ? `<div class="w-full aspect-video rounded-xl overflow-hidden border border-[var(--border)] bg-black"><iframe class="w-full h-full" src="https://www.youtube.com/embed/${p.yt}" allowfullscreen></iframe></div>`
+            : `<div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--content)] text-xs font-mono">Reference Link: ${p.url}</div>`;
+          document.getElementById("pm-body").innerHTML = `${videoBlock}<p class="text-[var(--muted-foreground)]">${p.desc}</p><div class="flex flex-wrap gap-2"><a href="${p.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)]">Open Project / Video â†—</a></div>`;
+          document.getElementById("proj-modal").classList.remove("hidden");
+        }));
+      }
+      document.querySelectorAll(".pf-btn").forEach((b) => b.addEventListener("click", () => {
+        document.querySelectorAll(".pf-btn").forEach((x) => x.className = x === b
+          ? "pf-btn text-xs font-semibold px-3 py-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer"
+          : "pf-btn text-xs font-semibold px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--content)] cursor-pointer");
+        renderProjs(b.dataset.pf);
+      }));
+      document.getElementById("close-pm").addEventListener("click", () => {
+        document.getElementById("proj-modal").classList.add("hidden");
+        document.getElementById("pm-body").innerHTML = "";
+      });
+      document.getElementById("proj-modal").addEventListener("click", (e) => {
+        if (e.target.id === "proj-modal") { document.getElementById("proj-modal").classList.add("hidden"); document.getElementById("pm-body").innerHTML = ""; }
+      });
+      renderProjs("all");
+
+      // ---------------- SLIDE 6: OCT & RESPIRATORY LABS ----------------
+      document.querySelectorAll(".ailab-btn").forEach((b) => b.addEventListener("click", () => {
+        const isOct = b.dataset.ailab === "oct";
+        document.getElementById("lab-oct").classList.toggle("hidden", !isOct);
+        document.getElementById("lab-resp").classList.toggle("hidden", isOct);
+        document.querySelectorAll(".ailab-btn").forEach((x) => x.className = x === b
+          ? "ailab-btn text-xs font-semibold px-3 py-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer"
+          : "ailab-btn text-xs font-semibold px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--content)] cursor-pointer");
+        if (isOct) drawOCT(); else resizeResp();
+      }));
+
+      const cOCT = document.getElementById("c-oct"), ctxO = cOCT.getContext("2d");
+      const octRange = document.getElementById("oct-range");
+      let octM = "seg";
       function drawOCT() {
-        const w = octCanvas.width = octCanvas.offsetWidth || 560;
-        const h = octCanvas.height = octCanvas.offsetHeight || 240;
-        const splitX = (parseInt(octSlider.value, 10) / 100) * w;
-        const bg = getToken("--background", "#0f172a");
-        const primary = getToken("--primary", "#3b82f6");
-        const gold = getToken("--chart-3", "#f59e0b");
-        const teal = getToken("--chart-2", "#10b981");
-
-        octCtx.fillStyle = bg;
-        octCtx.fillRect(0, 0, w, h);
-
-        // Retinal layers helper
-        function drawLayers(xStart, xEnd, noisy, highlight) {
-          octCtx.save();
-          octCtx.beginPath();
-          octCtx.rect(xStart, 0, xEnd - xStart, h);
-          octCtx.clip();
-
-          // Speckle background on raw side
+        const w = cOCT.width = cOCT.offsetWidth || 540, h = cOCT.height = cOCT.offsetHeight || 224;
+        const sx = (parseInt(octRange.value, 10) / 100) * w;
+        const bg = tok("--background", "#0f172a"), pri = tok("--primary", "#3b82f6"), g = tok("--chart-3", "#f59e0b"), t = tok("--chart-2", "#10b981");
+        ctxO.fillStyle = bg; ctxO.fillRect(0, 0, w, h);
+        function half(x0, x1, noisy, mode) {
+          ctxO.save(); ctxO.beginPath(); ctxO.rect(x0, 0, x1 - x0, h); ctxO.clip();
           if (noisy) {
-            for (let i = 0; i < 650; i++) {
-              const rx = xStart + ((i * 97) % Math.max(1, xEnd - xStart));
-              const ry = (i * 53) % h;
-              octCtx.fillStyle = i % 2 === 0 ? "rgba(148,163,184,0.22)" : "rgba(148,163,184,0.09)";
-              octCtx.fillRect(rx, ry, 2, 2);
+            for (let i = 0; i < 550; i++) {
+              ctxO.fillStyle = i % 2 ? "rgba(148,163,184,0.22)" : "rgba(148,163,184,0.08)";
+              ctxO.fillRect(x0 + ((i * 97) % Math.max(1, x1 - x0)), (i * 53) % h, 2, 2);
             }
           }
-
-          // Retinal curved bands
-          const layers = [
-            { y: h * 0.28, amp: 14, thick: 12, alpha: 0.35 },
-            { y: h * 0.44, amp: 18, thick: 20, alpha: 0.22 },
-            { y: h * 0.68, amp: 10, thick: 16, alpha: 0.45 },
-            { y: h * 0.80, amp: 6, thick: 10, alpha: 0.32 }
-          ];
-          layers.forEach((L, li) => {
-            octCtx.beginPath();
+          [0.28, 0.46, 0.70, 0.82].forEach((fy, li) => {
+            ctxO.beginPath();
             for (let x = 0; x <= w; x += 6) {
-              const fovea = Math.exp(-Math.pow((x - w * 0.5) / (w * 0.16), 2)) * 22;
-              const y = L.y + Math.sin(x * 0.015) * 4 + (li === 0 ? fovea : -fovea * 0.25);
-              if (x === 0) octCtx.moveTo(x, y); else octCtx.lineTo(x, y);
+              const fov = Math.exp(-Math.pow((x - w * 0.5) / (w * 0.16), 2)) * 20;
+              const y = h * fy + Math.sin(x * 0.016) * 4 + (li === 0 ? fov : -fov * 0.2);
+              if (x === 0) ctxO.moveTo(x, y); else ctxO.lineTo(x, y);
             }
-            octCtx.strokeStyle = highlight === "xlet" ? teal : "rgba(148,163,184,0.6)";
-            octCtx.globalAlpha = highlight === "xlet" ? 0.8 : L.alpha;
-            octCtx.lineWidth = L.thick;
-            octCtx.stroke();
+            ctxO.strokeStyle = mode === "xlet" ? t : "rgba(148,163,184,0.5)";
+            ctxO.lineWidth = li === 1 ? 18 : 10; ctxO.stroke();
           });
-          octCtx.globalAlpha = 1;
-
-          // Intraretinal cysts (dark fluid pockets)
-          const cysts = [
-            { cx: w * 0.36, cy: h * 0.50, rx: 24, ry: 15 },
-            { cx: w * 0.50, cy: h * 0.47, rx: 32, ry: 18 },
-            { cx: w * 0.64, cy: h * 0.53, rx: 20, ry: 13 },
-            { cx: w * 0.43, cy: h * 0.60, rx: 14, ry: 9 }
-          ];
-          cysts.forEach((c) => {
-            octCtx.beginPath();
-            octCtx.ellipse(c.cx, c.cy, c.rx, c.ry, 0, 0, Math.PI * 2);
-            octCtx.fillStyle = bg;
-            octCtx.fill();
-            if (highlight === "seg") {
-              octCtx.fillStyle = primary;
-              octCtx.globalAlpha = 0.42;
-              octCtx.fill();
-              octCtx.globalAlpha = 1;
-              octCtx.strokeStyle = gold;
-              octCtx.lineWidth = 2.2;
-              octCtx.stroke();
-            } else if (highlight === "xlet") {
-              octCtx.strokeStyle = teal;
-              octCtx.lineWidth = 1.8;
-              octCtx.setLineDash([4, 3]);
-              octCtx.stroke();
-              octCtx.setLineDash([]);
-            } else {
-              octCtx.strokeStyle = "rgba(148,163,184,0.3)";
-              octCtx.lineWidth = 1;
-              octCtx.stroke();
-            }
+          [[0.36,0.50,24,14],[0.50,0.47,30,17],[0.64,0.54,19,12]].forEach(([fx,fy,rx,ry]) => {
+            ctxO.beginPath(); ctxO.ellipse(w*fx, h*fy, rx, ry, 0, 0, Math.PI*2);
+            ctxO.fillStyle = bg; ctxO.fill();
+            if (mode === "seg") { ctxO.fillStyle = pri; ctxO.globalAlpha = 0.42; ctxO.fill(); ctxO.globalAlpha = 1; ctxO.strokeStyle = g; ctxO.lineWidth = 2.2; ctxO.stroke(); }
+            else if (mode === "xlet") { ctxO.strokeStyle = t; ctxO.lineWidth = 1.8; ctxO.setLineDash([4,3]); ctxO.stroke(); ctxO.setLineDash([]); }
           });
-          octCtx.restore();
+          ctxO.restore();
         }
-
-        drawLayers(0, splitX, true, "raw");
-        drawLayers(splitX, w, octMode === "raw", octMode);
-
-        // Divider handle
-        octCtx.strokeStyle = gold;
-        octCtx.lineWidth = 2;
-        octCtx.beginPath(); octCtx.moveTo(splitX, 0); octCtx.lineTo(splitX, h); octCtx.stroke();
-        octCtx.fillStyle = gold;
-        octCtx.beginPath(); octCtx.arc(splitX, h / 2, 7, 0, Math.PI * 2); octCtx.fill();
+        half(0, sx, true, "raw");
+        half(sx, w, octM === "raw", octM);
+        ctxO.strokeStyle = g; ctxO.lineWidth = 2; ctxO.beginPath(); ctxO.moveTo(sx, 0); ctxO.lineTo(sx, h); ctxO.stroke();
       }
+      octRange.addEventListener("input", drawOCT);
+      document.querySelectorAll(".oct-m").forEach((b) => b.addEventListener("click", () => {
+        octM = b.dataset.oct;
+        document.querySelectorAll(".oct-m").forEach((x) => x.className = x === b ? "oct-m px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer" : "oct-m px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] font-semibold cursor-pointer");
+        drawOCT();
+      }));
 
-      octSlider.addEventListener("input", drawOCT);
-      document.querySelectorAll(".oct-btn").forEach((b) => {
-        b.addEventListener("click", () => {
-          octMode = b.dataset.oct;
-          document.querySelectorAll(".oct-btn").forEach((x) => {
-            x.className = x === b
-              ? "oct-btn px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer"
-              : "oct-btn px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-semibold cursor-pointer";
-          });
-          document.getElementById("oct-caption").textContent =
-            octMode === "raw" ? "Raw OCT B-Scan (High Speckle) â†’"
-            : octMode === "xlet" ? "Directional X-Let / Wavelet Edge Subbands â†’"
-            : "X-Let + Loss-Modified Transformer U-Net Overlay â†’";
-          drawOCT();
-        });
-      });
-
-      // ---------------- SLIDE 5: RESPIRATORY WAVEFORM ----------------
-      const respCanvas = document.getElementById("resp-canvas");
-      const rCtx = respCanvas.getContext("2d");
-      let respMode = "healthy";
-      let respPhase = 0;
-
-      const RESP_INFO = {
-        healthy: [
-          { k: "Pattern Regularity", v: "High (Low Entropy)" },
-          { k: "Sparse Classifier", v: "Healthy Â· 96%" },
-          { k: "Airway Shear Risk", v: "Low / Baseline" }
-        ],
-        asthma: [
-          { k: "Pattern Regularity", v: "Nonlinear Variability" },
-          { k: "Sparse Classifier", v: "Asthma Â· 94%" },
-          { k: "Expiratory Phase", v: "Prolonged / Irregular" }
-        ],
-        vili: [
-          { k: "Peak Airflow Slope", v: "Elevated Spike" },
-          { k: "Shear Stress Index", v: "Critical Zone" },
-          { k: "Clinical Concern", v: "Alveolar Wall Injury" }
-        ]
+      const cResp = document.getElementById("c-resp"), ctxR = cResp.getContext("2d");
+      let rMode = "healthy", rPhase = 0;
+      const RM = {
+        healthy: [["Regularity","High"],["Classifier","Healthy 96%"],["Shear Risk","Baseline"]],
+        asthma: [["Dynamics","Nonlinear"],["Classifier","Asthma 94%"],["Expiratory","Irregular"]],
+        vili: [["Peak Slope","Elevated"],["Shear Stress","Critical"],["Risk","Alveolar VILI"]]
       };
-
-      function updateRespReadout() {
-        document.getElementById("resp-readout").innerHTML = RESP_INFO[respMode].map((r) => `
-          <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
-            <div class="text-[var(--muted-foreground)]">${r.k}</div>
-            <div class="font-mono font-bold mt-0.5">${r.v}</div>
-          </div>
-        `).join("");
+      function updResp() {
+        document.getElementById("resp-stats").innerHTML = RM[rMode].map(([k,v]) => `<div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">${k}</div><div class="font-mono font-bold">${v}</div></div>`).join("");
       }
-      function resizeRespCanvas() {
-        respCanvas.width = respCanvas.offsetWidth || 600;
-        respCanvas.height = respCanvas.offsetHeight || 220;
-      }
-      function drawResp() {
-        if (idx === 4) {
-          const w = respCanvas.width || 600;
-          const h = respCanvas.height || 220;
-          const bg = getToken("--card", "#111827");
-          const gridCol = getToken("--border", "#334155");
-          const strokeCol = respMode === "healthy"
-            ? getToken("--success", "#10b981")
-            : respMode === "asthma"
-            ? getToken("--warning", "#f59e0b")
-            : getToken("--error", "#ef4444");
-
-          rCtx.fillStyle = bg;
-          rCtx.fillRect(0, 0, w, h);
-          rCtx.strokeStyle = gridCol;
-          rCtx.lineWidth = 1;
-          for (let y = h * 0.25; y < h; y += h * 0.25) {
-            rCtx.beginPath(); rCtx.moveTo(0, y); rCtx.lineTo(w, y); rCtx.stroke();
-          }
-
-          rCtx.beginPath();
+      function resizeResp() { cResp.width = cResp.offsetWidth || 540; cResp.height = cResp.offsetHeight || 224; }
+      function animResp() {
+        if (cur === 5 && !document.getElementById("lab-resp").classList.contains("hidden")) {
+          const w = cResp.width || 540, h = cResp.height || 224;
+          ctxR.fillStyle = tok("--card", "#111827"); ctxR.fillRect(0, 0, w, h);
+          ctxR.beginPath();
           for (let x = 0; x <= w; x += 3) {
-            const t = (x * 0.025) + respPhase;
-            let amp = 0;
-            if (respMode === "healthy") {
-              amp = Math.sin(t) * (h * 0.28);
-            } else if (respMode === "asthma") {
-              amp = (Math.sin(t * 1.15) * 0.65 + Math.sin(t * 2.7) * 0.25 + Math.cos(t * 0.45) * 0.35) * (h * 0.28);
-            } else {
-              const s = Math.sin(t * 1.5);
-              amp = (Math.sign(s) * Math.pow(Math.abs(s), 0.35) + Math.sin(t * 9) * 0.12) * (h * 0.34);
-            }
-            const y = h * 0.5 - amp;
-            if (x === 0) rCtx.moveTo(x, y); else rCtx.lineTo(x, y);
+            const t = x * 0.025 + rPhase;
+            let a = rMode === "healthy" ? Math.sin(t) * 0.28 : rMode === "asthma" ? (Math.sin(t*1.15)*0.65 + Math.sin(t*2.7)*0.25 + Math.cos(t*0.45)*0.35)*0.28 : (Math.sign(Math.sin(t*1.5))*Math.pow(Math.abs(Math.sin(t*1.5)),0.35)+Math.sin(t*9)*0.12)*0.34;
+            const y = h * 0.5 - a * h;
+            if (x === 0) ctxR.moveTo(x, y); else ctxR.lineTo(x, y);
           }
-          rCtx.strokeStyle = strokeCol;
-          rCtx.lineWidth = 2.6;
-          rCtx.stroke();
-          respPhase += 0.045;
+          ctxR.strokeStyle = rMode === "healthy" ? tok("--success","#10b981") : rMode === "asthma" ? tok("--warning","#f59e0b") : tok("--error","#ef4444");
+          ctxR.lineWidth = 2.5; ctxR.stroke(); rPhase += 0.045;
         }
-        requestAnimationFrame(drawResp);
+        requestAnimationFrame(animResp);
       }
-      document.querySelectorAll(".resp-btn").forEach((b) => {
-        b.addEventListener("click", () => {
-          respMode = b.dataset.resp;
-          document.querySelectorAll(".resp-btn").forEach((x) => {
-            x.className = x === b
-              ? "resp-btn text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer"
-              : "resp-btn text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer";
-          });
-          updateRespReadout();
-        });
-      });
-      updateRespReadout();
-      resizeRespCanvas();
-      drawResp();
+      document.querySelectorAll(".rm-btn").forEach((b) => b.addEventListener("click", () => {
+        rMode = b.dataset.rm;
+        document.querySelectorAll(".rm-btn").forEach((x) => x.className = x === b ? "rm-btn text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer" : "rm-btn text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer");
+        updResp();
+      }));
+      updResp(); animResp();
 
-      // ---------------- SLIDE 6: VENTURES & FDA ----------------
-      const VENTURES = {
-        echosim: {
-          title: "Ortho Game & Echosim â€” Cofounder & CEO",
-          summary: "Translated biomedical VR research into commercial serious games for pediatric MRI familiarization and frozen-shoulder rehabilitation.",
-          bullets: [
-            "Desensitizes anxious children to loud MRI acoustic profiles before scanning.",
-            "Head-tracking stillness mini-games improve scan cooperation and lower sedation need.",
-            "Guided physiotherapy mechanics for frozen-shoulder range-of-motion recovery."
-          ],
-          metricA: ["Target", "Pediatric MRI & Rehab"],
-          metricB: ["Role", "Cofounder & CEO"]
-        },
-        fda: {
-          title: "FDA Regulatory Affairs for AI Medical Devices",
-          summary: "Served as Regulatory Affairs Specialist at the Ministry of Health & Medical Education overseeing medical device, diagnostic, and AI approvals.",
-          bullets: [
-            "Evaluated compliance with national and international medical device standards.",
-            "Bridged clinical evidence, dataset lineage, and risk classification for AI tools.",
-            "Accelerates market entry by designing regulatory readiness into prototypes from Day 1."
-          ],
-          metricA: ["Focus", "AI & Diagnostic Devices"],
-          metricB: ["Impact", "Compliant Market Entry"]
-        },
-        unreal: {
-          title: "Unreal Engine 5.9, BarBam VR & Startup Consulting",
-          summary: "Continuous R&D across real-time digital human animation generation (Unreal 5.8/5.9), published VR exposure therapy (BarBam), and AI/VR venture advisory (6Success, GLG).",
-          bullets: [
-            "Unreal 5.9 Animation Generation (Nov 2026) & 5.8 motion updates for lifelike characters.",
-            "BarBam acrophobia VR therapy game published at ISGS 2019.",
-            "Advising non-technical founders on AI/VR prototypes and business models since 2019."
-          ],
-          metricA: ["Stack", "Unreal 5.9 Â· Unity Â· Python"],
-          metricB: ["Advisory", "6Success & GLG"]
-        }
-      };
-      function renderVenture(key) {
-        const v = VENTURES[key];
-        document.getElementById("venture-detail").innerHTML = `
-          <div class="md:col-span-8 space-y-2.5">
-            <h3 class="text-lg font-bold">${v.title}</h3>
-            <p class="text-sm text-[var(--muted-foreground)]">${v.summary}</p>
-            <ul class="space-y-1.5 text-xs">
-              ${v.bullets.map((b) => `<li class="flex gap-2"><span class="text-[var(--primary)] font-bold">âœ“</span><span>${b}</span></li>`).join("")}
-            </ul>
+      // ---------------- SLIDE 7: TRL / FDA PIPELINE ----------------
+      const TRL = [
+        { step: "TRL 2â€“4", title: "Academic Prototyping", who: "UniBE Â· IUMS Â· TMU", desc: "Rapid VR/AI proof-of-concept systems grounded in peer-reviewed signal processing, deep learning, and human-factors design." },
+        { step: "TRL 5â€“6", title: "Clinical Validation", who: "PediaTrust Â· BarBam Â· Echosim", desc: "Co-designing controlled clinical scenarios with physicians and educators to measure trust, anxiety reduction, and usability." },
+        { step: "TRL 7", title: "FDA & AI Compliance", who: "Ministry of Health / FDA", desc: "Defining intended use, dataset lineage, risk class, and design-history documentation early so regulatory approval is never a late blocker." },
+        { step: "TRL 8â€“9", title: "Commercial & Grants", who: "Ortho Game CEO Â· 6Success Â· GLG", desc: "Bridging Swiss/EU translational funding (Innosuisse, BeLEARN, Hasler) with venture strategy and product launch." }
+      ];
+      let trlIdx = 0;
+      function renderTRL() {
+        document.getElementById("trl-steps").innerHTML = TRL.map((t, i) => `
+          <button type="button" data-ti="${i}" class="text-left p-4 rounded-xl border cursor-pointer transition ${i === trlIdx ? "border-2 border-[var(--primary)] bg-[var(--content)]" : "border-[var(--border)] bg-[var(--card)]"}">
+            <div class="font-mono text-xs text-[var(--primary)] font-bold">${t.step}</div>
+            <div class="font-bold text-sm mt-1">${t.title}</div>
+          </button>
+        `).join("");
+        document.querySelectorAll("[data-ti]").forEach((b) => b.addEventListener("click", () => { trlIdx = parseInt(b.dataset.ti, 10); renderTRL(); }));
+        const t = TRL[trlIdx];
+        document.getElementById("trl-detail").innerHTML = `
+          <div class="md:col-span-8 space-y-1.5">
+            <div class="font-mono text-xs text-[var(--primary)] font-bold">${t.step} Â· ${t.who}</div>
+            <h3 class="text-lg font-bold">${t.title}</h3>
+            <p class="text-sm text-[var(--muted-foreground)]">${t.desc}</p>
           </div>
-          <div class="md:col-span-4 grid grid-cols-2 md:grid-cols-1 gap-2.5">
-            <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
-              <div class="text-xs text-[var(--muted-foreground)]">${v.metricA[0]}</div>
-              <div class="font-bold text-sm mt-0.5 text-[var(--primary)]">${v.metricA[1]}</div>
-            </div>
-            <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
-              <div class="text-xs text-[var(--muted-foreground)]">${v.metricB[0]}</div>
-              <div class="font-bold text-sm mt-0.5">${v.metricB[1]}</div>
-            </div>
+          <div class="md:col-span-4 p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs">
+            <div class="font-bold mb-1">Value for Research Labs</div>
+            <div class="text-[var(--muted-foreground)]">Turns academic VR/AI grants into deployable clinical tools without sacrificing publication velocity.</div>
           </div>
         `;
       }
-      document.querySelectorAll(".venture-card").forEach((c) => {
-        c.addEventListener("click", () => {
-          document.querySelectorAll(".venture-card").forEach((x) => {
-            x.className = x === c
-              ? "venture-card text-left rounded-xl border-2 border-[var(--primary)] bg-[var(--content)] p-4 cursor-pointer transition"
-              : "venture-card text-left rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 cursor-pointer transition";
-          });
-          renderVenture(c.dataset.venture);
-        });
-      });
-      renderVenture("echosim");
+      renderTRL();
 
-      // ---------------- SLIDE 7: 9 JOURNALS ----------------
-      const JOURNALS = [
-        { name: "npj Digital Medicine", tag: "Nature Portfolio", cats: ["nature", "ai"] },
-        { name: "Scientific Reports", tag: "Springer Nature", cats: ["nature"] },
-        { name: "Artificial Intelligence Review", tag: "Springer Â· AI", cats: ["nature", "ai"] },
-        { name: "BMC Medical Imaging", tag: "Springer Â· Imaging", cats: ["nature", "ai"] },
-        { name: "International Ophthalmology", tag: "Springer Â· Clinical", cats: ["nature"] },
-        { name: "Int. J. of Machine Learning & Cybernetics", tag: "AI & ML", cats: ["ai"] },
-        { name: "Int. J. of Computational Intelligence Systems", tag: "Computational AI", cats: ["ai"] },
-        { name: "Journal of Medical Signals & Sensors", tag: "Biomedical Signals", cats: ["ai"] },
-        { name: "Advanced Biomedical Research (ABR)", tag: "Biomedical", cats: ["ai"] }
+      // ---------------- SLIDE 8: 9 JOURNALS ----------------
+      const J = [
+        ["npj Digital Medicine", "Nature Portfolio", true],
+        ["Scientific Reports", "Springer Nature", true],
+        ["Artificial Intelligence Review", "Springer Â· AI", true],
+        ["BMC Medical Imaging", "Springer Â· Imaging", true],
+        ["International Ophthalmology", "Springer Â· Clinical", true],
+        ["Int. J. of Machine Learning & Cybernetics", "AI & ML", false],
+        ["Int. J. of Computational Intelligence Systems", "Computational AI", false],
+        ["Journal of Medical Signals & Sensors", "Biomedical Signals", false],
+        ["Advanced Biomedical Research (ABR)", "Biomedical", false]
       ];
-      function renderJournals(cat) {
-        const list = cat === "all" ? JOURNALS : JOURNALS.filter((j) => j.cats.includes(cat));
-        document.getElementById("journals-grid").innerHTML = list.map((j) => `
-          <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]">
-            <div class="font-semibold leading-snug">${j.name}</div>
-            <div class="text-[var(--muted-foreground)] mt-0.5">${j.tag}</div>
+      function renderJ(f) {
+        const list = f === "all" ? J : J.filter((x) => x[2]);
+        document.getElementById("j-list").innerHTML = list.map(([n, tag]) => `
+          <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+            <div class="font-semibold leading-snug">${n}</div>
+            <div class="text-[var(--muted-foreground)]">${tag}</div>
           </div>
         `).join("");
       }
-      document.querySelectorAll(".jcat-btn").forEach((b) => {
-        b.addEventListener("click", () => {
-          document.querySelectorAll(".jcat-btn").forEach((x) => {
-            x.className = x === b
-              ? "jcat-btn px-2.5 py-1 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer"
-              : "jcat-btn px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)] cursor-pointer";
-          });
-          renderJournals(b.dataset.jcat);
-        });
-      });
-      renderJournals("all");
+      document.querySelectorAll(".jf-btn").forEach((b) => b.addEventListener("click", () => {
+        document.querySelectorAll(".jf-btn").forEach((x) => x.className = x === b ? "jf-btn px-2.5 py-1 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer" : "jf-btn px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)] cursor-pointer");
+        renderJ(b.dataset.jf);
+      }));
+      renderJ("all");
 
-      // ---------------- SLIDE 8: INTERACTIVE SVG RADAR ----------------
-      const CAPS = [
-        { key: "ai", label: "Medical AI", score: 0.95, tools: "Deep Learning (PyTorch/TensorFlow), OCT Segmentation, Transformer U-Net, X-Let Wavelets, Sparse Coding" },
-        { key: "vr", label: "VR & Games", score: 0.96, tools: "Unreal Engine 5.9 (C++/Blueprints), Unity (C#), Digital Humans (Daz3D, iClone), Maya, Serious Games" },
-        { key: "llm", label: "LLMs & GenAI", score: 0.90, tools: "Gemini API, Hugging Face Spaces, Gradio, Function Calling, Prompt Engineering, Azure AI" },
-        { key: "sig", label: "Signal Proc.", score: 0.92, tools: "MATLAB, Nonlinear Breathing Analysis, MRI Compressed Sensing, Python Scientific Stack" },
-        { key: "reg", label: "FDA & Reg.", score: 0.88, tools: "Medical Device Regulatory Dossiers, AI Compliance Standards, Clinical Risk Classification" },
-        { key: "biz", label: "Ventures", score: 0.86, tools: "Startup Cofounder & CEO (Ortho Game, Echosim), GLG & 6Success AI Consulting, Product Strategy" }
+      // ---------------- SLIDE 9: RADAR & SKILLS ----------------
+      const SK = [
+        { k: "VR & Games", s: 0.96, list: ["Unreal Engine 5.8 / 5.9 (C++ & Blueprints)", "Unity (C# & Medical VR)", "Digital Humans (Daz3D, iClone, Maya)", "OpenXR & Serious Game Design"] },
+        { k: "Medical AI", s: 0.95, list: ["PyTorch & TensorFlow / Keras", "OCT Segmentation & Transformer U-Nets", "X-Let & Dual-Tree Complex Wavelets", "Classic ML & Clinical Decision Trees"] },
+        { k: "LLMs & GenAI", s: 0.90, list: ["Gemini API & Function Calling", "Hugging Face Ecosystem & Gradio", "Prompt Engineering & Clinical Guardrails", "Azure AI Pipelines"] },
+        { k: "Signal Proc.", s: 0.92, list: ["MATLAB (Research & Signal Processing)", "Nonlinear Respiratory Analysis", "MRI Compressed Sensing", "Python Scientific Stack"] },
+        { k: "FDA & Reg.", s: 0.88, list: ["FDA Compliance for AI Medical Devices", "Regulatory Dossiers & Clinical Evidence", "Intended-Use & Risk Classification", "Design History Documentation"] },
+        { k: "Leadership", s: 0.88, list: ["Cofounder & CEO (Ortho Game, Echosim)", "BSc & MSc Thesis Supervision (UniBE)", "GLG & 6Success AI/VR Consulting", "Grant Writing (155k+ CHF Awarded)"] }
       ];
-      let activeCap = 0;
-
-      function renderRadar() {
-        const svg = document.getElementById("radar-svg");
-        const cx = 180, cy = 150, R = 102;
-        const n = CAPS.length;
-        const rings = [0.33, 0.66, 1.0];
-        let parts = [];
-
-        rings.forEach((r) => {
-          const pts = CAPS.map((_, i) => {
-            const a = (Math.PI * 2 * i) / n - Math.PI / 2;
-            return `${(cx + Math.cos(a) * R * r).toFixed(1)},${(cy + Math.sin(a) * R * r).toFixed(1)}`;
-          }).join(" ");
-          parts.push(`<polygon points="${pts}" fill="none" stroke="var(--border)" stroke-width="1"/>`);
+      let skIdx = 0;
+      function renderSkills() {
+        const svg = document.getElementById("svg-radar"), cx = 180, cy = 150, R = 100, n = SK.length;
+        let p = [];
+        [0.33, 0.66, 1].forEach((r) => {
+          const pts = SK.map((_, i) => { const a = (Math.PI*2*i)/n - Math.PI/2; return `${(cx+Math.cos(a)*R*r).toFixed(1)},${(cy+Math.sin(a)*R*r).toFixed(1)}`; }).join(" ");
+          p.push(`<polygon points="${pts}" fill="none" stroke="var(--border)" stroke-width="1"/>`);
         });
-
-        CAPS.forEach((c, i) => {
-          const a = (Math.PI * 2 * i) / n - Math.PI / 2;
-          const x2 = cx + Math.cos(a) * R, y2 = cy + Math.sin(a) * R;
-          const lx = cx + Math.cos(a) * (R + 28), ly = cy + Math.sin(a) * (R + 20);
-          parts.push(`<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--border)" stroke-width="1"/>`);
-          parts.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="${i === activeCap ? "700" : "500"}" fill="${i === activeCap ? "var(--primary)" : "var(--muted-foreground)"}">${c.label}</text>`);
+        SK.forEach((c, i) => {
+          const a = (Math.PI*2*i)/n - Math.PI/2;
+          p.push(`<line x1="${cx}" y1="${cy}" x2="${(cx+Math.cos(a)*R).toFixed(1)}" y2="${(cy+Math.sin(a)*R).toFixed(1)}" stroke="var(--border)"/>`);
+          p.push(`<text x="${(cx+Math.cos(a)*(R+28)).toFixed(1)}" y="${(cy+Math.sin(a)*(R+20)).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="${i===skIdx?"700":"500"}" fill="${i===skIdx?"var(--primary)":"var(--muted-foreground)"}">${c.k}</text>`);
         });
-
-        const dataPts = CAPS.map((c, i) => {
-          const a = (Math.PI * 2 * i) / n - Math.PI / 2;
-          return `${(cx + Math.cos(a) * R * c.score).toFixed(1)},${(cy + Math.sin(a) * R * c.score).toFixed(1)}`;
-        }).join(" ");
-        parts.push(`<polygon points="${dataPts}" fill="var(--primary)" fill-opacity="0.22" stroke="var(--primary)" stroke-width="2.5"/>`);
-
-        CAPS.forEach((c, i) => {
-          const a = (Math.PI * 2 * i) / n - Math.PI / 2;
-          const px = cx + Math.cos(a) * R * c.score, py = cy + Math.sin(a) * R * c.score;
-          parts.push(`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${i === activeCap ? 6 : 4}" fill="${i === activeCap ? "var(--chart-3)" : "var(--primary)"}" />`);
+        const dpts = SK.map((c, i) => { const a = (Math.PI*2*i)/n - Math.PI/2; return `${(cx+Math.cos(a)*R*c.s).toFixed(1)},${(cy+Math.sin(a)*R*c.s).toFixed(1)}`; }).join(" ");
+        p.push(`<polygon points="${dpts}" fill="var(--primary)" fill-opacity="0.22" stroke="var(--primary)" stroke-width="2.4"/>`);
+        SK.forEach((c, i) => {
+          const a = (Math.PI*2*i)/n - Math.PI/2;
+          p.push(`<circle cx="${(cx+Math.cos(a)*R*c.s).toFixed(1)}" cy="${(cy+Math.sin(a)*R*c.s).toFixed(1)}" r="${i===skIdx?6:4}" fill="${i===skIdx?"var(--chart-3)":"var(--primary)"}"/>`);
         });
-        svg.innerHTML = parts.join("");
+        svg.innerHTML = p.join("");
 
-        document.getElementById("cap-tabs").innerHTML = CAPS.map((c, i) => `
-          <button type="button" data-ci="${i}" class="text-xs font-semibold px-3 py-1.5 rounded-full cursor-pointer transition ${i === activeCap ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "border border-[var(--border)] bg-[var(--content)]"}">${c.label}</button>
+        document.getElementById("skill-tabs").innerHTML = SK.map((c, i) => `
+          <button type="button" data-si="${i}" class="text-xs font-semibold px-3 py-1.5 rounded-full cursor-pointer ${i===skIdx?"bg-[var(--primary)] text-[var(--primary-foreground)]":"border border-[var(--border)] bg-[var(--content)]"}">${c.k}</button>
         `).join("");
-        document.getElementById("cap-tabs").querySelectorAll("[data-ci]").forEach((b) => {
-          b.addEventListener("click", () => { activeCap = parseInt(b.dataset.ci, 10); renderRadar(); });
-        });
+        document.querySelectorAll("[data-si]").forEach((b) => b.addEventListener("click", () => { skIdx = parseInt(b.dataset.si, 10); renderSkills(); }));
 
-        const cur = CAPS[activeCap];
-        document.getElementById("cap-detail").innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="font-bold">${cur.label}</span>
-            <span class="font-mono text-xs font-bold text-[var(--primary)]">${Math.round(cur.score * 100)}% Proficiency</span>
+        const curS = SK[skIdx];
+        document.getElementById("skill-box").innerHTML = `
+          <div class="flex justify-between items-center"><span class="font-bold text-base">${curS.k}</span><span class="font-mono text-xs font-bold text-[var(--primary)]">${Math.round(curS.s*100)}%</span></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            ${curS.list.map((item) => `<div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">âœ“ ${item}</div>`).join("")}
           </div>
-          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${cur.tools}</p>
         `;
       }
-      renderRadar();
+      renderSkills();
 
-      window.addEventListener("resize", () => { resizeHeroCanvas(); resizeRespCanvas(); drawOCT(); });
+      // ---------------- SLIDE 10: COLLABORATION AGENDA ----------------
+      const COLLAB = [
+        { k: "Adaptive VR + LLMs", title: "AI-Driven Virtual Humans & Adaptive Clinical VR", body: "Co-developing next-gen Unreal Engine 5.9 virtual patients that adapt facial micro-expressions, voice prosody, and clinical difficulty in real time.", outputs: ["IEEE VR / CHI / npj Digital Medicine paper", "Open benchmark for empathetic virtual agents", "Cross-lab pediatric & clinical user study"] },
+        { k: "Joint Swiss / EU Grants", title: "Joint Grant Proposals (SNF Â· Innosuisse Â· BeLEARN Â· Horizon)", body: "Combining your lab's domain expertise with my proven Swiss grant track record (155k+ CHF BeLEARN & Hasler) and FDA regulatory literacy.", outputs: ["Innosuisse / SNF / Horizon Europe consortium", "Clinically validated prototype + compliance roadmap", "Shared PhD / MSc researcher funding"] },
+        { k: "Biofeedback & Signals", title: "Multimodal VR + Physiological Biofeedback", body: "Integrating eye-tracking, head-pose kinematics, respiratory signals, and deep learning to quantify immersion, anxiety, and clinical performance objectively.", outputs: ["Closed-loop adaptive VR exposure / training", "Signal + VR multimodal dataset", "Clinical pilot with university hospitals"] },
+        { k: "Co-Supervision", title: "Student Co-Supervision & Guest Lectures", body: "Jointly mentoring BSc/MSc thesis students across Unreal Engine VR, Medical AI, and Software Engineering, plus invited seminars on translational VR.", outputs: ["Joint thesis topics in VR Ã— AI", "Shared open-source simulation tools", "Peer review & workshop co-organization"] }
+      ];
+      let colIdx = 0;
+      function renderCollab() {
+        document.getElementById("collab-tabs").innerHTML = COLLAB.map((c, i) => `
+          <button type="button" data-ci="${i}" class="text-xs font-semibold px-3.5 py-2 rounded-full cursor-pointer ${i===colIdx?"bg-[var(--primary)] text-[var(--primary-foreground)]":"border border-[var(--border)] bg-[var(--content)]"}">${c.k}</button>
+        `).join("");
+        document.querySelectorAll("[data-ci]").forEach((b) => b.addEventListener("click", () => { colIdx = parseInt(b.dataset.ci, 10); renderCollab(); }));
+        const c = COLLAB[colIdx];
+        document.getElementById("collab-detail").innerHTML = `
+          <div class="md:col-span-7 space-y-2">
+            <div class="font-mono text-xs text-[var(--primary)] font-bold">COLLABORATION TRACK</div>
+            <h3 class="text-lg font-bold">${c.title}</h3>
+            <p class="text-sm text-[var(--muted-foreground)]">${c.body}</p>
+          </div>
+          <div class="md:col-span-5 space-y-2 text-xs">
+            <div class="font-bold text-sm">Target Outcomes (6â€“12 Months)</div>
+            ${c.outputs.map((o) => `<div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">â–¸ ${o}</div>`).join("")}
+          </div>
+        `;
+      }
+      renderCollab();
+
+      window.addEventListener("resize", () => { resizeHero(); resizeVR3D(); drawOCT(); resizeResp(); });
       window.addEventListener("themechange", () => { drawOCT(); });
-      const bt=document.getElementById("btn-theme");const st=localStorage.getItem("rd-theme")||"dark";document.documentElement.setAttribute("data-theme",st);if(bt){bt.addEventListener("click",()=>{const nx=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",nx);localStorage.setItem("rd-theme",nx);window.dispatchEvent(new Event("themechange"));});} goTo(0);
+      const bt = document.getElementById("btn-theme");
+      const st = localStorage.getItem("rd-theme") || "dark";
+      document.documentElement.setAttribute("data-theme", st);
+      if (bt) {
+        bt.addEventListener("click", () => {
+          const nx = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", nx);
+          localStorage.setItem("rd-theme", nx);
+          window.dispatchEvent(new Event("themechange"));
+        });
+      }
+      const bfs = document.getElementById("btn-fs");
+      function toggleFs() {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+        else document.exitFullscreen().catch(() => {});
+      }
+      if (bfs) bfs.addEventListener("click", toggleFs);
+      document.addEventListener("keydown", (e) => {
+        if (e.target.tagName !== "INPUT" && e.target.tagName !== "TEXTAREA" && e.key.toLowerCase() === "f") toggleFs();
+      });
+      let touchX = 0;
+      document.addEventListener("touchstart", (e) => { touchX = e.changedTouches[0].screenX; }, { passive: true });
+      document.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].screenX - touchX;
+        if (Math.abs(dx) > 65 && !e.target.closest("canvas") && !e.target.closest("input")) {
+          if (dx < 0) go(cur + 1); else go(cur - 1);
+        }
+      }, { passive: true });
+      go(0);
     })();
   </script>
 </body>
