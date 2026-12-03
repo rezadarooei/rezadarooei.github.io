@@ -1,0 +1,1235 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reza Darooei â€” Interactive Career &amp; Research Slides</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" href="img/favicons.ico" />
+  <style>
+    :root {
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-2: #10b981;
+      --chart-3: #f59e0b;
+      --chart-4: #7c3aed;
+    }
+    [data-theme="dark"] {
+      --background: #090e1a;
+      --content: #111827;
+      --card: #162033;
+      --border: #1e293b;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --chart-2: #34d399;
+      --chart-3: #fbbf24;
+      --chart-4: #a78bfa;
+    }
+    .slide-panel { display: none; animation: slideFade 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .slide-panel.active { display: block; }
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen flex flex-col selection:bg-[var(--primary)] selection:text-[var(--primary-foreground)]">
+
+  <!-- Top Presentation Chrome -->
+  <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-xs">RD</span>
+        <div class="truncate">
+          <div class="font-semibold text-sm leading-tight truncate">Reza Darooei</div>
+          <div id="header-slide-title" class="text-xs text-[var(--muted-foreground)] truncate">Biomedical AI, Medical VR &amp; Clinical Impact</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <a href="index.html" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition hidden sm:inline-flex items-center">Portfolio</a><button id="btn-theme" type="button" title="Toggle Light/Dark Theme" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer">Theme</button><span id="slide-counter" class="font-mono text-xs px-2.5 py-1 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)] tabular-nums">1 / 8</span>
+        <button id="btn-notes" type="button" title="Toggle Speaker Notes (N)" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <span class="hidden sm:inline">Notes</span>
+        </button>
+        <button id="btn-overview" type="button" title="Slide Overview Grid (G)" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span class="hidden sm:inline">Grid</span>
+        </button>
+      </div>
+    </div>
+    <!-- Progress Track -->
+    <div class="h-1 w-full bg-[var(--border)]">
+      <div id="deck-progress" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 12.5%;"></div>
+    </div>
+  </header>
+
+  <!-- Main Stage -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 py-5 sm:py-7 flex flex-col justify-center">
+
+    <!-- ==================== SLIDE 1: HERO & INTERACTIVE NEURAL MESH ==================== -->
+    <section class="slide-panel active" data-title="Overview & Impact">
+      <div class="relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-10">
+        <canvas id="hero-canvas" class="absolute inset-0 w-full h-full opacity-55 pointer-events-none"></canvas>
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-[var(--content)] border border-[var(--border)]">
+              <span class="h-2 w-2 rounded-full bg-[var(--success)]"></span>
+              Postdoctoral Researcher Â· University of Bern (SEG), Switzerland
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+              Reza Darooei
+            </h1>
+            <p class="text-base sm:text-lg font-medium text-[var(--primary)]">
+              Bridging Biomedical AI, Immersive VR &amp; Clinical Care
+            </p>
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed max-w-2xl">
+              Computer Scientist &amp; Biomedical Engineer combining doctoral research in medical image &amp; respiratory-signal analysis with Unreal/Unity VR simulation, digital-health entrepreneurship, and FDA regulatory compliance for AI medical devices.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <button type="button" data-jump="2" class="text-xs font-semibold px-3.5 py-2 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+                Explore PediaTrust VR â†’
+              </button>
+              <button type="button" data-jump="3" class="text-xs font-semibold px-3.5 py-2 rounded-full border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer">
+                Try OCT Segmentation Lab
+              </button>
+              <button type="button" data-jump="4" class="text-xs font-semibold px-3.5 py-2 rounded-full border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer">
+                Respiratory Signal Sim
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--content)]/90 backdrop-blur p-4">
+              <div class="font-mono text-2xl sm:text-3xl font-bold text-[var(--primary)]">155k+</div>
+              <div class="text-xs font-semibold mt-1">CHF Competitive Grants</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">BeLEARN Â· Hasler Â· ESKAS</div>
+            </div>
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--content)]/90 backdrop-blur p-4">
+              <div class="font-mono text-2xl sm:text-3xl font-bold text-[var(--chart-2)]">10+</div>
+              <div class="text-xs font-semibold mt-1">Peer-Reviewed Papers</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Lancet Resp Â· Diagnostics Â· PLOS</div>
+            </div>
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--content)]/90 backdrop-blur p-4">
+              <div class="font-mono text-2xl sm:text-3xl font-bold text-[var(--chart-3)]">9</div>
+              <div class="text-xs font-semibold mt-1">Journals Peer Reviewed</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">npj Digital Med Â· Sci Reports</div>
+            </div>
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--content)]/90 backdrop-blur p-4">
+              <div class="font-mono text-2xl sm:text-3xl font-bold text-[var(--chart-4)]">10+ Yrs</div>
+              <div class="text-xs font-semibold mt-1">AI, VR &amp; MedTech</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Research Â· Startup Â· FDA</div>
+            </div>
+          </div>
+        </div>
+        <div class="relative z-10 mt-6 pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+          <span>Move your cursor over the neural mesh or use <kbd class="px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] font-mono">â†</kbd> <kbd class="px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] font-mono">â†’</kbd> keys to navigate.</span>
+          <span class="font-mono">Bern, Switzerland Â· 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: INTERACTIVE CAREER TIMELINE ==================== -->
+    <section class="slide-panel" data-title="Career & Academic Journey">
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Slide 02 Â· Interactive Timeline</span>
+            <h2 class="text-2xl sm:text-3xl font-bold mt-1">From Electrical Engineering to Biomedical AI &amp; Medical VR</h2>
+          </div>
+          <div class="flex gap-1.5">
+            <button type="button" data-tl-filter="all" class="tl-filter text-xs px-3 py-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">All (8)</button>
+            <button type="button" data-tl-filter="work" class="tl-filter text-xs px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--content)] font-semibold cursor-pointer">Roles (5)</button>
+            <button type="button" data-tl-filter="edu" class="tl-filter text-xs px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--content)] font-semibold cursor-pointer">Degrees (3)</button>
+          </div>
+        </div>
+
+        <!-- Horizontal Milestone Selector -->
+        <div id="timeline-strip" class="flex gap-2 overflow-x-auto pb-2 no-scrollbar"></div>
+
+        <!-- Active Milestone Spotlight -->
+        <div id="timeline-detail" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-5 items-start"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: PEDIATRUST INTERACTIVE SIMULATOR ==================== -->
+    <section class="slide-panel" data-title="PediaTrust â€” VR Medical Education">
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Slide 03 Â· University of Bern (SEG) &amp; BeLEARN</span>
+            <h2 class="text-2xl sm:text-3xl font-bold mt-1">PediaTrust: AI-Powered VR for Pediatric Soft-Skills</h2>
+            <p class="text-sm text-[var(--muted-foreground)] mt-1 max-w-2xl">
+              Blended-learning VR system training young physicians to build trust with distressed children in critical care settings. Try the mini clinical communication simulator below:
+            </p>
+          </div>
+          <span class="font-mono text-xs font-bold px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--primary)]">
+            BeLEARN 105k CHF + Hasler 50k CHF
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Interactive Controls -->
+          <div class="lg:col-span-7 space-y-4 rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 sm:p-5">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)] mb-2">1. Choose Pediatric Scenario</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" id="pt-scenarios">
+                <button type="button" data-sc="er" class="pt-sc-btn text-left p-3 rounded-lg border-2 border-[var(--primary)] bg-[var(--card)] cursor-pointer">
+                  <div class="text-xs font-bold">ER Intake</div>
+                  <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Frightened 6-yr-old</div>
+                </button>
+                <button type="button" data-sc="mri" class="pt-sc-btn text-left p-3 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer">
+                  <div class="text-xs font-bold">Pre-Procedure</div>
+                  <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Fear of loud exam</div>
+                </button>
+                <button type="button" data-sc="parent" class="pt-sc-btn text-left p-3 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer">
+                  <div class="text-xs font-bold">Anxious Family</div>
+                  <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Overwhelmed parent</div>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)] mb-2">2. Test Clinician Approach</div>
+              <div class="flex flex-wrap gap-2" id="pt-approaches">
+                <button type="button" data-ap="empathy" class="pt-ap-btn text-xs font-semibold px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+                  Eye-Level &amp; Calm Pacing
+                </button>
+                <button type="button" data-ap="playful" class="pt-ap-btn text-xs font-semibold px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer">
+                  Playful Explanation
+                </button>
+                <button type="button" data-ap="rushed" class="pt-ap-btn text-xs font-semibold px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer">
+                  Rushed Clinical Jargon
+                </button>
+              </div>
+            </div>
+
+            <div id="pt-dialogue" class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-4 text-sm space-y-2"></div>
+          </div>
+
+          <!-- Live Trust & Emotional Response Panel -->
+          <div class="lg:col-span-5 rounded-xl border border-[var(--border)] bg-[var(--content)] p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Virtual Patient Telemetry</span>
+                <span id="pt-mood-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)]">Calm &amp; Receptive</span>
+              </div>
+
+              <div class="space-y-3">
+                <div>
+                  <div class="flex justify-between text-xs mb-1">
+                    <span>Child Trust Level</span>
+                    <span id="pt-trust-val" class="font-mono font-bold">88%</span>
+                  </div>
+                  <div class="h-2.5 rounded-full bg-[var(--border)] overflow-hidden">
+                    <div id="pt-trust-bar" class="h-full rounded-full bg-[var(--success)] transition-all duration-500" style="width: 88%;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1">
+                    <span>Anxiety / Distress</span>
+                    <span id="pt-stress-val" class="font-mono font-bold">22%</span>
+                  </div>
+                  <div class="h-2.5 rounded-full bg-[var(--border)] overflow-hidden">
+                    <div id="pt-stress-bar" class="h-full rounded-full bg-[var(--warning)] transition-all duration-500" style="width: 22%;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1">
+                    <span>Clinical Cooperation</span>
+                    <span id="pt-coop-val" class="font-mono font-bold">91%</span>
+                  </div>
+                  <div class="h-2.5 rounded-full bg-[var(--border)] overflow-hidden">
+                    <div id="pt-coop-bar" class="h-full rounded-full bg-[var(--primary)] transition-all duration-500" style="width: 91%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)] space-y-1">
+              <div><strong>Tech Stack:</strong> Unreal Engine 5.8/5.9 Â· Expressive Digital Humans Â· AI Dialogue Â· Controlled Branching</div>
+              <div><strong>Also at UniBE:</strong> ML pipeline predicting software merge-conflict resolution &amp; BSc/MSc thesis supervision.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: OCT SEGMENTATION & X-LET LAB ==================== -->
+    <section class="slide-panel" data-title="OCT Deep Learning & X-Let Lab">
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Slide 04 Â· PhD Research Â· Medical Image Analysis</span>
+            <h2 class="text-2xl sm:text-3xl font-bold mt-1">OCT Retinal Cyst Segmentation with X-Let Transforms</h2>
+            <p class="text-sm text-[var(--muted-foreground)] mt-1">
+              Hybridizing directional multiresolution transforms (Dual-Tree Complex Wavelet / X-Let) with Transformer U-Nets overcomes speckle noise in scarce clinical datasets.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Interactive OCT Canvas -->
+          <div class="lg:col-span-7 rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex gap-1.5">
+                <button type="button" data-oct="raw" class="oct-btn px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-semibold cursor-pointer">Raw OCT</button>
+                <button type="button" data-oct="xlet" class="oct-btn px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-semibold cursor-pointer">X-Let Subbands</button>
+                <button type="button" data-oct="seg" class="oct-btn px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">Transformer U-Net Mask</button>
+              </div>
+              <label class="flex items-center gap-2 text-[var(--muted-foreground)]">
+                Split
+                <input id="oct-split" type="range" min="0" max="100" value="62" class="w-24 accent-[var(--primary)] cursor-pointer" />
+              </label>
+            </div>
+            <canvas id="oct-canvas" class="w-full h-56 sm:h-64 rounded-lg border border-[var(--border)] block"></canvas>
+            <div class="flex justify-between text-xs text-[var(--muted-foreground)] font-mono">
+              <span>â† Raw Speckle B-Scan</span>
+              <span id="oct-caption">X-Let + Loss-Modified Transformer U-Net Overlay â†’</span>
+            </div>
+          </div>
+
+          <!-- Research Highlights & Architecture Comparison -->
+          <div class="lg:col-span-5 space-y-3">
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-3">
+              <div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Why Hybrid Signal + Deep Learning Wins</div>
+              <div class="space-y-2.5 text-xs">
+                <div>
+                  <div class="flex justify-between mb-1"><span>Standard U-Net (Raw Pixels)</span><span class="font-mono">Baseline</span></div>
+                  <div class="h-2 rounded-full bg-[var(--border)]"><div class="h-full rounded-full bg-[var(--muted-foreground)]" style="width: 74%;"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1"><span>DTCWT + Deep Learning (Photonics 2022)</span><span class="font-mono text-[var(--chart-2)]">+Noise Robust</span></div>
+                  <div class="h-2 rounded-full bg-[var(--border)]"><div class="h-full rounded-full bg-[var(--chart-2)]" style="width: 86%;"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1"><span>X-Let + Loss-Modified Transformer U-Net</span><span class="font-mono text-[var(--primary)]">Optimal</span></div>
+                  <div class="h-2 rounded-full bg-[var(--border)]"><div class="h-full rounded-full bg-[var(--primary)]" style="width: 94%;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-2 text-xs">
+              <div class="font-semibold text-sm">Key OCT Publications</div>
+              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                <strong>Diagnostics (2023):</strong> Optimal Deep Learning Architecture for Automated Cyst Segmentation Using X-Let Transforms.
+              </div>
+              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                <strong>JMSS (2023):</strong> Loss-Modified Transformer-Based U-Net for Accurate Fluid Segmentation in Retinal OCT.
+              </div>
+              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                <strong>Photonics (2022):</strong> Dual-Tree Complex Wavelet Input Transform for OCT Cyst Segmentation.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: RESPIRATORY SIGNALS & CLINICAL ML ==================== -->
+    <section class="slide-panel" data-title="Respiratory Signals & Clinical ML">
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-8 space-y-5">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Slide 05 Â· Biomedical Signal Processing</span>
+          <h2 class="text-2xl sm:text-3xl font-bold mt-1">Respiratory Dynamics, Asthma &amp; Ventilator Lung Injury</h2>
+          <p class="text-sm text-[var(--muted-foreground)] mt-1">
+            Interactive waveform explorer illustrating nonlinear breathing-pattern classification and airflow shear stress analysis published in <em>The Lancet Respiratory Medicine</em>, <em>PLOS ONE</em>, and <em>Tanaffos (2026)</em>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-8 rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-3">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-resp="healthy" class="resp-btn text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Healthy Rhythm</button>
+              <button type="button" data-resp="asthma" class="resp-btn text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer">Asthmatic (Nonlinear Dynamics)</button>
+              <button type="button" data-resp="vili" class="resp-btn text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer">High Airflow Shear Stress (VILI)</button>
+            </div>
+            <canvas id="resp-canvas" class="w-full h-52 sm:h-60 rounded-lg border border-[var(--border)] block"></canvas>
+            <div id="resp-readout" class="grid grid-cols-3 gap-2 text-center text-xs"></div>
+          </div>
+
+          <div class="lg:col-span-4 space-y-3 text-xs">
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-2">
+              <div class="font-bold text-sm">Published Clinical Impact</div>
+              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                <span class="font-mono text-[var(--primary)] font-bold">2026 Â· Tanaffos</span><br />
+                Airflow Shear Stress contributing to Ventilator-Induced Lung Injury (VILI).
+              </div>
+              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                <span class="font-mono text-[var(--primary)] font-bold">2016 Â· The Lancet Resp. Med.</span><br />
+                Role of shear stress in ventilator-induced lung injury.
+              </div>
+              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                <span class="font-mono text-[var(--primary)] font-bold">2016 Â· PLOS ONE &amp; ICBME</span><br />
+                Asthma diagnosis via nonlinear breathing patterns &amp; sparse representation classifiers.
+              </div>
+              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                <span class="font-mono text-[var(--primary)] font-bold">Dermatology &amp; Pleural Fluid</span><br />
+                Decision trees (IJDVL 2020) &amp; mathematical biomarker discrimination (Tanaffos 2017).
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: SERIOUS GAMES, STARTUPS & FDA REGULATORY ==================== -->
+    <section class="slide-panel" data-title="VR Serious Games, Startups & FDA">
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Slide 06 Â· Translation from Lab to Clinic</span>
+            <h2 class="text-2xl sm:text-3xl font-bold mt-1">Serious Games, Digital Health Ventures &amp; FDA Compliance</h2>
+          </div>
+          <span class="text-xs px-3 py-1.5 rounded-full bg-[var(--content)] border border-[var(--border)] font-medium">Cofounder &amp; CEO Â· Regulatory Specialist</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <button type="button" data-venture="echosim" class="venture-card text-left rounded-xl border-2 border-[var(--primary)] bg-[var(--content)] p-4 cursor-pointer transition">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs font-mono font-bold text-[var(--primary)]">2023â€“2024</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">Startup CEO</span>
+            </div>
+            <div class="font-bold text-sm">Ortho Game &amp; Echosim</div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1">Pediatric MRI familiarization VR &amp; frozen-shoulder rehab serious games.</p>
+          </button>
+
+          <button type="button" data-venture="fda" class="venture-card text-left rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 cursor-pointer transition">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs font-mono font-bold text-[var(--chart-2)]">2024</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">Regulatory</span>
+            </div>
+            <div class="font-bold text-sm">FDA AI Device Compliance</div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1">Ministry of Health regulatory oversight for medical devices, diagnostics &amp; AI.</p>
+          </button>
+
+          <button type="button" data-venture="unreal" class="venture-card text-left rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 cursor-pointer transition">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs font-mono font-bold text-[var(--chart-3)]">2017â€“2026</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">Immersive R&amp;D</span>
+            </div>
+            <div class="font-bold text-sm">Unreal 5.9, BarBam &amp; Consulting</div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1">Next-gen animation generation, acrophobia VR therapy, and GLG/6Success advisory.</p>
+          </button>
+        </div>
+
+        <!-- Venture Detail Drawer -->
+        <div id="venture-detail" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-center"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: GRANTS, HONORS & 9-JOURNAL PEER REVIEW ==================== -->
+    <section class="slide-panel" data-title="Grants, Honors & Peer Review">
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-8 space-y-5">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Slide 07 Â· Academic Recognition</span>
+          <h2 class="text-2xl sm:text-3xl font-bold mt-1">Competitive Grants, Honors &amp; Peer Review Service</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Funding Breakdown SVG + Honors -->
+          <div class="lg:col-span-6 rounded-xl border border-[var(--border)] bg-[var(--content)] p-5 space-y-4">
+            <div class="font-bold text-sm">Competitive Swiss Funding (155,000+ CHF + ESKAS)</div>
+            <div class="space-y-3 text-xs">
+              <div>
+                <div class="flex justify-between font-semibold mb-1">
+                  <span>BeLEARN Grant (PediaTrust VR)</span>
+                  <span class="font-mono text-[var(--primary)]">105,000 CHF</span>
+                </div>
+                <div class="h-3 rounded-full bg-[var(--border)] overflow-hidden">
+                  <div class="h-full rounded-full bg-[var(--primary)]" style="width: 68%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between font-semibold mb-1">
+                  <span>Hasler Foundation Grant</span>
+                  <span class="font-mono text-[var(--chart-2)]">50,000 CHF</span>
+                </div>
+                <div class="h-3 rounded-full bg-[var(--border)] overflow-hidden">
+                  <div class="h-full rounded-full bg-[var(--chart-2)]" style="width: 32%;"></div>
+                </div>
+              </div>
+              <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] flex justify-between items-center">
+                <span class="font-semibold">Swiss Government Excellence Scholarship (ESKAS)</span>
+                <span class="font-mono text-[var(--chart-3)] font-bold">2024â€“2025</span>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-[var(--border)] space-y-2 text-xs">
+              <div class="font-bold text-sm">Competition Honors</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                  <div class="font-bold">Kando Competition</div>
+                  <div class="text-[var(--muted-foreground)]">1st Place Â· Best Idea</div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                  <div class="font-bold">3-Minute Thesis</div>
+                  <div class="text-[var(--muted-foreground)]">Best Idea Â· IUMS</div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                  <div class="font-bold">English Challenge</div>
+                  <div class="text-[var(--muted-foreground)]">National Top Honor</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 9 Reviewed Journals Interactive Filter -->
+          <div class="lg:col-span-6 rounded-xl border border-[var(--border)] bg-[var(--content)] p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-bold text-sm">Peer Reviewer â€” 9 International Journals</div>
+              <div class="flex gap-1 text-xs">
+                <button type="button" data-jcat="all" class="jcat-btn px-2.5 py-1 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">All (9)</button>
+                <button type="button" data-jcat="nature" class="jcat-btn px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)] cursor-pointer">Nature/Springer</button>
+                <button type="button" data-jcat="ai" class="jcat-btn px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)] cursor-pointer">AI &amp; Imaging</button>
+              </div>
+            </div>
+            <div id="journals-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: SKILLS RADAR & COLLABORATION ==================== -->
+    <section class="slide-panel" data-title="Capabilities & Contact">
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-8 space-y-5">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-[var(--primary)]">Slide 08 Â· Multidisciplinary Profile</span>
+          <h2 class="text-2xl sm:text-3xl font-bold mt-1">Interactive Capability Map &amp; Collaboration</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <!-- Interactive SVG Skill Radar -->
+          <div class="lg:col-span-6 rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 flex flex-col items-center">
+            <svg id="radar-svg" viewBox="0 0 360 300" class="w-full max-w-sm"></svg>
+            <div class="text-xs text-[var(--muted-foreground)] mt-1">Click any domain button on the right to inspect tools &amp; stack</div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-4">
+            <div class="flex flex-wrap gap-1.5" id="cap-tabs"></div>
+            <div id="cap-detail" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 text-sm space-y-2"></div>
+
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-2 text-xs">
+              <div class="font-bold text-sm">Let's Connect &amp; Collaborate</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                  <div class="text-[var(--muted-foreground)]">Email</div>
+                  <div class="font-mono font-semibold">reza.darooei@unibe.ch</div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                  <div class="text-[var(--muted-foreground)]">Phone (Switzerland)</div>
+                  <div class="font-mono font-semibold">+41 78 200 1102</div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                  <div class="text-[var(--muted-foreground)]">Portfolio &amp; AI Chat</div>
+                  <div class="font-mono font-semibold">rezadarooei.github.io</div>
+                </div>
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                  <div class="text-[var(--muted-foreground)]">Languages</div>
+                  <div class="font-semibold">Persian Â· Turkish Â· English Â· German (A1)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Optional Speaker Notes Drawer -->
+    <div id="speaker-notes" class="hidden mt-4 rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 text-xs text-[var(--muted-foreground)]">
+      <div class="font-semibold text-[var(--foreground)] mb-1">Presenter Talking Points</div>
+      <p id="speaker-notes-text"></p>
+    </div>
+  </main>
+
+  <!-- Bottom Navigation Controls -->
+  <footer class="sticky bottom-0 z-20 border-t border-[var(--border)] bg-[var(--card)]/90 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <button id="btn-prev" type="button" class="text-xs font-semibold px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] disabled:opacity-40 transition cursor-pointer">
+        â† Previous
+      </button>
+      <div id="slide-dots" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+      <button id="btn-next" type="button" class="text-xs font-semibold px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-40 transition cursor-pointer">
+        Next â†’
+      </button>
+    </div>
+  </footer>
+
+  <!-- Slide Overview Grid Modal -->
+  <div id="overview-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm p-4 sm:p-8 overflow-y-auto">
+    <div class="max-w-4xl mx-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base">All Slides â€” Quick Jump</h3>
+        <button id="close-overview" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">Close (Esc)</button>
+      </div>
+      <div id="overview-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll(".slide-panel"));
+      let idx = 0;
+
+      const NOTES = [
+        "Introduce your cross-disciplinary identity: combining Biomedical AI, Medical VR (University of Bern), startup execution, and FDA regulatory literacy.",
+        "Walk through the trajectory from Electrical Engineering (MRI Compressed Sensing) through Asthma Signal Processing and OCT Deep Learning to your current Postdoc at Bern.",
+        "Demonstrate PediaTrust interactively! Show how empathetic eye-level communication vs. rushed jargon transforms virtual pediatric patient trust and cooperation.",
+        "Drag the OCT split slider live to show how X-Let / Dual-Tree Complex Wavelet subbands clean speckle noise before Transformer U-Net segmentation.",
+        "Switch between Healthy, Asthmatic, and High Shear Stress waveforms to explain your Lancet Respiratory Medicine, PLOS ONE, and 2026 Tanaffos work.",
+        "Click through Ortho Game/Echosim, FDA Regulatory Affairs, and Unreal 5.9 to show rare end-to-end capability from prototype to regulatory clearance.",
+        "Highlight 155,000+ CHF in Swiss grants (BeLEARN + Hasler) + ESKAS fellowship, plus active peer review across 9 journals including npj Digital Medicine.",
+        "Explore the 6-axis capability radar and invite audience questions, collaborations, or live follow-up via your Gemini AI assistant on rezadarooei.github.io."
+      ];
+
+      const counterEl = document.getElementById("slide-counter");
+      const progressEl = document.getElementById("deck-progress");
+      const headerTitle = document.getElementById("header-slide-title");
+      const dotsEl = document.getElementById("slide-dots");
+      const btnPrev = document.getElementById("btn-prev");
+      const btnNext = document.getElementById("btn-next");
+      const notesPanel = document.getElementById("speaker-notes");
+      const notesText = document.getElementById("speaker-notes-text");
+      const overviewModal = document.getElementById("overview-modal");
+      const overviewGrid = document.getElementById("overview-grid");
+
+      function getToken(name, fallback) {
+        const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        return val || fallback;
+      }
+
+      function renderDots() {
+        dotsEl.innerHTML = slides.map((s, i) => `
+          <button type="button" data-dot="${i}" title="${s.dataset.title}" class="h-2.5 rounded-full transition-all cursor-pointer ${i === idx ? "w-7 bg-[var(--primary)]" : "w-2.5 bg-[var(--border)] hover:bg-[var(--muted-foreground)]"}"></button>
+        `).join("");
+        dotsEl.querySelectorAll("[data-dot]").forEach((b) => {
+          b.addEventListener("click", () => goTo(parseInt(b.dataset.dot, 10)));
+        });
+      }
+
+      function renderOverview() {
+        overviewGrid.innerHTML = slides.map((s, i) => `
+          <button type="button" data-ov="${i}" class="text-left p-3.5 rounded-xl border ${i === idx ? "border-2 border-[var(--primary)]" : "border-[var(--border)]"} bg-[var(--content)] hover:border-[var(--primary)] transition cursor-pointer">
+            <div class="font-mono text-xs text-[var(--primary)] font-bold">SLIDE 0${i + 1}</div>
+            <div class="font-semibold text-sm mt-1">${s.dataset.title}</div>
+          </button>
+        `).join("");
+        overviewGrid.querySelectorAll("[data-ov]").forEach((b) => {
+          b.addEventListener("click", () => {
+            goTo(parseInt(b.dataset.ov, 10));
+            overviewModal.classList.add("hidden");
+          });
+        });
+      }
+
+      function goTo(newIdx) {
+        idx = Math.max(0, Math.min(slides.length - 1, newIdx));
+        slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+        counterEl.textContent = `${idx + 1} / ${slides.length}`;
+        progressEl.style.width = `${((idx + 1) / slides.length) * 100}%`;
+        headerTitle.textContent = slides[idx].dataset.title;
+        notesText.textContent = NOTES[idx];
+        btnPrev.disabled = idx === 0;
+        btnNext.disabled = idx === slides.length - 1;
+        renderDots();
+        if (idx === 0) resizeHeroCanvas();
+        if (idx === 3) drawOCT();
+        if (idx === 4) resizeRespCanvas();
+      }
+
+      btnPrev.addEventListener("click", () => goTo(idx - 1));
+      btnNext.addEventListener("click", () => goTo(idx + 1));
+      document.querySelectorAll("[data-jump]").forEach((b) => {
+        b.addEventListener("click", () => goTo(parseInt(b.dataset.jump, 10)));
+      });
+      document.getElementById("btn-notes").addEventListener("click", () => notesPanel.classList.toggle("hidden"));
+      document.getElementById("btn-overview").addEventListener("click", () => {
+        renderOverview();
+        overviewModal.classList.toggle("hidden");
+      });
+      document.getElementById("close-overview").addEventListener("click", () => overviewModal.classList.add("hidden"));
+      overviewModal.addEventListener("click", (e) => { if (e.target === overviewModal) overviewModal.classList.add("hidden"); });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+        if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); goTo(idx + 1); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); goTo(idx - 1); }
+        else if (e.key.toLowerCase() === "g") { renderOverview(); overviewModal.classList.toggle("hidden"); }
+        else if (e.key.toLowerCase() === "n") { notesPanel.classList.toggle("hidden"); }
+        else if (e.key === "Escape") { overviewModal.classList.add("hidden"); }
+        else if (/^[1-8]$/.test(e.key)) { goTo(parseInt(e.key, 10) - 1); }
+      });
+
+      // ---------------- SLIDE 1: HERO NEURAL MESH ----------------
+      const heroCanvas = document.getElementById("hero-canvas");
+      const hCtx = heroCanvas.getContext("2d");
+      let hNodes = [];
+      const hMouse = { x: -999, y: -999 };
+
+      function resizeHeroCanvas() {
+        const w = heroCanvas.width = heroCanvas.offsetWidth || 800;
+        const h = heroCanvas.height = heroCanvas.offsetHeight || 400;
+        hNodes = Array.from({ length: 34 }, () => ({
+          x: Math.random() * w, y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5,
+          r: Math.random() * 2 + 1.5
+        }));
+      }
+      heroCanvas.parentElement.addEventListener("mousemove", (e) => {
+        const rect = heroCanvas.getBoundingClientRect();
+        hMouse.x = e.clientX - rect.left; hMouse.y = e.clientY - rect.top;
+      });
+      function drawHeroMesh() {
+        const w = heroCanvas.width, h = heroCanvas.height;
+        const primary = getToken("--primary", "#2563eb");
+        const accent = getToken("--chart-3", "#f59e0b");
+        hCtx.clearRect(0, 0, w, h);
+        for (let i = 0; i < hNodes.length; i++) {
+          const n = hNodes[i];
+          n.x += n.vx; n.y += n.vy;
+          if (n.x < 0 || n.x > w) n.vx *= -1;
+          if (n.y < 0 || n.y > h) n.vy *= -1;
+          const md = Math.hypot(hMouse.x - n.x, hMouse.y - n.y);
+          if (md < 140 && md > 0) { n.x += ((hMouse.x - n.x) / md) * 0.4; n.y += ((hMouse.y - n.y) / md) * 0.4; }
+          for (let j = i + 1; j < hNodes.length; j++) {
+            const m = hNodes[j];
+            const d = Math.hypot(n.x - m.x, n.y - m.y);
+            if (d < 130) {
+              hCtx.globalAlpha = (1 - d / 130) * 0.35;
+              hCtx.strokeStyle = i % 3 === 0 ? accent : primary;
+              hCtx.beginPath(); hCtx.moveTo(n.x, n.y); hCtx.lineTo(m.x, m.y); hCtx.stroke();
+            }
+          }
+          hCtx.globalAlpha = 0.7;
+          hCtx.fillStyle = i % 3 === 0 ? accent : primary;
+          hCtx.beginPath(); hCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2); hCtx.fill();
+        }
+        hCtx.globalAlpha = 1;
+        requestAnimationFrame(drawHeroMesh);
+      }
+      resizeHeroCanvas();
+      drawHeroMesh();
+
+      // ---------------- SLIDE 2: TIMELINE ----------------
+      const MILESTONES = [
+        { type: "work", date: "Sep 2024 â€“ Present", role: "Postdoctoral Researcher", org: "University of Bern (SEG)", location: "Bern, Switzerland", points: ["Developing PediaTrust VR blended-learning platform for pediatric physician communication.", "Funded by BeLEARN (105,000 CHF), Hasler Foundation (50,000 CHF), and ESKAS.", "Building ML pipelines for software merge-conflict resolution & supervising BSc/MSc theses."], tags: ["PediaTrust VR", "BeLEARN", "ML Pipelines", "Supervision"] },
+        { type: "work", date: "May â€“ Sep 2024", role: "Regulatory Affairs Specialist", org: "Ministry of Health / FDA", location: "Biomedical Devices & AI", points: ["Oversaw regulatory approval dossiers for medical devices, diagnostic instruments, and AI systems.", "Ensured alignment with national and international clinical compliance standards."], tags: ["FDA Compliance", "AI Governance", "Medical Devices"] },
+        { type: "work", date: "May 2023 â€“ Sep 2024", role: "Cofounder & CEO", org: "Ortho Game & Echosim", location: "Digital Health Ventures", points: ["Built serious VR games for pediatric MRI familiarization and frozen-shoulder rehabilitation.", "Led full-stack prototyping, clinical UX research, and early-stage commercialization."], tags: ["Startup Founder", "Pediatric MRI VR", "Serious Games"] },
+        { type: "work", date: "Oct 2019 â€“ Present", role: "Technology & AI Consultant", org: "6Success (Epic Lab) & GLG", location: "Advisory Â· Part-time", points: ["Advised early-stage startups and non-technical founders on AI, VR, and digital-health strategy.", "Delivered rapid technical prototypes, market research, and business-model design."], tags: ["AI Strategy", "VR Prototyping", "GLG Expert"] },
+        { type: "edu", date: "2016 â€“ 2023", role: "PhD Â· CS & Biomedical Engineering", org: "Medical University of Isfahan", location: "Doctoral Thesis", points: ["Thesis: OCT cyst segmentation using deep learning and sparse basis.", "Published X-Let & Transformer U-Net research in Diagnostics, Photonics, and JMSS."], tags: ["PhD", "OCT Imaging", "Deep Learning", "X-Let"] },
+        { type: "work", date: "Feb 2017 â€“ Apr 2019", role: "Healthcare VR Game Developer", org: "Isfahan Univ. of Medical Sciences", location: "Serious Games Lab", points: ["Built BarBam VR exposure therapy game for acrophobia (published at ISGS 2019).", "Created frozen-shoulder rehab simulations and Unity + MATLAB 3D imaging bridges."], tags: ["Unreal Engine", "Unity", "BarBam VR"] },
+        { type: "edu", date: "2013 â€“ 2015", role: "MSc Â· CS & Biomedical Engineering", org: "Tarbiat Modares University", location: "Master's Thesis", points: ["Thesis: Asthma diagnosis based on sparse basis and breathing patterns.", "Published in PLOS ONE, The Lancet Respiratory Medicine, and ICBME."], tags: ["MSc", "Respiratory AI", "Sparse Coding"] },
+        { type: "edu", date: "2009 â€“ 2013", role: "B.Tech Â· Electrical Engineering", org: "Zanjan University", location: "Undergraduate Project", points: ["Final Project: Applying Compressed Sensing in MRI images.", "Built strong mathematical foundation in signal processing and biomedical systems."], tags: ["Electrical Eng", "MRI", "Compressed Sensing"] }
+      ];
+      let tlFilter = "all";
+      let tlActive = 0;
+
+      function renderTimeline() {
+        const list = MILESTONES.filter((m) => tlFilter === "all" || m.type === tlFilter);
+        if (tlActive >= list.length) tlActive = 0;
+        const strip = document.getElementById("timeline-strip");
+        strip.innerHTML = list.map((m, i) => `
+          <button type="button" data-tli="${i}" class="shrink-0 text-left px-3.5 py-2.5 rounded-xl border transition cursor-pointer ${i === tlActive ? "border-2 border-[var(--primary)] bg-[var(--content)]" : "border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]"}">
+            <div class="font-mono text-xs ${m.type === "edu" ? "text-[var(--chart-3)]" : "text-[var(--primary)]"} font-bold">${m.date}</div>
+            <div class="text-xs font-semibold mt-0.5 whitespace-nowrap">${m.role}</div>
+          </button>
+        `).join("");
+        strip.querySelectorAll("[data-tli]").forEach((b) => {
+          b.addEventListener("click", () => { tlActive = parseInt(b.dataset.tli, 10); renderTimeline(); });
+        });
+
+        const cur = list[tlActive];
+        document.getElementById("timeline-detail").innerHTML = `
+          <div class="md:col-span-5 space-y-2">
+            <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)]">${cur.date}</span>
+            <h3 class="text-xl font-bold">${cur.role}</h3>
+            <div class="text-sm font-semibold text-[var(--primary)]">${cur.org}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${cur.location}</div>
+            <div class="flex flex-wrap gap-1.5 pt-2">
+              ${cur.tags.map((t) => `<span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">${t}</span>`).join("")}
+            </div>
+          </div>
+          <div class="md:col-span-7 space-y-2">
+            <div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Key Contributions</div>
+            <ul class="space-y-2 text-sm">
+              ${cur.points.map((p) => `<li class="flex gap-2"><span class="text-[var(--primary)] font-bold">â€¢</span><span>${p}</span></li>`).join("")}
+            </ul>
+          </div>
+        `;
+      }
+      document.querySelectorAll(".tl-filter").forEach((b) => {
+        b.addEventListener("click", () => {
+          tlFilter = b.dataset.tlFilter;
+          tlActive = 0;
+          document.querySelectorAll(".tl-filter").forEach((x) => {
+            const on = x === b;
+            x.className = on
+              ? "tl-filter text-xs px-3 py-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer"
+              : "tl-filter text-xs px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--content)] font-semibold cursor-pointer";
+          });
+          renderTimeline();
+        });
+      });
+      renderTimeline();
+
+      // ---------------- SLIDE 3: PEDIATRUST SIMULATOR ----------------
+      const PT_DATA = {
+        er: {
+          empathy: { trust: 88, stress: 22, coop: 91, mood: "Calm & Receptive", line: "\"Hi! I'm going to sit right here at your level. Nothing happens until you tell me you're ready.\"", child: "Virtual Child lowers shoulders, makes eye contact, and nods slowly." },
+          playful: { trust: 84, stress: 26, coop: 87, mood: "Curious & Engaged", line: "\"Want to test my magic stethoscope on your teddy bear first before we listen to your superhero heart?\"", child: "Virtual Child smiles faintly and holds up the toy to listen first." },
+          rushed: { trust: 24, stress: 86, coop: 18, mood: "High Distress", line: "\"Hold still please, we need immediate auscultation and vitalsâ€”this won't take long.\"", child: "Virtual Child pulls away crying; parent becomes visibly tense." }
+        },
+        mri: {
+          empathy: { trust: 82, stress: 30, coop: 85, mood: "Reassured", line: "\"The camera makes loud tapping music like a spaceship. We can listen to a preview together first.\"", child: "Virtual Child breathes steadily and asks how long the 'spaceship ride' lasts." },
+          playful: { trust: 93, stress: 16, coop: 95, mood: "Excited Astronaut", line: "\"You're the captain of the freeze-statue mission! Every minute you stay super still earns a space badge.\"", child: "Virtual Child grins and practices holding completely still." },
+          rushed: { trust: 20, stress: 91, coop: 15, mood: "Claustrophobic Panic", line: "\"Just lie flat inside the bore and do not move or we have to repeat the whole sequence.\"", child: "Virtual Child refuses to lie down; high risk of motion artifacts." }
+        },
+        parent: {
+          empathy: { trust: 90, stress: 24, coop: 92, mood: "Strong Alliance", line: "\"I see how worried you are. Let's walk through each step togetherâ€”you can stay right beside them.\"", child: "Parent relaxes immediately, helping calm the child naturally." },
+          playful: { trust: 78, stress: 34, coop: 80, mood: "Warm & Cooperative", line: "\"You're our co-pilot today! Your job is holding hands while we do a quick 2-minute check.\"", child: "Parent appreciates having an active role; child mirrors parent's calm." },
+          rushed: { trust: 28, stress: 82, coop: 25, mood: "Defensive & Anxious", line: "\"Please step back and let us run the standard protocolâ€”we'll explain afterward.\"", child: "Parent's anxiety escalates, directly amplifying the child's distress." }
+        }
+      };
+      let ptSc = "er", ptAp = "empathy";
+      function renderPT() {
+        const d = PT_DATA[ptSc][ptAp];
+        document.getElementById("pt-trust-val").textContent = d.trust + "%";
+        document.getElementById("pt-trust-bar").style.width = d.trust + "%";
+        document.getElementById("pt-stress-val").textContent = d.stress + "%";
+        document.getElementById("pt-stress-bar").style.width = d.stress + "%";
+        document.getElementById("pt-coop-val").textContent = d.coop + "%";
+        document.getElementById("pt-coop-bar").style.width = d.coop + "%";
+        document.getElementById("pt-mood-badge").textContent = d.mood;
+        document.getElementById("pt-dialogue").innerHTML = `
+          <div><span class="font-bold text-[var(--primary)]">Clinician:</span> ${d.line}</div>
+          <div class="text-xs text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">VR Patient Reaction:</strong> ${d.child}</div>
+        `;
+      }
+      document.querySelectorAll(".pt-sc-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          ptSc = b.dataset.sc;
+          document.querySelectorAll(".pt-sc-btn").forEach((x) => {
+            x.className = x === b
+              ? "pt-sc-btn text-left p-3 rounded-lg border-2 border-[var(--primary)] bg-[var(--card)] cursor-pointer"
+              : "pt-sc-btn text-left p-3 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer";
+          });
+          renderPT();
+        });
+      });
+      document.querySelectorAll(".pt-ap-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          ptAp = b.dataset.ap;
+          document.querySelectorAll(".pt-ap-btn").forEach((x) => {
+            x.className = x === b
+              ? "pt-ap-btn text-xs font-semibold px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer"
+              : "pt-ap-btn text-xs font-semibold px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer";
+          });
+          renderPT();
+        });
+      });
+      renderPT();
+
+      // ---------------- SLIDE 4: OCT SEGMENTATION CANVAS ----------------
+      const octCanvas = document.getElementById("oct-canvas");
+      const octCtx = octCanvas.getContext("2d");
+      const octSlider = document.getElementById("oct-split");
+      let octMode = "seg";
+
+      function drawOCT() {
+        const w = octCanvas.width = octCanvas.offsetWidth || 560;
+        const h = octCanvas.height = octCanvas.offsetHeight || 240;
+        const splitX = (parseInt(octSlider.value, 10) / 100) * w;
+        const bg = getToken("--background", "#0f172a");
+        const primary = getToken("--primary", "#3b82f6");
+        const gold = getToken("--chart-3", "#f59e0b");
+        const teal = getToken("--chart-2", "#10b981");
+
+        octCtx.fillStyle = bg;
+        octCtx.fillRect(0, 0, w, h);
+
+        // Retinal layers helper
+        function drawLayers(xStart, xEnd, noisy, highlight) {
+          octCtx.save();
+          octCtx.beginPath();
+          octCtx.rect(xStart, 0, xEnd - xStart, h);
+          octCtx.clip();
+
+          // Speckle background on raw side
+          if (noisy) {
+            for (let i = 0; i < 650; i++) {
+              const rx = xStart + ((i * 97) % Math.max(1, xEnd - xStart));
+              const ry = (i * 53) % h;
+              octCtx.fillStyle = i % 2 === 0 ? "rgba(148,163,184,0.22)" : "rgba(148,163,184,0.09)";
+              octCtx.fillRect(rx, ry, 2, 2);
+            }
+          }
+
+          // Retinal curved bands
+          const layers = [
+            { y: h * 0.28, amp: 14, thick: 12, alpha: 0.35 },
+            { y: h * 0.44, amp: 18, thick: 20, alpha: 0.22 },
+            { y: h * 0.68, amp: 10, thick: 16, alpha: 0.45 },
+            { y: h * 0.80, amp: 6, thick: 10, alpha: 0.32 }
+          ];
+          layers.forEach((L, li) => {
+            octCtx.beginPath();
+            for (let x = 0; x <= w; x += 6) {
+              const fovea = Math.exp(-Math.pow((x - w * 0.5) / (w * 0.16), 2)) * 22;
+              const y = L.y + Math.sin(x * 0.015) * 4 + (li === 0 ? fovea : -fovea * 0.25);
+              if (x === 0) octCtx.moveTo(x, y); else octCtx.lineTo(x, y);
+            }
+            octCtx.strokeStyle = highlight === "xlet" ? teal : "rgba(148,163,184,0.6)";
+            octCtx.globalAlpha = highlight === "xlet" ? 0.8 : L.alpha;
+            octCtx.lineWidth = L.thick;
+            octCtx.stroke();
+          });
+          octCtx.globalAlpha = 1;
+
+          // Intraretinal cysts (dark fluid pockets)
+          const cysts = [
+            { cx: w * 0.36, cy: h * 0.50, rx: 24, ry: 15 },
+            { cx: w * 0.50, cy: h * 0.47, rx: 32, ry: 18 },
+            { cx: w * 0.64, cy: h * 0.53, rx: 20, ry: 13 },
+            { cx: w * 0.43, cy: h * 0.60, rx: 14, ry: 9 }
+          ];
+          cysts.forEach((c) => {
+            octCtx.beginPath();
+            octCtx.ellipse(c.cx, c.cy, c.rx, c.ry, 0, 0, Math.PI * 2);
+            octCtx.fillStyle = bg;
+            octCtx.fill();
+            if (highlight === "seg") {
+              octCtx.fillStyle = primary;
+              octCtx.globalAlpha = 0.42;
+              octCtx.fill();
+              octCtx.globalAlpha = 1;
+              octCtx.strokeStyle = gold;
+              octCtx.lineWidth = 2.2;
+              octCtx.stroke();
+            } else if (highlight === "xlet") {
+              octCtx.strokeStyle = teal;
+              octCtx.lineWidth = 1.8;
+              octCtx.setLineDash([4, 3]);
+              octCtx.stroke();
+              octCtx.setLineDash([]);
+            } else {
+              octCtx.strokeStyle = "rgba(148,163,184,0.3)";
+              octCtx.lineWidth = 1;
+              octCtx.stroke();
+            }
+          });
+          octCtx.restore();
+        }
+
+        drawLayers(0, splitX, true, "raw");
+        drawLayers(splitX, w, octMode === "raw", octMode);
+
+        // Divider handle
+        octCtx.strokeStyle = gold;
+        octCtx.lineWidth = 2;
+        octCtx.beginPath(); octCtx.moveTo(splitX, 0); octCtx.lineTo(splitX, h); octCtx.stroke();
+        octCtx.fillStyle = gold;
+        octCtx.beginPath(); octCtx.arc(splitX, h / 2, 7, 0, Math.PI * 2); octCtx.fill();
+      }
+
+      octSlider.addEventListener("input", drawOCT);
+      document.querySelectorAll(".oct-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          octMode = b.dataset.oct;
+          document.querySelectorAll(".oct-btn").forEach((x) => {
+            x.className = x === b
+              ? "oct-btn px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer"
+              : "oct-btn px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-semibold cursor-pointer";
+          });
+          document.getElementById("oct-caption").textContent =
+            octMode === "raw" ? "Raw OCT B-Scan (High Speckle) â†’"
+            : octMode === "xlet" ? "Directional X-Let / Wavelet Edge Subbands â†’"
+            : "X-Let + Loss-Modified Transformer U-Net Overlay â†’";
+          drawOCT();
+        });
+      });
+
+      // ---------------- SLIDE 5: RESPIRATORY WAVEFORM ----------------
+      const respCanvas = document.getElementById("resp-canvas");
+      const rCtx = respCanvas.getContext("2d");
+      let respMode = "healthy";
+      let respPhase = 0;
+
+      const RESP_INFO = {
+        healthy: [
+          { k: "Pattern Regularity", v: "High (Low Entropy)" },
+          { k: "Sparse Classifier", v: "Healthy Â· 96%" },
+          { k: "Airway Shear Risk", v: "Low / Baseline" }
+        ],
+        asthma: [
+          { k: "Pattern Regularity", v: "Nonlinear Variability" },
+          { k: "Sparse Classifier", v: "Asthma Â· 94%" },
+          { k: "Expiratory Phase", v: "Prolonged / Irregular" }
+        ],
+        vili: [
+          { k: "Peak Airflow Slope", v: "Elevated Spike" },
+          { k: "Shear Stress Index", v: "Critical Zone" },
+          { k: "Clinical Concern", v: "Alveolar Wall Injury" }
+        ]
+      };
+
+      function updateRespReadout() {
+        document.getElementById("resp-readout").innerHTML = RESP_INFO[respMode].map((r) => `
+          <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+            <div class="text-[var(--muted-foreground)]">${r.k}</div>
+            <div class="font-mono font-bold mt-0.5">${r.v}</div>
+          </div>
+        `).join("");
+      }
+      function resizeRespCanvas() {
+        respCanvas.width = respCanvas.offsetWidth || 600;
+        respCanvas.height = respCanvas.offsetHeight || 220;
+      }
+      function drawResp() {
+        if (idx === 4) {
+          const w = respCanvas.width || 600;
+          const h = respCanvas.height || 220;
+          const bg = getToken("--card", "#111827");
+          const gridCol = getToken("--border", "#334155");
+          const strokeCol = respMode === "healthy"
+            ? getToken("--success", "#10b981")
+            : respMode === "asthma"
+            ? getToken("--warning", "#f59e0b")
+            : getToken("--error", "#ef4444");
+
+          rCtx.fillStyle = bg;
+          rCtx.fillRect(0, 0, w, h);
+          rCtx.strokeStyle = gridCol;
+          rCtx.lineWidth = 1;
+          for (let y = h * 0.25; y < h; y += h * 0.25) {
+            rCtx.beginPath(); rCtx.moveTo(0, y); rCtx.lineTo(w, y); rCtx.stroke();
+          }
+
+          rCtx.beginPath();
+          for (let x = 0; x <= w; x += 3) {
+            const t = (x * 0.025) + respPhase;
+            let amp = 0;
+            if (respMode === "healthy") {
+              amp = Math.sin(t) * (h * 0.28);
+            } else if (respMode === "asthma") {
+              amp = (Math.sin(t * 1.15) * 0.65 + Math.sin(t * 2.7) * 0.25 + Math.cos(t * 0.45) * 0.35) * (h * 0.28);
+            } else {
+              const s = Math.sin(t * 1.5);
+              amp = (Math.sign(s) * Math.pow(Math.abs(s), 0.35) + Math.sin(t * 9) * 0.12) * (h * 0.34);
+            }
+            const y = h * 0.5 - amp;
+            if (x === 0) rCtx.moveTo(x, y); else rCtx.lineTo(x, y);
+          }
+          rCtx.strokeStyle = strokeCol;
+          rCtx.lineWidth = 2.6;
+          rCtx.stroke();
+          respPhase += 0.045;
+        }
+        requestAnimationFrame(drawResp);
+      }
+      document.querySelectorAll(".resp-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          respMode = b.dataset.resp;
+          document.querySelectorAll(".resp-btn").forEach((x) => {
+            x.className = x === b
+              ? "resp-btn text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer"
+              : "resp-btn text-xs font-semibold px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] cursor-pointer";
+          });
+          updateRespReadout();
+        });
+      });
+      updateRespReadout();
+      resizeRespCanvas();
+      drawResp();
+
+      // ---------------- SLIDE 6: VENTURES & FDA ----------------
+      const VENTURES = {
+        echosim: {
+          title: "Ortho Game & Echosim â€” Cofounder & CEO",
+          summary: "Translated biomedical VR research into commercial serious games for pediatric MRI familiarization and frozen-shoulder rehabilitation.",
+          bullets: [
+            "Desensitizes anxious children to loud MRI acoustic profiles before scanning.",
+            "Head-tracking stillness mini-games improve scan cooperation and lower sedation need.",
+            "Guided physiotherapy mechanics for frozen-shoulder range-of-motion recovery."
+          ],
+          metricA: ["Target", "Pediatric MRI & Rehab"],
+          metricB: ["Role", "Cofounder & CEO"]
+        },
+        fda: {
+          title: "FDA Regulatory Affairs for AI Medical Devices",
+          summary: "Served as Regulatory Affairs Specialist at the Ministry of Health & Medical Education overseeing medical device, diagnostic, and AI approvals.",
+          bullets: [
+            "Evaluated compliance with national and international medical device standards.",
+            "Bridged clinical evidence, dataset lineage, and risk classification for AI tools.",
+            "Accelerates market entry by designing regulatory readiness into prototypes from Day 1."
+          ],
+          metricA: ["Focus", "AI & Diagnostic Devices"],
+          metricB: ["Impact", "Compliant Market Entry"]
+        },
+        unreal: {
+          title: "Unreal Engine 5.9, BarBam VR & Startup Consulting",
+          summary: "Continuous R&D across real-time digital human animation generation (Unreal 5.8/5.9), published VR exposure therapy (BarBam), and AI/VR venture advisory (6Success, GLG).",
+          bullets: [
+            "Unreal 5.9 Animation Generation (Nov 2026) & 5.8 motion updates for lifelike characters.",
+            "BarBam acrophobia VR therapy game published at ISGS 2019.",
+            "Advising non-technical founders on AI/VR prototypes and business models since 2019."
+          ],
+          metricA: ["Stack", "Unreal 5.9 Â· Unity Â· Python"],
+          metricB: ["Advisory", "6Success & GLG"]
+        }
+      };
+      function renderVenture(key) {
+        const v = VENTURES[key];
+        document.getElementById("venture-detail").innerHTML = `
+          <div class="md:col-span-8 space-y-2.5">
+            <h3 class="text-lg font-bold">${v.title}</h3>
+            <p class="text-sm text-[var(--muted-foreground)]">${v.summary}</p>
+            <ul class="space-y-1.5 text-xs">
+              ${v.bullets.map((b) => `<li class="flex gap-2"><span class="text-[var(--primary)] font-bold">âœ“</span><span>${b}</span></li>`).join("")}
+            </ul>
+          </div>
+          <div class="md:col-span-4 grid grid-cols-2 md:grid-cols-1 gap-2.5">
+            <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+              <div class="text-xs text-[var(--muted-foreground)]">${v.metricA[0]}</div>
+              <div class="font-bold text-sm mt-0.5 text-[var(--primary)]">${v.metricA[1]}</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+              <div class="text-xs text-[var(--muted-foreground)]">${v.metricB[0]}</div>
+              <div class="font-bold text-sm mt-0.5">${v.metricB[1]}</div>
+            </div>
+          </div>
+        `;
+      }
+      document.querySelectorAll(".venture-card").forEach((c) => {
+        c.addEventListener("click", () => {
+          document.querySelectorAll(".venture-card").forEach((x) => {
+            x.className = x === c
+              ? "venture-card text-left rounded-xl border-2 border-[var(--primary)] bg-[var(--content)] p-4 cursor-pointer transition"
+              : "venture-card text-left rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 cursor-pointer transition";
+          });
+          renderVenture(c.dataset.venture);
+        });
+      });
+      renderVenture("echosim");
+
+      // ---------------- SLIDE 7: 9 JOURNALS ----------------
+      const JOURNALS = [
+        { name: "npj Digital Medicine", tag: "Nature Portfolio", cats: ["nature", "ai"] },
+        { name: "Scientific Reports", tag: "Springer Nature", cats: ["nature"] },
+        { name: "Artificial Intelligence Review", tag: "Springer Â· AI", cats: ["nature", "ai"] },
+        { name: "BMC Medical Imaging", tag: "Springer Â· Imaging", cats: ["nature", "ai"] },
+        { name: "International Ophthalmology", tag: "Springer Â· Clinical", cats: ["nature"] },
+        { name: "Int. J. of Machine Learning & Cybernetics", tag: "AI & ML", cats: ["ai"] },
+        { name: "Int. J. of Computational Intelligence Systems", tag: "Computational AI", cats: ["ai"] },
+        { name: "Journal of Medical Signals & Sensors", tag: "Biomedical Signals", cats: ["ai"] },
+        { name: "Advanced Biomedical Research (ABR)", tag: "Biomedical", cats: ["ai"] }
+      ];
+      function renderJournals(cat) {
+        const list = cat === "all" ? JOURNALS : JOURNALS.filter((j) => j.cats.includes(cat));
+        document.getElementById("journals-grid").innerHTML = list.map((j) => `
+          <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+            <div class="font-semibold leading-snug">${j.name}</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">${j.tag}</div>
+          </div>
+        `).join("");
+      }
+      document.querySelectorAll(".jcat-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll(".jcat-btn").forEach((x) => {
+            x.className = x === b
+              ? "jcat-btn px-2.5 py-1 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer"
+              : "jcat-btn px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)] cursor-pointer";
+          });
+          renderJournals(b.dataset.jcat);
+        });
+      });
+      renderJournals("all");
+
+      // ---------------- SLIDE 8: INTERACTIVE SVG RADAR ----------------
+      const CAPS = [
+        { key: "ai", label: "Medical AI", score: 0.95, tools: "Deep Learning (PyTorch/TensorFlow), OCT Segmentation, Transformer U-Net, X-Let Wavelets, Sparse Coding" },
+        { key: "vr", label: "VR & Games", score: 0.96, tools: "Unreal Engine 5.9 (C++/Blueprints), Unity (C#), Digital Humans (Daz3D, iClone), Maya, Serious Games" },
+        { key: "llm", label: "LLMs & GenAI", score: 0.90, tools: "Gemini API, Hugging Face Spaces, Gradio, Function Calling, Prompt Engineering, Azure AI" },
+        { key: "sig", label: "Signal Proc.", score: 0.92, tools: "MATLAB, Nonlinear Breathing Analysis, MRI Compressed Sensing, Python Scientific Stack" },
+        { key: "reg", label: "FDA & Reg.", score: 0.88, tools: "Medical Device Regulatory Dossiers, AI Compliance Standards, Clinical Risk Classification" },
+        { key: "biz", label: "Ventures", score: 0.86, tools: "Startup Cofounder & CEO (Ortho Game, Echosim), GLG & 6Success AI Consulting, Product Strategy" }
+      ];
+      let activeCap = 0;
+
+      function renderRadar() {
+        const svg = document.getElementById("radar-svg");
+        const cx = 180, cy = 150, R = 102;
+        const n = CAPS.length;
+        const rings = [0.33, 0.66, 1.0];
+        let parts = [];
+
+        rings.forEach((r) => {
+          const pts = CAPS.map((_, i) => {
+            const a = (Math.PI * 2 * i) / n - Math.PI / 2;
+            return `${(cx + Math.cos(a) * R * r).toFixed(1)},${(cy + Math.sin(a) * R * r).toFixed(1)}`;
+          }).join(" ");
+          parts.push(`<polygon points="${pts}" fill="none" stroke="var(--border)" stroke-width="1"/>`);
+        });
+
+        CAPS.forEach((c, i) => {
+          const a = (Math.PI * 2 * i) / n - Math.PI / 2;
+          const x2 = cx + Math.cos(a) * R, y2 = cy + Math.sin(a) * R;
+          const lx = cx + Math.cos(a) * (R + 28), ly = cy + Math.sin(a) * (R + 20);
+          parts.push(`<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--border)" stroke-width="1"/>`);
+          parts.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="${i === activeCap ? "700" : "500"}" fill="${i === activeCap ? "var(--primary)" : "var(--muted-foreground)"}">${c.label}</text>`);
+        });
+
+        const dataPts = CAPS.map((c, i) => {
+          const a = (Math.PI * 2 * i) / n - Math.PI / 2;
+          return `${(cx + Math.cos(a) * R * c.score).toFixed(1)},${(cy + Math.sin(a) * R * c.score).toFixed(1)}`;
+        }).join(" ");
+        parts.push(`<polygon points="${dataPts}" fill="var(--primary)" fill-opacity="0.22" stroke="var(--primary)" stroke-width="2.5"/>`);
+
+        CAPS.forEach((c, i) => {
+          const a = (Math.PI * 2 * i) / n - Math.PI / 2;
+          const px = cx + Math.cos(a) * R * c.score, py = cy + Math.sin(a) * R * c.score;
+          parts.push(`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${i === activeCap ? 6 : 4}" fill="${i === activeCap ? "var(--chart-3)" : "var(--primary)"}" />`);
+        });
+        svg.innerHTML = parts.join("");
+
+        document.getElementById("cap-tabs").innerHTML = CAPS.map((c, i) => `
+          <button type="button" data-ci="${i}" class="text-xs font-semibold px-3 py-1.5 rounded-full cursor-pointer transition ${i === activeCap ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "border border-[var(--border)] bg-[var(--content)]"}">${c.label}</button>
+        `).join("");
+        document.getElementById("cap-tabs").querySelectorAll("[data-ci]").forEach((b) => {
+          b.addEventListener("click", () => { activeCap = parseInt(b.dataset.ci, 10); renderRadar(); });
+        });
+
+        const cur = CAPS[activeCap];
+        document.getElementById("cap-detail").innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-bold">${cur.label}</span>
+            <span class="font-mono text-xs font-bold text-[var(--primary)]">${Math.round(cur.score * 100)}% Proficiency</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${cur.tools}</p>
+        `;
+      }
+      renderRadar();
+
+      window.addEventListener("resize", () => { resizeHeroCanvas(); resizeRespCanvas(); drawOCT(); });
+      window.addEventListener("themechange", () => { drawOCT(); });
+      const bt=document.getElementById("btn-theme");const st=localStorage.getItem("rd-theme")||"dark";document.documentElement.setAttribute("data-theme",st);if(bt){bt.addEventListener("click",()=>{const nx=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",nx);localStorage.setItem("rd-theme",nx);window.dispatchEvent(new Event("themechange"));});} goTo(0);
+    })();
+  </script>
+</body>
+</html>
+
